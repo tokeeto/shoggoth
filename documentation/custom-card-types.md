@@ -124,4 +124,4 @@ The first makes Shoggoth use your folder, and the second stops it from updating 
 
 ---
 
-Next: **[Working with the project file directly →](project-files.md)**
+Next: **[Keeping a finished project from changing →](freezing.md)**

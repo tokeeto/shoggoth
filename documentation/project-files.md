@@ -8,6 +8,7 @@ A Shoggoth project is a plain, readable JSON file. Most people never need to ope
 
 ```json
 {
+  "version": 1,
   "name": "The Shadow over Innsmouth",
   "code": "TSOI",
   "icon": "icons/tsoi.png",
@@ -42,8 +43,18 @@ A Shoggoth project is a plain, readable JSON file. Most people never need to ope
 - **Ids** tie everything together: encounter sets, [references](advanced-text.md#referring-to-other-cards), links between investigators and their cards, translations, and cloud sync. Don't change them. When you add cards by hand, give each one a new unique id (any unique string works, and Shoggoth uses UUIDs).
 - **Paths** can be relative to the project file (recommended) or absolute.
 - A guide can be kept in a `.guide.md` file of its own. Its entry in `guides` then only says where the file is: `{"id": "…", "file": "guides/campaign.guide.md"}`. See [Keeping a guide in its own file](campaign-guides.md#keeping-a-guide-in-its-own-file) for that file's format.
+- **version** is the format the file is written in. Leave it alone (see below).
+- A frozen project also has a **requires** block naming the Shoggoth and template versions it was made with (see [Keeping a finished project from changing](freezing.md)).
 
 The quickest way to learn the format is to make a card in Shoggoth and look at its **JSON** tab. The tab shows the card exactly as it's stored, and you can edit it there too.
+
+## Older and newer project files
+
+When the format changes, Shoggoth converts older projects as it opens them. Nothing is written until you save; the first time you save a converted project, the file as it was is kept next to it as `my_project.json.v0.bak` (with the old version number), so you can still open it in the Shoggoth that wrote it.
+
+A project saved by a *newer* Shoggoth than yours still opens, with a warning, but can't be saved: your version would throw away what it doesn't understand. Update Shoggoth to work on it.
+
+If you write project files with a script, either leave `version` out (the file is then treated as the oldest format and converted) or write the number current files have.
 
 ## Editing the file while Shoggoth is open
 
@@ -77,6 +88,8 @@ shoggoth -r my_project.json -o out/ -f png -b 1
 | `-f FORMAT` | `jpeg` (default), `png` or `webp` |
 | `-s N` | Size: `0`, `1` or `2` for full, half or quarter resolution (FFG trim). `3`, `4` and `5` are the same in MTG trim. |
 | `-b 1` | Include bleed (leave it out for no bleed) |
+
+If the project is [frozen](freezing.md), it is rendered with the templates in its `shoggoth` folder. If it only names what it was made with and you run something else, a warning is printed and the render goes ahead.
 
 `shoggoth --help` lists every option. If Shoggoth was installed as a standalone app, run the program file from its folder instead of `shoggoth`.
 

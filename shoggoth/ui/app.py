@@ -1,6 +1,7 @@
 """
 Main application entry point for Shoggoth with PySide6
 """
+import os
 import signal
 import sys
 import logging
@@ -16,7 +17,7 @@ from shoggoth import telemetry, updater
 logger = logging.getLogger(__name__)
 
 
-def main():
+def main(open_path=None):
     """Main application entry point"""
     # Enable high DPI scaling
     QApplication.setHighDpiScaleFactorRoundingPolicy(
@@ -85,6 +86,11 @@ def main():
     window.asset_updater.start()
 
     window.show()
+
+    # A project named on the command line (how a frozen project is started
+    # with its own files -- see shoggoth/freeze.py)
+    if open_path:
+        window.open_project(os.path.abspath(open_path))
 
     # First-run only, ever: a single-button notice pointing at the opt-in
     # telemetry setting (Settings -> Privacy). Never shown again afterwards,

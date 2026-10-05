@@ -1,0 +1,2114 @@
+{
+  "act stats ''": {
+    "card_types": [
+      "act"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "act"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a act stats ''"
+  },
+  "act stats '-'": {
+    "card_types": [
+      "act"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "act"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a act stats '-'"
+  },
+  "act stats '0'": {
+    "card_types": [
+      "act"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "act"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a act stats '0'"
+  },
+  "act stats '2'": {
+    "card_types": [
+      "act"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "act"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a act stats '2'"
+  },
+  "act stats '2<per>'": {
+    "card_types": [
+      "act"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "act"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a act stats '2<per>'"
+  },
+  "act stats '?'": {
+    "card_types": [
+      "act"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "act"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a act stats '?'"
+  },
+  "act stats 'X'": {
+    "card_types": [
+      "act"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "act"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a act stats 'X'"
+  },
+  "act stats 3": {
+    "card_types": [
+      "act"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "act"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a act stats 3"
+  },
+  "act stats None": {
+    "card_types": [
+      "act"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "act"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a act stats None"
+  },
+  "agenda stats ''": {
+    "card_types": [
+      "agenda"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "agenda"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a agenda stats ''"
+  },
+  "agenda stats '-'": {
+    "card_types": [
+      "agenda"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "agenda"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a agenda stats '-'"
+  },
+  "agenda stats '0'": {
+    "card_types": [
+      "agenda"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "agenda"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a agenda stats '0'"
+  },
+  "agenda stats '2'": {
+    "card_types": [
+      "agenda"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "agenda"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a agenda stats '2'"
+  },
+  "agenda stats '2<per>'": {
+    "card_types": [
+      "agenda"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "agenda"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a agenda stats '2<per>'"
+  },
+  "agenda stats '?'": {
+    "card_types": [
+      "agenda"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "agenda"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a agenda stats '?'"
+  },
+  "agenda stats 'X'": {
+    "card_types": [
+      "agenda"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "agenda"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a agenda stats 'X'"
+  },
+  "agenda stats 3": {
+    "card_types": [
+      "agenda"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "agenda"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a agenda stats 3"
+  },
+  "agenda stats None": {
+    "card_types": [
+      "agenda"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "agenda"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a agenda stats None"
+  },
+  "asset stats ''": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "asset stats ''"
+  },
+  "asset stats '-'": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "asset stats '-'"
+  },
+  "asset stats '0'": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "asset stats '0'"
+  },
+  "asset stats '2'": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "asset stats '2'"
+  },
+  "asset stats '2<per>'": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "asset stats '2<per>'"
+  },
+  "asset stats '?'": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "asset stats '?'"
+  },
+  "asset stats 'X'": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "asset stats 'X'"
+  },
+  "asset stats 3": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "asset stats 3"
+  },
+  "asset stats None": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "asset stats None"
+  },
+  "classes ['basic weakness']": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "classes ['basic weakness'] (1)"
+  },
+  "classes ['guardian', 'rogue']": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": "rogue",
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "classes ['guardian', 'rogue'] (1)"
+  },
+  "classes ['mystic', 'survivor', 'seeker']": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": "survivor",
+      "faction3_code": "seeker",
+      "faction_code": "mystic",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "classes ['mystic', 'survivor', 'seeker'] (1)"
+  },
+  "classes ['neutral']": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "classes ['neutral'] (1)"
+  },
+  "classes ['seeker']": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "seeker",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "classes ['seeker'] (1)"
+  },
+  "classes ['weakness']": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "classes ['weakness'] (1)"
+  },
+  "classes []": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "classes [] (1)"
+  },
+  "encounter asset": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{campaign_cards}/{encounter_set}/{story}",
+    "player": true,
+    "tree_name": "encounter asset"
+  },
+  "encounter enemy": {
+    "card_types": [
+      "enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "enemy"
+    },
+    "folder": "{campaign_cards}/{encounter_set}/{encounter}",
+    "player": false,
+    "tree_name": "encounter enemy"
+  },
+  "encounter location": {
+    "card_types": [
+      "location"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "location"
+    },
+    "folder": "{campaign_cards}/{encounter_set}/{locations}",
+    "player": false,
+    "tree_name": "encounter location"
+  },
+  "encounter story": {
+    "card_types": [
+      "story"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "story"
+    },
+    "folder": "{campaign_cards}/{encounter_set}/{story}",
+    "player": false,
+    "tree_name": "encounter story"
+  },
+  "encounter treachery": {
+    "card_types": [
+      "treachery"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "treachery"
+    },
+    "folder": "{campaign_cards}/{encounter_set}/{encounter}",
+    "player": false,
+    "tree_name": "encounter treachery"
+  },
+  "enemy stats ''": {
+    "card_types": [
+      "enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "enemy"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "enemy stats ''"
+  },
+  "enemy stats '-'": {
+    "card_types": [
+      "enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "enemy"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "enemy stats '-'"
+  },
+  "enemy stats '0'": {
+    "card_types": [
+      "enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "enemy"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "enemy stats '0'"
+  },
+  "enemy stats '2'": {
+    "card_types": [
+      "enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "enemy"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "enemy stats '2'"
+  },
+  "enemy stats '2<per>'": {
+    "card_types": [
+      "enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "enemy"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "enemy stats '2<per>'"
+  },
+  "enemy stats '?'": {
+    "card_types": [
+      "enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "enemy"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "enemy stats '?'"
+  },
+  "enemy stats 'X'": {
+    "card_types": [
+      "enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "enemy"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "enemy stats 'X'"
+  },
+  "enemy stats 3": {
+    "card_types": [
+      "enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "enemy"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "enemy stats 3"
+  },
+  "enemy stats None": {
+    "card_types": [
+      "enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "enemy"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "enemy stats None"
+  },
+  "event classes ['basic weakness']": {
+    "card_types": [
+      "event"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "event"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "event classes ['basic weakness']"
+  },
+  "event classes ['guardian', 'rogue']": {
+    "card_types": [
+      "event"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": "rogue",
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "event"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "event classes ['guardian', 'rogue']"
+  },
+  "event classes ['mystic', 'survivor', 'seeker']": {
+    "card_types": [
+      "event"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": "survivor",
+      "faction3_code": "seeker",
+      "faction_code": "mystic",
+      "is_encounter": false,
+      "type_code": "event"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "event classes ['mystic', 'survivor', 'seeker']"
+  },
+  "event classes ['neutral']": {
+    "card_types": [
+      "event"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "event"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "event classes ['neutral']"
+  },
+  "event classes ['seeker']": {
+    "card_types": [
+      "event"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "seeker",
+      "is_encounter": false,
+      "type_code": "event"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "event classes ['seeker']"
+  },
+  "event classes ['weakness']": {
+    "card_types": [
+      "event"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "event"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "event classes ['weakness']"
+  },
+  "event classes []": {
+    "card_types": [
+      "event"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "event"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "event classes []"
+  },
+  "level ''": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "level ''"
+  },
+  "level '0'": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "level '0'"
+  },
+  "level '5'": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "level '5' (5)"
+  },
+  "level 'Custom'": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "level 'Custom' (Custom)"
+  },
+  "level 'None'": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "level 'None'"
+  },
+  "level 0": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "level 0"
+  },
+  "level 3": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "level 3 (3)"
+  },
+  "level None": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "level None"
+  },
+  "location stats ''": {
+    "card_types": [
+      "location"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "location"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "location stats ''"
+  },
+  "location stats '-'": {
+    "card_types": [
+      "location"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "location"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "location stats '-'"
+  },
+  "location stats '0'": {
+    "card_types": [
+      "location"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "location"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "location stats '0'"
+  },
+  "location stats '2'": {
+    "card_types": [
+      "location"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "location"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "location stats '2'"
+  },
+  "location stats '2<per>'": {
+    "card_types": [
+      "location"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "location"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "location stats '2<per>'"
+  },
+  "location stats '?'": {
+    "card_types": [
+      "location"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "location"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "location stats '?'"
+  },
+  "location stats 'X'": {
+    "card_types": [
+      "location"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "location"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "location stats 'X'"
+  },
+  "location stats 3": {
+    "card_types": [
+      "location"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "location"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "location stats 3"
+  },
+  "location stats None": {
+    "card_types": [
+      "location"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "location"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "location stats None"
+  },
+  "skill classes ['basic weakness']": {
+    "card_types": [
+      "skill"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "skill"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "skill classes ['basic weakness']"
+  },
+  "skill classes ['guardian', 'rogue']": {
+    "card_types": [
+      "skill"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": "rogue",
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "skill"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "skill classes ['guardian', 'rogue']"
+  },
+  "skill classes ['mystic', 'survivor', 'seeker']": {
+    "card_types": [
+      "skill"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": "survivor",
+      "faction3_code": "seeker",
+      "faction_code": "mystic",
+      "is_encounter": false,
+      "type_code": "skill"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "skill classes ['mystic', 'survivor', 'seeker']"
+  },
+  "skill classes ['neutral']": {
+    "card_types": [
+      "skill"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "skill"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "skill classes ['neutral']"
+  },
+  "skill classes ['seeker']": {
+    "card_types": [
+      "skill"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "seeker",
+      "is_encounter": false,
+      "type_code": "skill"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "skill classes ['seeker']"
+  },
+  "skill classes ['weakness']": {
+    "card_types": [
+      "skill"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "skill"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "skill classes ['weakness']"
+  },
+  "skill classes []": {
+    "card_types": [
+      "skill"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "skill"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "skill classes []"
+  },
+  "slots ['accessory', 'body']": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "slots ['accessory', 'body']"
+  },
+  "slots ['arcane', 'ally']": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "slots ['arcane', 'ally']"
+  },
+  "slots ['hand']": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "slots ['hand']"
+  },
+  "slots ['hands']": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "slots ['hands']"
+  },
+  "slots []": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "slots []"
+  },
+  "type act": {
+    "card_types": [
+      "act"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "act"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a type act"
+  },
+  "type act_agenda_full": {
+    "card_types": [
+      "act_agenda_full"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type act_agenda_full"
+  },
+  "type act_wide": {
+    "card_types": [
+      "act_wide"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a type act_wide"
+  },
+  "type agenda": {
+    "card_types": [
+      "agenda"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "agenda"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a type agenda"
+  },
+  "type agenda_front_portrait": {
+    "card_types": [
+      "agenda_front_portrait"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type agenda_front_portrait"
+  },
+  "type agenda_portrait": {
+    "card_types": [
+      "agenda_portrait"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type agenda_portrait"
+  },
+  "type agenda_wide": {
+    "card_types": [
+      "agenda_wide"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "2a type agenda_wide"
+  },
+  "type asset": {
+    "card_types": [
+      "asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "type asset"
+  },
+  "type asset_story": {
+    "card_types": [
+      "asset_story"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type asset_story"
+  },
+  "type back_portrait": {
+    "card_types": [
+      "back_portrait"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type back_portrait"
+  },
+  "type chaos": {
+    "card_types": [
+      "chaos"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "scenario"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type chaos"
+  },
+  "type chapter_2/enemy": {
+    "card_types": [
+      "enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "enemy"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type chapter_2/enemy"
+  },
+  "type chapter_2/enemy_bigger_art": {
+    "card_types": [
+      "enemy_bigger_art"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type chapter_2/enemy_bigger_art"
+  },
+  "type chapter_2/event": {
+    "card_types": [
+      "event"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "event"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "type chapter_2/event"
+  },
+  "type concealed": {
+    "card_types": [
+      "concealed"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type concealed"
+  },
+  "type customizable": {
+    "card_types": [
+      "customizable"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "asset"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "type customizable"
+  },
+  "type divider": {
+    "card_types": [
+      "divider"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type divider"
+  },
+  "type encounter": {
+    "card_types": [
+      "encounter"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type encounter"
+  },
+  "type encounter_asset": {
+    "card_types": [
+      "encounter_asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type encounter_asset"
+  },
+  "type enemy": {
+    "card_types": [
+      "enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "enemy"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type enemy"
+  },
+  "type enemy_deck": {
+    "card_types": [
+      "enemy_deck"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type enemy_deck"
+  },
+  "type enemy_full": {
+    "card_types": [
+      "enemy_full"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type enemy_full"
+  },
+  "type enemy_location": {
+    "card_types": [
+      "enemy_location"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type enemy_location"
+  },
+  "type event": {
+    "card_types": [
+      "event"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "event"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "type event"
+  },
+  "type fullart_asset": {
+    "card_types": [
+      "fullart_asset"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type fullart_asset"
+  },
+  "type fullart_encounter_with_connections": {
+    "card_types": [
+      "fullart_encounter_with_connections"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type fullart_encounter_with_connections"
+  },
+  "type fullart_enemy": {
+    "card_types": [
+      "fullart_enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type fullart_enemy"
+  },
+  "type fullart_event": {
+    "card_types": [
+      "fullart_event"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type fullart_event"
+  },
+  "type fullart_investigator": {
+    "card_types": [
+      "fullart_investigator"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type fullart_investigator"
+  },
+  "type fullart_location": {
+    "card_types": [
+      "fullart_location"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type fullart_location"
+  },
+  "type fullart_scanning": {
+    "card_types": [
+      "fullart_scanning"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type fullart_scanning"
+  },
+  "type fullart_skill": {
+    "card_types": [
+      "fullart_skill"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type fullart_skill"
+  },
+  "type fullart_treachery": {
+    "card_types": [
+      "fullart_treachery"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type fullart_treachery"
+  },
+  "type investigator": {
+    "card_types": [
+      "investigator"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "guardian",
+      "is_encounter": false,
+      "type_code": "investigator"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type investigator"
+  },
+  "type key": {
+    "card_types": [
+      "key"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type key"
+  },
+  "type location": {
+    "card_types": [
+      "location"
+    ],
+    "export": {
+      "double_sided": true,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "location"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type location"
+  },
+  "type mini_investigator": {
+    "card_types": [
+      "mini_investigator"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type mini_investigator"
+  },
+  "type pack_cover": {
+    "card_types": [
+      "pack_cover"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type pack_cover"
+  },
+  "type player": {
+    "card_types": [
+      "player"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type player"
+  },
+  "type scanning": {
+    "card_types": [
+      "scanning"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type scanning"
+  },
+  "type scenario": {
+    "card_types": [
+      "scenario"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type scenario"
+  },
+  "type skill": {
+    "card_types": [
+      "skill"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "skill"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": true,
+    "tree_name": "type skill"
+  },
+  "type story": {
+    "card_types": [
+      "story"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "story"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type story"
+  },
+  "type treachery": {
+    "card_types": [
+      "treachery"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "mythos",
+      "is_encounter": true,
+      "type_code": "treachery"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type treachery"
+  },
+  "type treachery_location": {
+    "card_types": [
+      "treachery_location"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type treachery_location"
+  },
+  "type ultimatum": {
+    "card_types": [
+      "ultimatum"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type ultimatum"
+  },
+  "type weakness_enemy": {
+    "card_types": [
+      "weakness_enemy"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type weakness_enemy"
+  },
+  "type weakness_treachery": {
+    "card_types": [
+      "weakness_treachery"
+    ],
+    "export": {
+      "double_sided": false,
+      "faction2_code": null,
+      "faction3_code": null,
+      "faction_code": "neutral",
+      "is_encounter": false,
+      "type_code": "unknown"
+    },
+    "folder": "{player_cards}/{class}",
+    "player": false,
+    "tree_name": "type weakness_treachery"
+  }
+}

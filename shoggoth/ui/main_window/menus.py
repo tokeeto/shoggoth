@@ -9,7 +9,7 @@ from PySide6.QtGui import QAction, QActionGroup
 
 from shoggoth.i18n import get_available_languages, tr
 from shoggoth.ui.main_window import cloud, exports, help_dialogs, image_tools, projects
-from shoggoth.ui import snippet_loader, icon_browser
+from shoggoth.ui import freeze_ui, snippet_loader, icon_browser
 
 
 def create_menus(window):
@@ -110,6 +110,13 @@ def _create_project_menu(window, menubar):
                 lambda: projects.new_modification_dialog(window))
     _add_action(window, project_menu, tr("MENU_OPEN_MODIFICATION"),
                 lambda: projects.open_modification_dialog(window))
+
+    project_menu.addSeparator()
+
+    _add_action(window, project_menu, tr("Freeze Project..."),
+                lambda: freeze_ui.freeze_project(window))
+    _add_action(window, project_menu, tr("Unfreeze Project..."),
+                lambda: freeze_ui.unfreeze_project(window))
 
 
 def _create_export_menu(window, menubar):

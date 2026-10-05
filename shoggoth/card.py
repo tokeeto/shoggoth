@@ -5,6 +5,8 @@ from pathlib import Path
 from typing import Any
 
 from shoggoth.files import defaults_dir
+from shoggoth.schema import strict
+from shoggoth.schema.validate import resolve_face
 
 _NUMBER_CHUNK_RE = re.compile(r'\d+|\D+')
 FOLDER_SEPARATOR = '/'
@@ -207,6 +209,8 @@ class Face:
             face.data[key] is the value this face itself holds (which may be
             '<copy>', or missing because it's inherited).
         """
+        if strict.enabled:
+            strict.check_face_key(self, key)
         value = self._resolve(key)
         if value == '<copy>':
             value = self.other_side._resolve(key)
@@ -321,7 +325,18 @@ class Face:
         if res:
             return self.card.project.find_file(Path(res))
 
+    @property
+    def resolved(self):
+        """ This face's game values (level, cost, classes, ...) with the
+            fallback chain applied and each brought to one type -- see
+            shoggoth.schema.ResolvedFace. Use this, not get(key, default),
+            wherever a value is interpreted rather than drawn.
+        """
+        return resolve_face(self)
+
     def set(self, key, value):
+        if strict.enabled:
+            strict.check_face_key(self, key)
         if key == 'type':
             if not value:
                 raise ValueError('a face must have a type')
@@ -583,6 +598,8 @@ class Card:
             return base_class(classes[0])
 
     def set(self, key, value):
+        if strict.enabled:
+            strict.check_card_key(self, key)
         changed = self.data.get(key) != value
 
         self.data[key] = value
@@ -593,6 +610,8 @@ class Card:
             self.dirty = True
 
     def get(self, key, default=None):
+        if strict.enabled:
+            strict.check_card_key(self, key)
         if key == 'copyright' and 'copyright' not in self.data:
             return self.project.get('default_copyright', default)
         return self.data.get(key, default)
@@ -609,9 +628,13 @@ class Card:
         """ Reads a designer-facing metadata field (bonded/set_aside/description/
             notes/tags/...), stored under data['meta'] rather than as a top-level key.
         """
+        if strict.enabled:
+            strict.check_card_meta_key(self, key)
         return self.data.get('meta', {}).get(key, default)
 
     def set_meta(self, key, value):
+        if strict.enabled:
+            strict.check_card_meta_key(self, key)
         meta = self.data.setdefault('meta', {})
         if meta.get(key) != value:
             self.dirty = True

@@ -62,6 +62,7 @@ On macOS, use **Cmd** where this page says **Ctrl**.
 | Command | Action |
 |---|---|
 | `shoggoth` | Start Shoggoth |
+| `shoggoth FILE` | Start Shoggoth and open a project. A [frozen](freezing.md) project is opened with its own files. |
 | `shoggoth -r FILE` | Render all cards in a project to images, without opening a window. See [Working with the project file directly](project-files.md#rendering-from-the-command-line) for the options. |
 | `shoggoth -d FILE` | Display mode: preview the last-edited card in the terminal |
 | `shoggoth -re 1` | Download the asset pack again on the next start |

@@ -12,6 +12,7 @@ from enum import Enum
 from dataclasses import dataclass, field
 from typing import Optional
 from urllib.parse import quote
+from shoggoth import files
 from shoggoth.files import asset_dir
 
 # App update API endpoints
@@ -87,7 +88,7 @@ def _get_remote_asset_sha(branch: str) -> Optional[str]:
 
 def assets_available() -> bool:
     """Return True if a complete asset pack is present locally."""
-    if os.environ.get("SHOGGOTH_UNMANAGED_ASSETS"):
+    if files.assets_unmanaged:
         return True
     local_branch, local_sha, _ = _get_local_asset_state()
     return (
@@ -290,7 +291,7 @@ def check_asset_update() -> Optional[AssetUpdatePlan]:
     no files are missing. Raises if no local pack exists and it can't be
     downloaded, or if the list of changes can't be fetched.
     """
-    if os.environ.get("SHOGGOTH_UNMANAGED_ASSETS"):
+    if files.assets_unmanaged:
         logger.info("SHOGGOTH_UNMANAGED_ASSETS is set; skipping asset update.")
         return None
 
@@ -410,6 +411,8 @@ def apply_asset_update(plan: AssetUpdatePlan, overwrite_modified: bool = False) 
 
 def reset_assets(branch: Optional[str] = None, progress_callback=None) -> None:
     """Force a full re-download of the asset pack, overwriting all local files."""
+    if files.assets_unmanaged:
+        raise RuntimeError("These assets are not managed by Shoggoth (a frozen project's, or a custom folder) and can't be reset.")
     if branch is None:
         branch = ASSET_BRANCH
     remote_sha = _get_remote_asset_sha(branch)

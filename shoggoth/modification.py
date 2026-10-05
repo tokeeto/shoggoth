@@ -42,6 +42,7 @@ from uuid import NAMESPACE_URL, uuid4, uuid5
 from shoggoth.card import Card
 from shoggoth.project import Project, _fingerprint
 from shoggoth.project_writer import Writer
+from shoggoth import version_upgrades
 
 
 ELEMENT_KINDS = ('cards', 'encounter_sets', 'guides')
@@ -49,7 +50,7 @@ ADDED = '$added'
 
 # Keys of the modification file that belong to the file itself rather than
 # describing a change to the parent
-_FILE_KEYS = {'type', 'id', 'parent', 'project', *ELEMENT_KINDS}
+_FILE_KEYS = {'type', 'version', 'id', 'parent', 'project', *ELEMENT_KINDS}
 
 
 def is_modification_data(data):
@@ -219,6 +220,7 @@ class ModificationProject(Project):
             project_changes['meta'] = {'language': language}
         raw = {
             'type': 'modification',
+            'version': version_upgrades.CURRENT_VERSION,
             'id': str(uuid4()),
             'parent': _relative_path(parent_path, Path(file_path).parent),
             'project': project_changes,
@@ -243,6 +245,26 @@ class ModificationProject(Project):
         self._extra = {key: value for key, value in raw.items() if key not in _FILE_KEYS}
         self.id = raw.get('id') or str(uuid4())
         self.data = self._merge(raw)
+        self._upgrade_changes(raw)
+
+    def _upgrade_changes(self, raw):
+        """The parent arrives in the current format (Project.load upgraded
+        it); the changes laid over it are as old as this file. Upgrades are
+        written to cope with exactly that mix (see version_upgrades), so they
+        run on the merged result -- and on the changes whose element the
+        parent no longer has, which are written back as they are."""
+        version = version_upgrades.file_version(raw)
+        self.is_newer_format = version_upgrades.is_newer(raw) or self.parent.is_newer_format
+        self.upgraded_from = None
+        if self.is_newer_format:
+            return
+        if version_upgrades.upgrade(self.data, from_version=version):
+            self.upgraded_from = version
+        for step in range(version + 1, version_upgrades.CURRENT_VERSION + 1):
+            for kind, function in version_upgrades.upgrades_for(step):
+                orphans = [change for change in self._orphans.get(kind, {}).values() if change]
+                if orphans:
+                    function(orphans)
 
     def _load_parent(self):
         self.parent = Project.load(self.parent_path)
@@ -322,6 +344,7 @@ class ModificationProject(Project):
         """The modification file's content for the current in-memory state."""
         data = {
             'type': 'modification',
+            'version': version_upgrades.CURRENT_VERSION,
             'id': self.id,
             'parent': _relative_path(self.parent_path, Path(self.file_path).parent),
             'project': diff(_project_fields(self._base), _project_fields(self.data)),

@@ -2,6 +2,7 @@
 Project lifecycle actions: open/close/save, modification projects, and the
 Project-menu template generators.
 """
+import logging
 from pathlib import Path
 
 from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox
@@ -9,10 +10,14 @@ from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox
 from shoggoth import telemetry
 from shoggoth.files import path_key
 from shoggoth.i18n import tr
+from shoggoth.ui import freeze_ui
 from shoggoth.project import (
     Project,
     has_legacy_collection_fields, migrate_legacy_collection_fields,
 )
+
+
+logger = logging.getLogger('shoggoth')
 
 
 def open_project_dialog(window):
@@ -45,6 +50,18 @@ def open_project(window, file_path):
         # Load new project
         project = Project.load(file_path)
 
+        # never in the way of opening: just leave a trace for bug reports
+        problems = [problem for problem in project.problems() if problem.kind == 'type']
+        for problem in problems[:25]:
+            logger.warning('%s: %s', project.name, problem)
+
+        if project.is_newer_format:
+            QMessageBox.warning(
+                window, tr("Newer project format"),
+                tr("This project was saved by a newer version of Shoggoth. It may not "
+                   "look right here, and it can't be saved from this version. "
+                   "Update Shoggoth to work on it."))
+
         # (a modification would record the migration as its own change)
         if not project.is_modification and has_legacy_collection_fields(project.data):
             reply = QMessageBox.question(
@@ -68,6 +85,7 @@ def open_project(window, file_path):
         # A project living in the cloud folder syncs in the background --
         # opening it above was purely local, so this never delays the open.
         window.cloud.attach(project)
+        freeze_ui.notice_on_open(window, project)
     except Exception as e:
         QMessageBox.critical(window, tr("DLG_ERROR"), tr("ERR_OPEN_PROJECT").format(error=e))
 

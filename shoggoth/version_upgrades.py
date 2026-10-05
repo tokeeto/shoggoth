@@ -1,0 +1,102 @@
+"""
+Converts project data saved by older versions of Shoggoth to the current
+format.
+
+A project file carries one `version` number (missing: 0, every file from
+before versioning). Loading a project runs every upgrade between the file's
+version and CURRENT_VERSION, in memory; the file itself only changes when the
+user saves.
+
+To change a stored shape:
+
+  1. bump SCHEMA_VERSION in shoggoth/schema/models.py to N;
+  2. add the function(s) below that convert what you changed, named
+     `upgrade_<kind>_v<N>` for the kind of data they take:
+
+         upgrade_project_v<N>(data)            the whole project dict
+         upgrade_cards_v<N>(cards)             the list of card dicts
+         upgrade_encounter_sets_v<N>(sets)     the list of encounter set dicts
+         upgrade_guides_v<N>(guides)           the list of guide dicts
+
+     Each changes its argument in place. Only the kinds that changed need a
+     function;
+  3. add tests/upgrades/v<N>_before.json and v<N>_after.json: a small project
+     in the old format and what it must become (tests/test_upgrades.py fails
+     until they exist).
+
+An upgrade must tolerate data that is already converted, or only partly
+there: a modification file holds just the changed keys of each element, and
+its changes are laid over a parent that may already be in the new format.
+"""
+import logging
+
+from shoggoth.schema.models import SCHEMA_VERSION
+
+logger = logging.getLogger('shoggoth')
+
+CURRENT_VERSION = SCHEMA_VERSION
+
+# The kinds of data an upgrade function can take, in the order they run.
+KINDS = ('project', 'cards', 'encounter_sets', 'guides')
+
+
+class NewerProjectError(Exception):
+    """ The project was saved by a newer Shoggoth than this one. """
+
+    def __init__(self, version):
+        self.version = version
+        super().__init__(
+            f'This project was saved by a newer version of Shoggoth (format {version}, '
+            f'this version writes format {CURRENT_VERSION}). Saving it here could lose data: '
+            f'update Shoggoth first.'
+        )
+
+
+# ── Upgrades ─────────────────────────────────────────────────────────────────
+#
+# Version 1 is the first versioned format; it is what unversioned files
+# already contained, so there is nothing to convert.
+
+
+# ── Running them ─────────────────────────────────────────────────────────────
+
+def file_version(data):
+    """ The format version of a project file's data (0: from before versioning). """
+    version = data.get('version', 0)
+    return version if isinstance(version, int) and not isinstance(version, bool) else 0
+
+
+def is_newer(data):
+    return file_version(data) > CURRENT_VERSION
+
+
+def upgrades_for(version, namespace=None):
+    """ The (kind, function) pairs that bring data from `version - 1` up to `version`. """
+    namespace = globals() if namespace is None else namespace
+    return [(kind, namespace[f'upgrade_{kind}_v{version}'])
+            for kind in KINDS if f'upgrade_{kind}_v{version}' in namespace]
+
+
+def upgrade(data, from_version=None, namespace=None, target=None):
+    """ Brings a project's data up to the current format, in place, and stamps
+        it with the current version. Returns the versions whose upgrades
+        actually ran (empty when there was nothing to convert).
+
+        Data from a newer Shoggoth is left exactly as it is.
+    """
+    target = CURRENT_VERSION if target is None else target
+    start = file_version(data) if from_version is None else from_version
+    if start > target:
+        return []
+    ran = []
+    for version in range(start + 1, target + 1):
+        steps = upgrades_for(version, namespace)
+        for kind, function in steps:
+            subject = data if kind == 'project' else data.get(kind)
+            if subject:
+                function(subject)
+        if steps:
+            ran.append(version)
+            logger.info('upgraded project %r to format %s', data.get('name'), version)
+    data['version'] = target
+    return ran

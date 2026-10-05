@@ -13,7 +13,9 @@ from shoggoth.card import TEMPLATES, FACE_NAMES, Card
 from shoggoth.encounter_set import EncounterSet, parse_number_span
 from shoggoth.export_profile import ExportProfile
 from shoggoth.guide import Guide
+from shoggoth.i18n import tr
 from shoggoth.project_writer import CloudWriter, Writer, atomic_write
+from shoggoth import version_upgrades
 
 
 type_order = {
@@ -64,6 +66,18 @@ player_type_order = {
 }
 
 
+def level_sort_key(card):
+    """ Orders cards by level: 0, 1, 2, ..., then anything a custom setup
+        calls a level, and cards without a level last.
+    """
+    level = card.front.resolved.level
+    if isinstance(level, int):
+        return (0, level, '')
+    if level is not None:
+        return (1, 0, level)
+    return (2, 0, '')
+
+
 def sort_cards(cards):
     # Separate the linked and bonded cards
     linked, bonded, rest = [], [], []
@@ -83,7 +97,7 @@ def sort_cards(cards):
         type_order.get(card.card_type, 15),
         str(card.front.get('index', 15)),
         class_sort_key(card), # helper to sort the cards within the multi-colored segment if there are any, otherwise defaults to what was here before
-        str(card.front.get('level', 15)),
+        level_sort_key(card),
         str(player_type_order.get(card.card_type, 15)),
         str(card.name),
     ))
@@ -241,6 +255,61 @@ class Project:
         # it (None: unknown, e.g. a project that hasn't been saved yet).
         self._disk_fingerprint = None
         self._load_guide_files()
+        self._upgrade()
+
+    # ── Format version ────────────────────────────────────────────────────
+
+    # The file's format version when it was read, if upgrades had to convert
+    # its data (None otherwise): the next save keeps a copy of the old file.
+    upgraded_from = None
+    # Saved by a newer Shoggoth than this one: opens, but must not be saved.
+    is_newer_format = False
+
+    def _upgrade(self):
+        """ Brings freshly read data up to the current format (see
+            shoggoth.version_upgrades). Purely in memory: the file changes
+            when the user saves. The project isn't marked as having unsaved
+            changes -- the same upgrade simply runs again on the next load.
+        """
+        version = version_upgrades.file_version(self.data)
+        self.is_newer_format = version_upgrades.is_newer(self.data)
+        if version_upgrades.upgrade(self.data):
+            self.upgraded_from = version
+
+    @property
+    def version(self):
+        return version_upgrades.file_version(self.data)
+
+    def problems(self):
+        """ What in this project's data doesn't have the shape the code
+            expects (see shoggoth.schema): wrong value types, and keys nothing
+            knows. A project with problems still opens and renders -- this is
+            for the log and for tests.
+        """
+        from shoggoth.schema import validate_project
+        return validate_project(self.data)
+
+    # ── Requirements ──────────────────────────────────────────────────────
+
+    @property
+    def requires(self):
+        """ What this project is meant to be rendered with -- the Shoggoth
+            version and asset pack commit recorded when it was frozen (see
+            shoggoth/freeze.py) -- or None when it doesn't say.
+        """
+        requires = self.data.get('requires')
+        return requires if isinstance(requires, dict) else None
+
+    @requires.setter
+    def requires(self, value):
+        if value:
+            self.data['requires'] = value
+        else:
+            self.data.pop('requires', None)
+
+    @property
+    def is_frozen(self):
+        return bool((self.requires or {}).get('frozen'))
 
     @classmethod
     def add_change_listener(cls, callback):
@@ -705,6 +774,8 @@ class Project:
         self.id = data['id']
         self._disk_fingerprint = fingerprint
         self._load_guide_files()
+        self.upgraded_from = None
+        self._upgrade()
 
     def save_as(self, file_path):
         """Points the project at a new file and writes it there; the old file
@@ -960,6 +1031,7 @@ class Project:
     def new(name, code, icon):
         """ Returns the base data for a new Project """
         return {
+            'version': version_upgrades.CURRENT_VERSION,
             'name': name,
             'code': code,
             'icon': icon,
