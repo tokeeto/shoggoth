@@ -27,18 +27,15 @@ from shoggoth.export_profile import ExportEntry, USES_SCOPE
 from shoggoth.files import default_export_folder, safe_filename
 from shoggoth.i18n import tr
 from shoggoth.renderer import renderer_for_card
-from shoggoth.settings import EXPORT_SIZES
+from shoggoth import image_sizes
 from shoggoth.arkham_build.exporter import run_arkham_build_export
 from shoggoth.ui.export_widgets import resolve_scope_cards, run_image_export
 
 _MBPRINT_FORMAT, _MBPRINT_QUALITY = 'png', 100
 
 
-def _resolve_size(label):
-    for lbl, size in EXPORT_SIZES:
-        if lbl == label:
-            return size
-    return EXPORT_SIZES[1][1]
+def _size_spec(settings, default):
+    return image_sizes.spec_from_settings(settings, default)
 
 
 def _default_folder(project):
@@ -118,12 +115,12 @@ def _run_images(parent, project, renderer, cards, d):
     cards = sorted(cards, key=lambda c: natural_sort_key(c.project_number))
     folder = _folder_from(project, d['folder'])
     folder.mkdir(parents=True, exist_ok=True)
-    size = _resolve_size(d['size_label'])
+    spec = _size_spec(d, image_sizes.DEFAULT_EXPORT_PRESET)
     kwargs = {
-        "size": size,
+        "size": image_sizes.render_size(spec),
         "bleed": d['bleed'],
-        "format": d['format'],
-        "quality": d['quality'],
+        "format": spec['format'],
+        "quality": spec['quality'],
         "include_backs": d['include_backs'],
         "separate_versions": d['separate_versions'],
         "rotate": d['rotate'],
@@ -141,7 +138,7 @@ def _run_pdf(parent, project, renderer, cards, d):
     import shoggoth
     from shoggoth import pdf_exporter
     folder = _folder_from(project, d['folder'])
-    size = _resolve_size(d['size_label'])
+    size = image_sizes.render_size(_size_spec(d, 'print_ffg'))
     output_path = str(_resolve_path(project, d['output_path']))
     back_output_path = str(_resolve_path(project, d['back_output_path'])) if d.get('back_output_path') else None
     cmyk_profile = shoggoth.app.config.get('Shoggoth', 'cmyk_profile') or None

@@ -18,10 +18,8 @@ from shoggoth.renderer import renderer_for_card
 
 def get_export_size(window):
     """Return the size dict selected in export settings."""
-    from shoggoth.settings import EXPORT_SIZES
-    index = window.config.getint('Shoggoth', 'export_size', 1)
-    index = min(index, len(EXPORT_SIZES) - 1)
-    return EXPORT_SIZES[index][1]
+    from shoggoth import image_sizes
+    return image_sizes.render_size(image_sizes.export_spec(window.config))
 
 
 def _read_export_prefs(window, bleed=None, format=None, quality=None, separate_versions=None, rounded=None):

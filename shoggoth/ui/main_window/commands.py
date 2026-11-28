@@ -65,7 +65,7 @@ def _collect_menu_commands(menu, category: str) -> list[Command]:
 
 def _build_settings_commands(window) -> list[Command]:
     """Commands that directly toggle or set individual settings."""
-    from shoggoth.settings import EXPORT_SIZES
+    from shoggoth import image_sizes
     cat = tr("CMD_CATEGORY_SETTINGS")
     commands: list[Command] = []
 
@@ -110,15 +110,19 @@ def _build_settings_commands(window) -> list[Command]:
         action=toggle('auto_check_updates'),
     ))
 
-    for i, (label, _) in enumerate(EXPORT_SIZES):
-        idx = i
+    def use_preset(key):
+        spec = image_sizes.preset_spec(key)
+        image_sizes.save_spec(window.config, 'export_size', spec)
+        bleed = image_sizes.PRESETS[key].get('bleed')
+        if bleed is not None:
+            window.config.set('Shoggoth', 'export_bleed', bleed)
+        window.config.save()
+
+    for key in image_sizes.PRESETS:
         commands.append(Command(
-            name=tr("CMD_SET_EXPORT_SIZE").format(size=label),
+            name=tr("CMD_SET_EXPORT_SIZE").format(size=image_sizes.preset_label(key)),
             category=cat,
-            action=lambda i=idx: (
-                window.config.set('Shoggoth', 'export_size', i),
-                window.config.save(),
-            ),
+            action=lambda k=key: use_preset(k),
         ))
 
     for fmt in ('PNG', 'JPEG', 'WebP'):

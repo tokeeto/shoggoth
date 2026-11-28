@@ -16,7 +16,7 @@ Useful options:
 
 - **Render rounded card corners**: prints each card at its exact size with rounded corners, so you just cut along the edges. There's no bleed to trim.
 - **Export text as vector PDF text** (experimental): the card text is printed as real text instead of pixels, so it's crisp at any size, even from low-resolution card images.
-- **Size / Format / Quality**: for home printing, the middle size in JPEG at 90–95% quality looks good and keeps the PDF small. A full campaign at print resolution in PNG can take several minutes and produce a PDF of several gigabytes. At the middle size in JPEG, it takes seconds and makes a few hundred megabytes.
+- **Size**: for home printing, **Proof read** (half resolution) looks good and keeps the PDF small. A full campaign at print resolution in PNG can take several minutes and produce a PDF of several gigabytes. At half resolution in JPEG, it takes seconds and makes a few hundred megabytes.
 
 ## Ordering from a print shop
 
@@ -25,7 +25,7 @@ Print shops want every card as a separate page, with **bleed**: an extra margin 
 - **MBPrint**: one card per page at the resolution and format MBPrint expects. Upload the PDF as-is.
 - **Azao**: two PDFs, one with all the fronts and one with all the backs, one card per page, in matching order. Set both output files.
 
-For other shops, check their requirements for card size, bleed and file type. Often an **Images** entry is all you need, with bleed on, the largest size, and the **Order number** file name format, plus *Separate versions* so every physical copy gets its own file. The **MTG** sizes match the 63.5×88 mm cards most shops print. The **FFG** sizes match official cards exactly.
+For other shops, check their requirements for card size, bleed and file type. Often an **Images** entry is all you need, with the **Print, MPC format** use (or **Print, FFG format**) and the **Order number** file name format, plus *Separate versions* so every physical copy gets its own file. The **MTG** cut matches the 63.5×88 mm cards most shops print. The **FFG** cut matches official cards exactly.
 
 ### Color for professional printing
 

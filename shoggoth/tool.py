@@ -14,7 +14,6 @@ else:
 
 
 from shoggoth.files import asset_dir, root_dir
-from shoggoth.settings import EXPORT_SIZES
 from shoggoth import updater
 from os import makedirs
 
@@ -23,6 +22,21 @@ log_file = root_dir / 'session.log'
 if not log_file.exists():
     makedirs(root_dir, exist_ok=True)
 logging.basicConfig(filename=log_file, level=logging.INFO)
+
+
+def _cli_size(args):
+    """ The render size --size/--trim ask for (see image_sizes). """
+    from shoggoth import image_sizes
+    value = str(args.size).strip().lower()
+    if value in image_sizes.PRESETS:
+        spec = image_sizes.preset_spec(value)
+    elif value.isdigit() and int(value) < len(image_sizes.LEGACY_SIZES):
+        spec = image_sizes.from_legacy_index(int(value))
+    elif value.isdigit():
+        spec = {'width_px': int(value), 'trim': args.trim}
+    else:
+        raise SystemExit(f'unknown --size {args.size!r}')
+    return image_sizes.render_size(spec)
 
 
 def run():
@@ -39,7 +53,12 @@ def run():
     parser.add_argument('-o', '--out', metavar='FOLDER', help='Overwrite the default output folder for --render option.')
     parser.add_argument('-b', '--bleed', metavar='BOOL', help='--render mode option. If set, render will output with bleed.')
     parser.add_argument('-f', '--format', metavar='STRING', help='--render mode option. Should be one of jpeg, png or webp. Other formats might be supported, as per PIL documentation.', default='jpeg')
-    parser.add_argument('-s', '--size', metavar='INT', type=int, help='--render mode option. Should be one of 0, 1 or 2, for either full, half or quater resolution.', default=0)
+    parser.add_argument('-s', '--size', metavar='SIZE', default='0',
+                        help='--render mode option: a preset (print_ffg, print_mpc, proof, tts, mini, photoshop), '
+                             'a width in pixels of the cut card, or one of the old sizes 0-5 '
+                             '(0, 1, 2: FFG full, half, quarter resolution; 3, 4, 5: the same in MTG size).')
+    parser.add_argument('--trim', metavar='CUT', default='ffg',
+                        help='--render mode option, with a width as --size: ffg, mtg or full (the uncut canvas).')
     parser.add_argument('-re', '--refresh', metavar='FLAG', help='Re-downloads the asset files. Use in case of corrupt asset folder, or in case of new version.')
     parser.add_argument('--test', help='Runs the test case, and exports the text project.', action='store_true')
     args = parser.parse_args()
@@ -85,7 +104,7 @@ def run():
             renderer_for_card(r, card).export_card_images(
                 card,
                 target_folder,
-                EXPORT_SIZES[args.size][1],
+                _cli_size(args),
                 False,
                 bleed=bool(args.bleed),
                 format=args.format,
@@ -119,7 +138,7 @@ def run():
                 args=(
                     card,
                     target_folder,
-                    EXPORT_SIZES[args.size][1],
+                    _cli_size(args),
                     False,
                 ),
                 kwargs={
