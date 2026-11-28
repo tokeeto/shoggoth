@@ -185,8 +185,9 @@ def test_text_conversion(export, snapshot):
                 "Exceptional.\n"
                 "<free> When a <t>Cultist</t> enemy attacks you, play <name>: "
                 "Cancel that attack---it gets -1 <willpower>.\n"
-                "<for> After this card is played: "
-                "<center><dquote>Not today.<dquoteend></center>"
+                "::: center\n"
+                "<for> After this card is played: <dquote>Not today.<dquoteend>\n"
+                ":::"
             ),
         },
         "back": {"type": "player"},

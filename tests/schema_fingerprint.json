@@ -1,6 +1,6 @@
 {
   "fingerprint": "289d28f8845b6f1bc98de3064905f6abdc776b5bf379ea13e6464d5cb08ae168",
-  "schema_version": 0,
+  "schema_version": 1,
   "shape": {
     "AssetRequirement": {
       "branch": "str | None",

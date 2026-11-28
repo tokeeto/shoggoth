@@ -111,6 +111,7 @@ class SettingsManager:
             'show_regions': False,
             'preview_resolution': 0,
             'enable_ligatures': True,
+            'tag_brackets': '<',
             # Appearance
             'color_scheme': 'system',
             'ui_style': 'Fusion',
@@ -363,6 +364,16 @@ class SettingsDialog(QDialog):
         self.enable_ligatures_checkbox = QCheckBox(tr("OPT_ENABLE_LIGATURES"))
         self.enable_ligatures_checkbox.setToolTip(tr("HELP_ENABLE_LIGATURES"))
         editor_layout.addRow(tr("LABEL_ENABLE_LIGATURES"), self.enable_ligatures_checkbox)
+
+        # How tags are typed and shown; they are always stored as <tag>
+        self.tag_brackets_combo = QComboBox()
+        self.tag_brackets_combo.addItem(tr("<b>bold</b>  (angle brackets)"), '<')
+        self.tag_brackets_combo.addItem(tr("[b]bold[/b]  (square brackets)"), '[')
+        self.tag_brackets_combo.setToolTip(tr(
+            "How text tags are shown and typed in the editor. Cards are always saved with "
+            "<angle brackets>, so the project file reads the same either way. Takes effect "
+            "for editors opened after the change."))
+        editor_layout.addRow(tr("Tag brackets:"), self.tag_brackets_combo)
 
         editor_group.setLayout(editor_layout)
         layout.addWidget(editor_group)
@@ -673,6 +684,8 @@ class SettingsDialog(QDialog):
         self.enable_ligatures_checkbox.setChecked(
             self.settings.getboolean('Shoggoth', 'enable_ligatures', True)
         )
+        index = self.tag_brackets_combo.findData(self.settings.get('Shoggoth', 'tag_brackets', '<'))
+        self.tag_brackets_combo.setCurrentIndex(max(index, 0))
 
         # Appearance settings
         saved_style = self.settings.get('Shoggoth', 'ui_style', 'Fusion')
@@ -736,6 +749,7 @@ class SettingsDialog(QDialog):
         self.settings.set('Shoggoth', 'show_rounded', self.show_rounded_checkbox.isChecked())
         self.settings.set('Shoggoth', 'show_regions', self.show_regions_checkbox.isChecked())
         self.settings.set('Shoggoth', 'enable_ligatures', self.enable_ligatures_checkbox.isChecked())
+        self.settings.set('Shoggoth', 'tag_brackets', self.tag_brackets_combo.currentData())
 
         from shoggoth.ui.text_editor import refresh_ligature_setting
         refresh_ligature_setting()

@@ -165,33 +165,33 @@ def bands(image):
 
 
 def test_align_top_is_the_default(rich_text):
-    assert ink(render(rich_text, '<align top>Text', TALL)) == ink(render(rich_text, 'Text', TALL))
+    assert ink(render(rich_text, '::: valign top\nText', TALL)) == ink(render(rich_text, 'Text', TALL))
 
 
-def test_valign_is_align_center(rich_text):
-    assert ink(render(rich_text, '<valign>Text', TALL)) == ink(render(rich_text, '<align center>Text', TALL))
+def test_valign_defaults_to_center(rich_text):
+    assert ink(render(rich_text, '::: valign\nText', TALL)) == ink(render(rich_text, '::: valign center\nText', TALL))
 
 
 @pytest.mark.parametrize('text', ['Happy', 'First\nHappy', 'First line that wraps around in the box here\nHappy'])
 def test_align_bottom_puts_the_last_line_at_the_bottom(rich_text, text):
-    bottom = bands(render(rich_text, f'<align bottom>{text}', TALL))[-1][1]
+    bottom = bands(render(rich_text, f'::: valign bottom\n{text}', TALL))[-1][1]
     assert BOX_BOTTOM - 3 <= bottom <= BOX_BOTTOM, f'last line ends at {bottom}'
 
 
 def test_align_bottom_field_setting_matches_the_tag(rich_text):
-    tag = render(rich_text, '<align bottom>Happy', TALL)
+    tag = render(rich_text, '::: valign bottom\nHappy', TALL)
     assert ink(render(rich_text, 'Happy', TALL, valignment='bottom')) == ink(tag)
 
 
 def test_align_bottom_section_leaves_top_section_alone(rich_text):
     top = bands(render(rich_text, 'Top', TALL))[0]
-    image = render(rich_text, 'Top\n<align bottom>Happy', TALL)
+    image = render(rich_text, 'Top\n::: valign bottom\nHappy', TALL)
     assert bands(image)[0] == top
     assert bands(image)[-1][1] >= BOX_BOTTOM - 3
 
 
 def test_center_is_centered_between_top_and_bottom_sections(rich_text):
-    image = render(rich_text, 'Top\n<align center>HHH\n<align bottom>Happy', TALL)
+    image = render(rich_text, 'Top\n::: valign center\nHHH\n::: valign bottom\nHappy', TALL)
     (_, top_end), (middle_start, middle_end), (bottom_start, bottom_end) = bands(image)
     assert bottom_end >= BOX_BOTTOM - 3
     above, below = middle_start - top_end, bottom_start - middle_end
@@ -203,7 +203,7 @@ def test_align_bottom_in_a_polygon(rich_text):
     polygon = [(10, 10), (WIDTH - 10, 10), (WIDTH / 2, TALL - 10), (10, 10)]
     text = 'Words going down into the narrow part of the shape'
     plain = bands(render(rich_text, text, TALL, polygon=polygon))
-    low = bands(render(rich_text, f'<align bottom>{text}', TALL, polygon=polygon))
+    low = bands(render(rich_text, f'::: valign bottom\n{text}', TALL, polygon=polygon))
     assert low[-1][1] > plain[-1][1], 'text did not move down'
     assert low[-1][1] <= BOX_BOTTOM
 

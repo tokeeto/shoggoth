@@ -4,7 +4,22 @@
 
 Every tag you can use in card text. For explanations and examples, see [Writing card text](writing-text.md) and [Advanced text](advanced-text.md). Inside Shoggoth, **Help → Text options** shows this list too. Tags aren't case-sensitive.
 
+## Line styles
+
+A line of its own starting with `:::`. Options are separated by commas; a bare `:::` line ends the block. See [Line styles](advanced-text.md#line-styles).
+
+| Line | Effect |
+|---|---|
+| `::: center`, `::: left`, `::: right` … `:::` | Alignment |
+| `::: blockquote` (or `::: story`) … `:::` | Story text style |
+| `::: indent N` … `:::` | Indent by N pixels |
+| `::: margin N` | N pixels of vertical space (no closing line) |
+| `::: hr` | Horizontal rule (no closing line) |
+| `::: valign top`, `center`, `bottom` | Vertical position of the text from this line on (no closing line). See [Vertical alignment](advanced-text.md#vertical-alignment). |
+
 ## Formatting
+
+With **Settings → Display → Tag brackets** set to square brackets, every tag can also be typed as `[b]` … `[/b]`; it's saved as `<b>` … `</b>`.
 
 | Tag | Effect |
 |---|---|
@@ -15,17 +30,11 @@ Every tag you can use in card text. For explanations and examples, see [Writing 
 | `<u>` … `</u>` | Underline |
 | `<dbl>` … `</dbl>` | Double underline (headings) |
 | `<s>` … `</s>` | Strikethrough |
-| `<center>`, `<left>`, `<right>` (and closing tags) | Alignment |
-| `<blockquote>` … `</blockquote>` | Story text style |
 | `<size N>` … `</size>` | Font size in card pixels |
 | `<font "name">` … `</font>` | Another font. See [Using your own fonts](fonts.md). |
 | `<color "red">` … `</color>` | Text color: a color name, `#rrggbb` or `rgb(r, g, b)`. See [Colored text](advanced-text.md#colored-text). |
-| `<indent N>` … `</indent>` | Indent by N pixels |
-| `<margin N>` | N pixels of vertical space |
 | `<spacing X>` | Letter spacing (1 is normal) |
-| `<align top>`, `<align center>`, `<align bottom>` | Vertical position of the text from this line on. See [Vertical alignment](advanced-text.md#vertical-alignment). |
 | `<br>` | Line break |
-| `<hr>` | Horizontal rule |
 | `<image src="path" color="…">` | An inline image. `color` is optional: `inverted` or a color. |
 | `- ` at the start of a line | Bulleted list item |
 

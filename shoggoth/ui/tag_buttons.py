@@ -15,7 +15,8 @@ from shoggoth.i18n import tr
 # name -> spec. `label` is a translation key, or `icon_glyph` shows a glyph of the icon
 # font instead (falling back to the literal tag text when the font isn't available).
 TAG_BUTTON_SPECS = {
-    'story': {'kind': 'pair', 'label': "TAG_BTN_STORY", 'start': '<blockquote>', 'end': '</blockquote>'},
+    # line styles: inserted on lines of their own (see ArkhamTextEdit)
+    'story': {'kind': 'pair', 'label': "TAG_BTN_STORY", 'start': '::: blockquote', 'end': ':::'},
     'forced': {'kind': 'single', 'label': "TAG_BTN_FORCED", 'tag': '<for>'},
     'revelation': {'kind': 'single', 'label': "TAG_BTN_REVELATION", 'tag': '<rev>'},
     'put_into_play': {'kind': 'single', 'label': "TAG_BTN_PUT_INTO_PLAY",
@@ -23,7 +24,7 @@ TAG_BUTTON_SPECS = {
     'elder_sign': {'kind': 'single', 'icon_glyph': 'E', 'tag': '<elder_sign>'},
     'bold': {'kind': 'pair', 'label': "TAG_BTN_BOLD", 'start': '<b>', 'end': '</b>', 'style': 'bold'},
     'italic': {'kind': 'pair', 'label': "TAG_BTN_ITALIC", 'start': '<i>', 'end': '</i>', 'style': 'italic'},
-    'valign': {'kind': 'single', 'label': "TAG_BTN_VALIGN", 'tag': '<valign>'},
+    'valign': {'kind': 'single', 'label': "TAG_BTN_VALIGN", 'tag': '::: valign center'},
     'image': {'kind': 'single', 'label': "TAG_BTN_IMAGE", 'tag': '<image src="path" color="red">',
               'select': 'path'},
 }

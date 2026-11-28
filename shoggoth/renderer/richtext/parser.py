@@ -2,8 +2,9 @@
 
 `_tokenize` scans the string into `Token`s (running the string/token pre- and
 post-passes in `preprocess`). `_resolve_to_pieces` then folds every style-only
-token (`<b>`, `<font>`, `<color>`, `<indent>`, `<center>`, `<size>`, `<u>`, `<dbl>`,
-`<s>`, `<blockquote>`, ...) into the `Style` of the pieces it covers and drops it, so
+token (`<b>`, `<font>`, `<color>`, `<size>`, `<u>`, `<dbl>`, `<s>`, and the alignment/
+indent/quote tokens of `:::` line styles) into the `Style` of the pieces it covers
+and drops it, so
 the layout engine only sees space-occupying pieces (`TEXT`, `SPACE`, `ICON`,
 `IMAGE`, `HR`), flow breaks (`BREAK`, `PAR`, `HR_BREAK`, `VSPACE`) and the
 `VALIGN` marker.
@@ -12,11 +13,12 @@ the layout engine only sees space-occupying pieces (`TEXT`, `SPACE`, `ICON`,
 from PIL import ImageColor
 
 from shoggoth.renderer.richtext import preprocess
+from shoggoth.renderer.richtext.line_styles import is_line_style, line_style_tokens
 from shoggoth.renderer.richtext.model import (
     Align, Piece, PieceType, Style, Token, TokenType,
 )
 from shoggoth.renderer.richtext.tags import (
-    COLOR_RE, FONT_RE, IMAGE_RE, INDENT_RE, MARGIN_RE, SIZE_RE, SPACING_RE,
+    COLOR_RE, FONT_RE, IMAGE_RE, SIZE_RE, SPACING_RE,
     parse_tag_attributes, trie_match,
 )
 
@@ -37,6 +39,39 @@ def _tokenize(text, tags, resources, *, project, french_punctuation):
     for tag, replacement in tags.replacement_order:
         text = text.replace(tag, replacement)
 
+    # One token list per source line. A `:::` line becomes a line of control
+    # tokens only, which takes no vertical space (collapse_control_lines);
+    # consecutive ones share one line, since a run of control-only lines at
+    # the end would otherwise leave an empty paragraph behind.
+    lines = []
+    open_blocks = []
+    after_line_style = False
+    for line in text.split('\n'):
+        if not is_line_style(line):
+            lines.append(_tokenize_line(line, tags, resources, project))
+            after_line_style = False
+            continue
+        for line_tokens, is_rule in line_style_tokens(line, open_blocks):
+            if after_line_style and not is_rule:
+                lines[-1].extend(line_tokens)
+            else:
+                lines.append(list(line_tokens))
+            after_line_style = not is_rule
+
+    tokens = []
+    for index, line_tokens in enumerate(lines):
+        if index:
+            tokens.append(Token(TokenType.NEWLINE))
+        tokens.extend(line_tokens)
+
+    if french_punctuation:
+        tokens = preprocess.merge_french_spacing(tokens)
+    tokens = preprocess.collapse_control_lines(tokens)
+    tokens = preprocess.merge_hr_breaks(tokens)
+    return tokens
+
+
+def _tokenize_line(text, tags, resources, project):
     formatting_trie = tags.formatting_trie
     icon_trie = tags.icon_trie
     tokens = []
@@ -45,11 +80,6 @@ def _tokenize(text, tags, resources, *, project, french_punctuation):
 
     while position < length:
         character = text[position]
-
-        if character == '\n':
-            tokens.append(Token(TokenType.NEWLINE))
-            position += 1
-            continue
 
         if character == ' ':
             tokens.append(Token(TokenType.TEXT, ' '))
@@ -61,9 +91,6 @@ def _tokenize(text, tags, resources, *, project, french_punctuation):
             if payload is not None:
                 tokens.append(payload)
                 position += matched_length
-                if (payload.type is TokenType.INDENT_POP
-                        and position < length and text[position] == '\n'):
-                    position += 1   # </indent> eats its trailing newline
                 continue
 
             glyph, matched_length = trie_match(icon_trie, text, position)
@@ -76,9 +103,6 @@ def _tokenize(text, tags, resources, *, project, french_punctuation):
                 consumed = _match_parametric(text[position:], tokens, resources, project)
                 if consumed:
                     position += consumed
-                    if (tokens and tokens[-1].type is TokenType.INDENT_PUSH
-                            and position < length and text[position] == '\n'):
-                        position += 1   # <indent N> eats its trailing newline
                     continue
 
         start = position
@@ -86,11 +110,6 @@ def _tokenize(text, tags, resources, *, project, french_punctuation):
         while position < length and text[position] not in _RUN_STOPS:
             position += 1
         tokens.append(Token(TokenType.TEXT, text[start:position]))
-
-    if french_punctuation:
-        tokens = preprocess.merge_french_spacing(tokens)
-    tokens = preprocess.collapse_control_lines(tokens)
-    tokens = preprocess.merge_hr_breaks(tokens)
     return tokens
 
 
@@ -100,16 +119,6 @@ def _match_parametric(remaining, tokens, resources, project):
     match = SIZE_RE.match(remaining)
     if match:
         tokens.append(Token(TokenType.SIZE, int(match[1])))
-        return len(match[0])
-
-    match = INDENT_RE.match(remaining)
-    if match:
-        tokens.append(Token(TokenType.INDENT_PUSH, int(match[1])))
-        return len(match[0])
-
-    match = MARGIN_RE.match(remaining)
-    if match:
-        tokens.append(Token(TokenType.MARGIN, int(match[1])))
         return len(match[0])
 
     match = SPACING_RE.match(remaining)

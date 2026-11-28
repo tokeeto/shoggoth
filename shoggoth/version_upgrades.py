@@ -54,8 +54,23 @@ class NewerProjectError(Exception):
 
 # ── Upgrades ─────────────────────────────────────────────────────────────────
 #
-# Version 0 is every file from before versioning (no `version` key); it is
-# also what this Shoggoth writes, so there is nothing to convert yet.
+# Version 0 is every file from before versioning (no `version` key).
+
+def upgrade_cards_v1(cards):
+    """ Format 1 splits card markup into text styles (`<b>`, `<font>`, ...,
+        unchanged) and line styles: `:::` lines replace the line-level tags
+        `<center>`/`<left>`/`<right>`, `<indent N>`, `<blockquote>`,
+        `<margin N>`, `<hr>` and `<align X>`/`<valign>` in every text field
+        of both faces. See shoggoth/renderer/richtext/line_styles.py. """
+    from shoggoth.renderer.richtext.line_styles import has_legacy_line_tags, legacy_to_line_styles
+    for card in cards:
+        for side in ('front', 'back'):
+            face = card.get(side)
+            if not isinstance(face, dict):
+                continue
+            for key, value in face.items():
+                if has_legacy_line_tags(value):
+                    face[key] = legacy_to_line_styles(value)
 
 
 # ── Running them ─────────────────────────────────────────────────────────────

@@ -1,0 +1,42 @@
+{
+    "name": "Line styles",
+    "id": "p1",
+    "encounter_sets": [],
+    "cards": [
+        {
+            "id": "c1",
+            "name": "Centered",
+            "front": {
+                "type": "asset",
+                "text": "<b>Fast.</b> Play when...\nCentered line\nAfter",
+                "flavor_text": "::: blockquote\nThe fog rolls in.\n::: right\n— Someone\n:::\n:::"
+            },
+            "back": {
+                "type": "player"
+            }
+        },
+        {
+            "id": "c2",
+            "name": "Indented",
+            "front": {
+                "type": "treachery",
+                "text": "::: indent 40\nIndented\n:::\nNot\n::: hr\n::: valign bottom, margin 20\nAt the bottom split"
+            },
+            "back": {
+                "type": "encounter"
+            }
+        },
+        {
+            "id": "c3",
+            "name": "Plain",
+            "front": {
+                "type": "skill",
+                "text": "<i>Nothing</i> to do here <action>."
+            },
+            "back": {
+                "type": "player"
+            }
+        }
+    ],
+    "version": 1
+}

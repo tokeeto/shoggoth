@@ -22,7 +22,7 @@ from shoggoth.schema.types import (
 # Bumped whenever a stored shape changes in a way old files need converting
 # for; see shoggoth/version_upgrades.py. tests/schema_fingerprint.json pins
 # the schema to this number so a change can't go unnoticed.
-SCHEMA_VERSION = 0
+SCHEMA_VERSION = 1
 
 
 class _Stored(BaseModel):

@@ -11,6 +11,8 @@ import math
 import re
 
 from shoggoth.files import font_dir
+from shoggoth.renderer.richtext.line_styles import LINE_STYLE_RE
+from shoggoth.renderer.richtext.tags import to_angle_brackets, to_square_brackets
 
 _editor_font_family = None
 _editor_font_choice = None
@@ -71,6 +73,24 @@ def _ligatures_enabled():
     if config is None:
         return True
     return config.getboolean('Shoggoth', 'enable_ligatures', True)
+
+
+def square_brackets_enabled():
+    """The 'tag_brackets' setting: True when the user types and sees tags as
+    `[b]` instead of `<b>`. Stored text always uses `<...>`."""
+    import shoggoth
+    config = getattr(getattr(shoggoth, 'app', None), 'config', None)
+    return config is not None and config.get('Shoggoth', 'tag_brackets', '<') == '['
+
+
+def to_editor_markup(text):
+    """Stored markup -> what the editor shows (see square_brackets_enabled)."""
+    return to_square_brackets(text) if text and square_brackets_enabled() else text
+
+
+def from_editor_markup(text):
+    """What the editor shows -> stored markup."""
+    return to_angle_brackets(text) if text and square_brackets_enabled() else text
 
 
 def _resolve_editor_font_family():
@@ -208,7 +228,9 @@ class ArkhamTextHighlighter(QSyntaxHighlighter):
             'right', 'story', 'blockquote', 'quote', 'dquote', 'quoteend', 'dquoteend',
             'n', 'name', 'copy', 'exi', 'exn', 'esn', 'est', 'esi', 'copyright',
             'image', 'margin', 's', 'align', 'valign',
-            '/center', '/left', '/right', '/story', '/blockquote', '/s'
+            '/center', '/left', '/right', '/story', '/blockquote', '/s',
+            'size', '/size', 'font', '/font', 'color', '/color', 'spacing', 'indent', '/indent',
+            'u', '/u', 'dbl', '/dbl', 'hr', 'br'
         }
 
         self.format_tags = {
@@ -275,9 +297,9 @@ class ArkhamTextHighlighter(QSyntaxHighlighter):
         # Compile patterns
         self.tag_pattern = re.compile(r'<([^>]+)>|\[([^\]]+)\]')
         self.double_bracket_pattern = re.compile(r'\[\[.*?\]\]')
-        self.bold_pattern = re.compile(r'<b>.*?</b>')
-        self.italic_pattern = re.compile(r'<i>.*?</i>')
-        self.trait_pattern = re.compile(r'<t>.*?</t>')
+        self.bold_pattern = re.compile(r'[<\[]b[>\]].*?[<\[]/b[>\]]')
+        self.italic_pattern = re.compile(r'[<\[]i[>\]].*?[<\[]/i[>\]]')
+        self.trait_pattern = re.compile(r'[<\[]t[>\]].*?[<\[]/t[>\]]')
 
     def highlightBlock(self, text):
         """Apply syntax highlighting to a block of text"""
@@ -285,6 +307,11 @@ class ArkhamTextHighlighter(QSyntaxHighlighter):
         is_dark = self._detect_dark()
         if is_dark != self._is_dark:
             self._build_formats(is_dark)
+
+        # A line style line (`::: center, indent 40`) is one tag
+        if LINE_STYLE_RE.match(text):
+            self.setFormat(0, len(text), self.formats['tag'])
+            return
 
         # First, handle bold and italic (these override other highlighting)
         for match in self.bold_pattern.finditer(text):
@@ -405,12 +432,15 @@ class _LiveTextEditMixin:
 
     def toPlainText(self):
         raw = self.document().toRawText()
-        return raw.replace(_PARAGRAPH_SEPARATOR, '\n').replace(_LINE_SEPARATOR, _BREAK_TAG)
+        text = raw.replace(_PARAGRAPH_SEPARATOR, '\n').replace(_LINE_SEPARATOR, _BREAK_TAG)
+        return from_editor_markup(text)
 
     def setPlainText(self, text):
         # '\n' already becomes a real paragraph break via Qt's own setPlainText; only
         # '<br>' needs translating up front so it displays as a soft break in place.
-        super().setPlainText(text.replace(_BREAK_TAG, _LINE_SEPARATOR) if text else text)
+        if text:
+            text = to_editor_markup(text.replace(_BREAK_TAG, _LINE_SEPARATOR))
+        super().setPlainText(text)
         self._mark_all_paragraph_breaks()
 
 
@@ -481,9 +511,6 @@ class ArkhamTextEdit(_LiveTextEditMixin, QTextEdit):
 
             # Special text tags
             '<for>', '<prey>', '<rev>', '<spawn>', '<obj>', '<objective>',
-            '<center>', '</center>', '<left>', '</left>', '<right>', '</right>',
-            '<story>', '</story>', '<blockquote>', '</blockquote>',
-            '<align top>', '<align center>', '<align bottom>',
 
             # Icon tags - stats
             '<agility>', '<agi>', '[agility]',
@@ -521,6 +548,12 @@ class ArkhamTextEdit(_LiveTextEditMixin, QTextEdit):
             '<copyright>',
         ]
 
+        if square_brackets_enabled():
+            tags = [to_square_brackets(tag) for tag in tags]
+        # Line styles: a `:::` line of their own (see richtext/line_styles.py)
+        tags += ['::: center', '::: left', '::: right', '::: indent 40', '::: blockquote',
+                 '::: margin 20', '::: hr', '::: valign center', '::: valign bottom', ':::']
+
         # Create completer
         self.completer = QCompleter(tags)
         self.completer.setWidget(self)
@@ -556,11 +589,18 @@ class ArkhamTextEdit(_LiveTextEditMixin, QTextEdit):
         text = cursor.block().text()
         position = cursor.positionInBlock()
 
-        # Look backwards for '<' or '[['
+        # A line style is typed at the start of its own line
+        if text[:position].lstrip().startswith(':'):
+            return text[:position].lstrip()
+
+        # Look backwards for '<' (or '[' with square brackets) or '[['
+        opener = '[' if square_brackets_enabled() else '<'
         start = -1
         for i in range(position - 1, -1, -1):
-            if text[i] == '<':
+            if text[i] == opener:
                 start = i
+                if opener == '[' and i > 0 and text[i - 1] == '[':
+                    start = i - 1
                 break
             elif i > 0 and text[i-1:i+1] == '[[':
                 start = i - 1
@@ -606,7 +646,7 @@ class ArkhamTextEdit(_LiveTextEditMixin, QTextEdit):
         completion_prefix = self.text_under_cursor()
 
         # Show completer if we typed '<' or '[['
-        if completion_prefix and (completion_prefix.startswith('<') or completion_prefix.startswith('[[')):
+        if completion_prefix and completion_prefix[0] in '<[:':
             if completion_prefix != self.completer.completionPrefix():
                 self.completer.setCompletionPrefix(completion_prefix)
                 self.completer.popup().setCurrentIndex(
@@ -630,10 +670,27 @@ class ArkhamTextEdit(_LiveTextEditMixin, QTextEdit):
         """Insert a formatting tag pair around selected text or at cursor"""
         self.insert_tag_pair(f'<{tag}>', f'</{tag}>')
 
+    def _on_own_lines(self, start_tag, end_tag, cursor):
+        """A line style pair ('::: x' ... ':::') must sit on lines of its own."""
+        if not start_tag.lstrip().startswith(':::'):
+            return start_tag, end_tag
+        if cursor.selectionStart() != cursor.document().findBlock(cursor.selectionStart()).position():
+            start_tag = '\n' + start_tag
+        if not start_tag.endswith('\n'):
+            start_tag += '\n'
+        if end_tag and not end_tag.startswith('\n'):
+            end_tag = '\n' + end_tag
+        end_block = cursor.document().findBlock(cursor.selectionEnd())
+        if end_tag and cursor.selectionEnd() != end_block.position() + end_block.length() - 1:
+            end_tag += '\n'
+        return start_tag, end_tag
+
     def insert_tag_pair(self, start_tag, end_tag):
         """Wrap the selection in start_tag/end_tag; with no selection, insert the pair
-        and leave the cursor between them."""
+        and leave the cursor between them. Tags are given in stored form (`<b>`)
+        and inserted as the editor shows them."""
         cursor = self.textCursor()
+        start_tag, end_tag = self._on_own_lines(to_editor_markup(start_tag), to_editor_markup(end_tag), cursor)
 
         if cursor.hasSelection():
             cursor.insertText(f'{start_tag}{cursor.selectedText()}{end_tag}')
@@ -649,6 +706,11 @@ class ArkhamTextEdit(_LiveTextEditMixin, QTextEdit):
         substring of the tag to leave selected afterwards so it can be typed over."""
         cursor = self.textCursor()
         cursor.setPosition(cursor.selectionEnd())
+        tag = to_editor_markup(tag)
+        if tag.startswith(':::'):
+            # a line style: a line of its own, before the cursor's line
+            cursor.movePosition(QTextCursor.StartOfBlock)
+            tag += '\n'
         start = cursor.position()
         cursor.insertText(tag)
         if select and select in tag:
