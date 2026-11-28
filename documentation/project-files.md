@@ -93,7 +93,7 @@ shoggoth -r my_project.json -o out/ -f png -b 1
 | `-o FOLDER` | Where to put the images (default: next to the project) |
 | `-f FORMAT` | `jpeg` (default), `png` or `webp` |
 | `-s N` | Size: `0`, `1` or `2` for full, half or quarter resolution (FFG trim). `3`, `4` and `5` are the same in MTG trim. |
-| `-b 1` | Include bleed (leave it out for no bleed) |
+| `-b 1` | Include bleed: the FFG bleed with sizes 0–2, the MPC bleed with 3–5 (leave it out for no bleed) |
 
 If the project is [frozen](freezing.md), it is rendered with the templates in its `shoggoth` folder. If it only names what it was made with and you run something else, a warning is printed and the render goes ahead.
 
