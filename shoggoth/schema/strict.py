@@ -35,9 +35,17 @@ def type_has_key(face, key):
         Such a key isn't a typo -- user-defined text fields and whatever a
         custom template uses need no declaration.
     """
-    if key in face.data or key in face.fallback:
-        return True
-    return any(key in variant.get('set', {}) for variant in face.fallback.get('variants') or [])
+    keys = (key, f'{key}_region')  # a text field is known by its region
+    for source in face._inherit_chain():
+        if any(k in source.data for k in keys):
+            return True
+        for layer in source.fallback:
+            if any(k in layer for k in keys):
+                return True
+            for variant in layer.get('variants') or []:
+                if any(k in (variant.get('set') or {}) for k in keys):
+                    return True
+    return False
 
 
 def check_face_key(face, key):

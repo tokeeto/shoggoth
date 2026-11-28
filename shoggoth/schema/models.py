@@ -22,7 +22,7 @@ from shoggoth.schema.types import (
 # Bumped whenever a stored shape changes in a way old files need converting
 # for; see shoggoth/version_upgrades.py. tests/schema_fingerprint.json pins
 # the schema to this number so a change can't go unnoticed.
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 0
 
 
 class _Stored(BaseModel):
@@ -36,6 +36,8 @@ class FaceModel(_Stored):
         as a type's defaults file provides them.
     """
     type: str | None = None
+    # {'card': id, 'face': 'front'|'back'}: the face this one inherits from
+    inherit: dict[str, Any] | None = None
 
     # printed text
     name: str | None = None
@@ -62,6 +64,7 @@ class FaceModel(_Stored):
     # game values
     classes: list[str] | str | None = None
     level: int | str | None = None
+    dreaming: bool | None = None   # level overlay swapped for the dreaming one
     cost: StoredStat = None
     health: StoredStat = None
     sanity: StoredStat = None
@@ -198,6 +201,7 @@ FACE_KEY_FAMILIES: list[tuple[str, Any]] = [
     (r'.+_format', str | None),
     (r'.+_template', str | None),
     (r'image\d+', str | None),
+    (r'.+_unique', str | bool | None),   # the unique star of a text field: '<unique>' or ''
 ]
 
 # Old-format defaults files spell a conditional value as '<key>_<class>'.
@@ -221,6 +225,7 @@ class CardMeta(_Stored):
     investigator: str | None = None
     sorting: bool | None = None
     modified: float | str | None = None   # cloud merge timestamp
+    arkham_build: dict[str, Any] | None = None  # overrides for the arkham.build export
 
 
 class CardModel(_Stored):
@@ -240,7 +245,6 @@ class CardModel(_Stored):
     code: str | None = None
     subtitle: str | None = None
     thumbnail_url: str | None = None
-    back_thumbnail_url: str | None = None
     meta: CardMeta | None = None
     # pre-meta spellings, still read as fallbacks by project.sort_cards
     bonded: list[str] | str | None = None
@@ -320,7 +324,6 @@ class ProjectModel(_Stored):
     icon: str | None = None
     default_copyright: str | None = None
     language: str | None = None
-    hosting_url: str | None = None
     meta: ProjectMeta | None = None
     requires: Requirements | None = None
     cards: list[dict[str, Any]] = Field(default_factory=list)

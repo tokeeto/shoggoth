@@ -8,7 +8,7 @@ A Shoggoth project is a plain, readable JSON file. Most people never need to ope
 
 ```json
 {
-  "version": 1,
+  "version": 0,
   "name": "The Shadow over Innsmouth",
   "code": "TSOI",
   "icon": "icons/tsoi.png",
@@ -50,7 +50,13 @@ The quickest way to learn the format is to make a card in Shoggoth and look at i
 
 ## Older and newer project files
 
-When the format changes, Shoggoth converts older projects as it opens them. Nothing is written until you save; the first time you save a converted project, the file as it was is kept next to it as `my_project.json.v0.bak` (with the old version number), so you can still open it in the Shoggoth that wrote it.
+When you open a project saved in an older format, Shoggoth asks what to do:
+
+- **Upgrade** converts it to the current format. Nothing is written until you save; the first time you save a converted project, the file as it was is kept next to it as `my_project.json.v0.bak` (with the old version number), so you can still open it in the Shoggoth that wrote it.
+- **Ignore** opens it exactly as it is. Parts of it may not look or work right, and saving keeps the old format number, so you'll be asked again next time.
+- **Cancel** closes it again.
+
+Rendering from the command line (`shoggoth -r`) and the terminal preview (`-d`) always convert, in memory only: they never save.
 
 A project saved by a *newer* Shoggoth than yours still opens, with a warning, but can't be saved: your version would throw away what it doesn't understand. Update Shoggoth to work on it.
 

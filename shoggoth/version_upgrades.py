@@ -54,8 +54,8 @@ class NewerProjectError(Exception):
 
 # ── Upgrades ─────────────────────────────────────────────────────────────────
 #
-# Version 1 is the first versioned format; it is what unversioned files
-# already contained, so there is nothing to convert.
+# Version 0 is every file from before versioning (no `version` key); it is
+# also what this Shoggoth writes, so there is nothing to convert yet.
 
 
 # ── Running them ─────────────────────────────────────────────────────────────

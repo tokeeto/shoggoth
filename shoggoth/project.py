@@ -13,7 +13,6 @@ from shoggoth.card import TEMPLATES, FACE_NAMES, Card
 from shoggoth.encounter_set import EncounterSet, parse_number_span
 from shoggoth.export_profile import ExportProfile
 from shoggoth.guide import Guide
-from shoggoth.i18n import tr
 from shoggoth.project_writer import CloudWriter, Writer, atomic_write
 from shoggoth import version_upgrades
 
@@ -244,9 +243,12 @@ class Project:
     _guide_prints = {}
     missing_guide_files = {}
 
-    def __init__(self, file_path, data):
+    def __init__(self, file_path, data, upgrade=True):
+        """ upgrade=False leaves data from an older format as it is (see
+            needs_upgrade / apply_upgrades): the UI asks before converting. """
         self.file_path = file_path
         self.data = data
+        self.upgrade_declined = not upgrade
         if 'id' not in self.data:
             self.data['id'] = str(uuid4())
         self.id = data['id']
@@ -264,21 +266,40 @@ class Project:
     upgraded_from = None
     # Saved by a newer Shoggoth than this one: opens, but must not be saved.
     is_newer_format = False
+    # Opened from an older format without converting it (the user chose
+    # "Ignore"): the data stays as it was, and is saved with its old version.
+    upgrade_declined = False
 
     def _upgrade(self):
         """ Brings freshly read data up to the current format (see
             shoggoth.version_upgrades). Purely in memory: the file changes
             when the user saves. The project isn't marked as having unsaved
             changes -- the same upgrade simply runs again on the next load.
+            Does nothing while upgrade_declined is set.
         """
         version = version_upgrades.file_version(self.data)
         self.is_newer_format = version_upgrades.is_newer(self.data)
+        if self.upgrade_declined:
+            return
         if version_upgrades.upgrade(self.data):
             self.upgraded_from = version
 
     @property
     def version(self):
+        """ The format version the project's data is in. """
         return version_upgrades.file_version(self.data)
+
+    @property
+    def needs_upgrade(self):
+        """ Whether the data is in an older format than this Shoggoth writes
+            (only when it was opened with upgrade=False). """
+        return not self.is_newer_format and self.version < version_upgrades.CURRENT_VERSION
+
+    def apply_upgrades(self):
+        """ Converts a project opened with upgrade=False to the current
+            format, in memory (like a normal load does). """
+        self.upgrade_declined = False
+        self._upgrade()
 
     def problems(self):
         """ What in this project's data doesn't have the shape the code
@@ -707,17 +728,21 @@ class Project:
                 raise Exception('Invalid project file.') from None
 
     @staticmethod
-    def load(file_path):
+    def load(file_path, upgrade=True):
         """Load a project file -- a ModificationProject when the file is a
-        modification of another project (see shoggoth.modification)."""
+        modification of another project (see shoggoth.modification).
+
+        A file in an older format is converted in memory, unless upgrade is
+        False: then it's left as it is, and `needs_upgrade` says so (the UI
+        asks the user, then calls `apply_upgrades`)."""
         with open(file_path, 'r', encoding='utf-8') as f:
             data = json.load(f)
         from shoggoth.modification import ModificationProject, is_modification_data
         if is_modification_data(data):
-            return ModificationProject.load(file_path)
+            return ModificationProject.load(file_path, upgrade=upgrade)
         Project._validate(data)
         fingerprint = _fingerprint(data)  # before __init__ adds a missing id
-        project = Project(file_path, data)
+        project = Project(file_path, data, upgrade=upgrade)
         project._disk_fingerprint = fingerprint
         return project
 

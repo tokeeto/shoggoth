@@ -122,10 +122,10 @@ def atomic_write(filepath, data, mode="w", **kwargs):
         raise
 
 KEY_ORDER = [
-    "version",
-    "requires",
     "name",
     "id",
+    "version",
+    "requires",
     "code",
     "default_copyright",
     "icon",

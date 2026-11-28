@@ -5,6 +5,7 @@ left alone by the updater.
 """
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -138,7 +139,8 @@ def _resolved_in_new_process(*argv):
 
 def test_a_project_on_the_command_line_brings_its_frozen_folder(assets, project, tmp_path):
     plain = _resolved_in_new_process()
-    assert plain[2] is False or 'SHOGGOTH' in str(plain)
+    # (a development .env may already declare the assets unmanaged)
+    assert plain[2] is False or os.environ.get('SHOGGOTH_UNMANAGED_ASSETS')
 
     folder = freeze.freeze(project)
     for argv in ([project.file_path], ['-r', project.file_path], ['-d', project.file_path]):

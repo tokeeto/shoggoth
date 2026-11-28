@@ -193,19 +193,21 @@ class ModificationProject(Project):
 
     is_modification = True
 
-    def __init__(self, file_path, raw):
+    def __init__(self, file_path, raw, upgrade=True):
         # Deliberately not Project.__init__: the writer and data come from
         # the parent + changes, not from the file's content directly
         self.file_path = str(file_path)
         self._disk_fingerprint = None
+        self.upgrade_declined = not upgrade
+        self._raw_on_load = copy.deepcopy(raw)
         self._build(raw)
         self.writer = ModificationWriter(self)
 
     @staticmethod
-    def load(file_path):
+    def load(file_path, upgrade=True):
         with open(file_path, 'r', encoding='utf-8') as f:
             raw = json.load(f)
-        project = ModificationProject(file_path, raw)
+        project = ModificationProject(file_path, raw, upgrade=upgrade)
         project._disk_fingerprint = _fingerprint(raw)
         return project
 
@@ -254,9 +256,10 @@ class ModificationProject(Project):
         run on the merged result -- and on the changes whose element the
         parent no longer has, which are written back as they are."""
         version = version_upgrades.file_version(raw)
+        self._file_version = version
         self.is_newer_format = version_upgrades.is_newer(raw) or self.parent.is_newer_format
         self.upgraded_from = None
-        if self.is_newer_format:
+        if self.is_newer_format or self.upgrade_declined:
             return
         if version_upgrades.upgrade(self.data, from_version=version):
             self.upgraded_from = version
@@ -266,8 +269,29 @@ class ModificationProject(Project):
                 if orphans:
                     function(orphans)
 
+    @property
+    def version(self):
+        """ The format this modification's changes are in: the file's own
+            version until they are upgraded. """
+        if self.upgrade_declined:
+            return self._file_version
+        return version_upgrades.CURRENT_VERSION if not self.is_newer_format else self._file_version
+
+    @property
+    def needs_upgrade(self):
+        if self.is_newer_format:
+            return False
+        return self.version < version_upgrades.CURRENT_VERSION or self.parent.needs_upgrade
+
+    def apply_upgrades(self):
+        """ Rebuilds a modification opened with upgrade=False with its parent
+            and its changes in the current format. Only for a freshly opened
+            one: unsaved changes would be lost. """
+        self.upgrade_declined = False
+        self._build(copy.deepcopy(self._raw_on_load))
+
     def _load_parent(self):
-        self.parent = Project.load(self.parent_path)
+        self.parent = Project.load(self.parent_path, upgrade=not self.upgrade_declined)
         self.parent.writer = ReadOnlyWriter(self.parent)
         self._ensure_parent_ids()
         base = copy.deepcopy(self.parent.data)
@@ -344,7 +368,7 @@ class ModificationProject(Project):
         """The modification file's content for the current in-memory state."""
         data = {
             'type': 'modification',
-            'version': version_upgrades.CURRENT_VERSION,
+            'version': self.version,
             'id': self.id,
             'parent': _relative_path(self.parent_path, Path(self.file_path).parent),
             'project': diff(_project_fields(self._base), _project_fields(self.data)),

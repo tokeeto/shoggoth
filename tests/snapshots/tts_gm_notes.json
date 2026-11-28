@@ -1,14 +1,14 @@
 {
   "act stats ''": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000071",
+    "id": "00000000-0000-4000-8000-000000000064",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Act"
   },
   "act stats '-'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000096",
+    "id": "00000000-0000-4000-8000-000000000089",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Act"
@@ -16,7 +16,7 @@
   "act stats '0'": {
     "class": "Mythos",
     "clueThreshold": 0,
-    "id": "00000000-0000-4000-8000-000000000076",
+    "id": "00000000-0000-4000-8000-000000000069",
     "locationFront": {
       "uses": [
         {
@@ -33,7 +33,7 @@
   "act stats '2'": {
     "class": "Mythos",
     "clueThreshold": 2,
-    "id": "00000000-0000-4000-8000-000000000086",
+    "id": "00000000-0000-4000-8000-000000000079",
     "locationFront": {
       "uses": [
         {
@@ -50,7 +50,7 @@
   "act stats '2<per>'": {
     "class": "Mythos",
     "clueThresholdPerInvestigator": 2,
-    "id": "00000000-0000-4000-8000-000000000106",
+    "id": "00000000-0000-4000-8000-000000000099",
     "locationFront": {
       "uses": [
         {
@@ -66,14 +66,14 @@
   },
   "act stats '?'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000101",
+    "id": "00000000-0000-4000-8000-000000000094",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Act"
   },
   "act stats 'X'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000091",
+    "id": "00000000-0000-4000-8000-000000000084",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Act"
@@ -81,7 +81,7 @@
   "act stats 3": {
     "class": "Mythos",
     "clueThreshold": 3,
-    "id": "00000000-0000-4000-8000-000000000081",
+    "id": "00000000-0000-4000-8000-000000000074",
     "locationFront": {
       "uses": [
         {
@@ -97,21 +97,21 @@
   },
   "act stats None": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000066",
+    "id": "00000000-0000-4000-8000-000000000059",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Act"
   },
   "agenda stats ''": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000070",
+    "id": "00000000-0000-4000-8000-000000000063",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Agenda"
   },
   "agenda stats '-'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000095",
+    "id": "00000000-0000-4000-8000-000000000088",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Agenda"
@@ -119,7 +119,7 @@
   "agenda stats '0'": {
     "class": "Mythos",
     "doomThreshold": 0,
-    "id": "00000000-0000-4000-8000-000000000075",
+    "id": "00000000-0000-4000-8000-000000000068",
     "locationFront": {
       "uses": [
         {
@@ -136,7 +136,7 @@
   "agenda stats '2'": {
     "class": "Mythos",
     "doomThreshold": 2,
-    "id": "00000000-0000-4000-8000-000000000085",
+    "id": "00000000-0000-4000-8000-000000000078",
     "locationFront": {
       "uses": [
         {
@@ -153,7 +153,7 @@
   "agenda stats '2<per>'": {
     "class": "Mythos",
     "doomThresholdPerInvestigator": 2,
-    "id": "00000000-0000-4000-8000-000000000105",
+    "id": "00000000-0000-4000-8000-000000000098",
     "locationFront": {
       "uses": [
         {
@@ -169,14 +169,14 @@
   },
   "agenda stats '?'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000100",
+    "id": "00000000-0000-4000-8000-000000000093",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Agenda"
   },
   "agenda stats 'X'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000090",
+    "id": "00000000-0000-4000-8000-000000000083",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Agenda"
@@ -184,7 +184,7 @@
   "agenda stats 3": {
     "class": "Mythos",
     "doomThreshold": 3,
-    "id": "00000000-0000-4000-8000-000000000080",
+    "id": "00000000-0000-4000-8000-000000000073",
     "locationFront": {
       "uses": [
         {
@@ -200,14 +200,14 @@
   },
   "agenda stats None": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000065",
+    "id": "00000000-0000-4000-8000-000000000058",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Agenda"
   },
   "asset stats ''": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000067",
+    "id": "00000000-0000-4000-8000-000000000060",
     "level": 0,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -215,11 +215,8 @@
   },
   "asset stats '-'": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000092",
+    "id": "00000000-0000-4000-8000-000000000085",
     "level": 0,
-    "locationFront": {
-      "victory": null
-    },
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Asset"
@@ -228,7 +225,7 @@
     "class": "Guardian",
     "cost": 0,
     "health": 0,
-    "id": "00000000-0000-4000-8000-000000000072",
+    "id": "00000000-0000-4000-8000-000000000065",
     "level": 0,
     "locationFront": {
       "victory": 0
@@ -243,7 +240,7 @@
     "class": "Guardian",
     "cost": 2,
     "health": 2,
-    "id": "00000000-0000-4000-8000-000000000082",
+    "id": "00000000-0000-4000-8000-000000000075",
     "level": 0,
     "locationFront": {
       "victory": 2
@@ -256,33 +253,24 @@
   },
   "asset stats '2<per>'": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000102",
+    "id": "00000000-0000-4000-8000-000000000095",
     "level": 0,
-    "locationFront": {
-      "victory": null
-    },
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Asset"
   },
   "asset stats '?'": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000097",
+    "id": "00000000-0000-4000-8000-000000000090",
     "level": 0,
-    "locationFront": {
-      "victory": null
-    },
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Asset"
   },
   "asset stats 'X'": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000087",
+    "id": "00000000-0000-4000-8000-000000000080",
     "level": 0,
-    "locationFront": {
-      "victory": null
-    },
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Asset"
@@ -291,7 +279,7 @@
     "class": "Guardian",
     "cost": 3,
     "health": 3,
-    "id": "00000000-0000-4000-8000-000000000077",
+    "id": "00000000-0000-4000-8000-000000000070",
     "level": 0,
     "locationFront": {
       "victory": 3
@@ -304,7 +292,7 @@
   },
   "asset stats None": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000062",
+    "id": "00000000-0000-4000-8000-000000000055",
     "level": 0,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -313,7 +301,7 @@
   "classes ['basic weakness']": {
     "basicWeaknessCount": 1,
     "class": "Basic Weakness",
-    "id": "00000000-0000-4000-8000-000000000122",
+    "id": "00000000-0000-4000-8000-000000000115",
     "level": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -322,7 +310,7 @@
   },
   "classes ['guardian', 'rogue']": {
     "class": "Guardian|Rogue",
-    "id": "00000000-0000-4000-8000-000000000113",
+    "id": "00000000-0000-4000-8000-000000000106",
     "level": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -330,7 +318,7 @@
   },
   "classes ['mystic', 'survivor', 'seeker']": {
     "class": "Mystic|Survivor|Seeker",
-    "id": "00000000-0000-4000-8000-000000000116",
+    "id": "00000000-0000-4000-8000-000000000109",
     "level": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -338,7 +326,7 @@
   },
   "classes ['neutral']": {
     "class": "Neutral",
-    "id": "00000000-0000-4000-8000-000000000125",
+    "id": "00000000-0000-4000-8000-000000000118",
     "level": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -346,7 +334,7 @@
   },
   "classes ['seeker']": {
     "class": "Seeker",
-    "id": "00000000-0000-4000-8000-000000000110",
+    "id": "00000000-0000-4000-8000-000000000103",
     "level": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -354,7 +342,7 @@
   },
   "classes ['weakness']": {
     "class": "Weakness",
-    "id": "00000000-0000-4000-8000-000000000119",
+    "id": "00000000-0000-4000-8000-000000000112",
     "level": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -362,7 +350,7 @@
     "weakness": true
   },
   "classes []": {
-    "id": "00000000-0000-4000-8000-000000000107",
+    "id": "00000000-0000-4000-8000-000000000100",
     "level": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -370,7 +358,7 @@
   },
   "encounter asset": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000049",
+    "id": "00000000-0000-4000-8000-000000000042",
     "level": 0,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -378,45 +366,42 @@
   },
   "encounter enemy": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000050",
+    "id": "00000000-0000-4000-8000-000000000043",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Enemy"
   },
   "encounter location": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000052",
+    "id": "00000000-0000-4000-8000-000000000045",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Location"
   },
   "encounter story": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000053",
+    "id": "00000000-0000-4000-8000-000000000046",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Story"
   },
   "encounter treachery": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000051",
+    "id": "00000000-0000-4000-8000-000000000044",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Treachery"
   },
   "enemy stats ''": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000068",
+    "id": "00000000-0000-4000-8000-000000000061",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Enemy"
   },
   "enemy stats '-'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000093",
-    "locationFront": {
-      "victory": null
-    },
+    "id": "00000000-0000-4000-8000-000000000086",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Enemy"
@@ -424,7 +409,7 @@
   "enemy stats '0'": {
     "class": "Mythos",
     "health": 0,
-    "id": "00000000-0000-4000-8000-000000000073",
+    "id": "00000000-0000-4000-8000-000000000066",
     "locationFront": {
       "victory": 0
     },
@@ -436,7 +421,7 @@
   "enemy stats '2'": {
     "class": "Mythos",
     "health": 2,
-    "id": "00000000-0000-4000-8000-000000000083",
+    "id": "00000000-0000-4000-8000-000000000076",
     "locationFront": {
       "victory": 2
     },
@@ -447,30 +432,21 @@
   },
   "enemy stats '2<per>'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000103",
-    "locationFront": {
-      "victory": null
-    },
+    "id": "00000000-0000-4000-8000-000000000096",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Enemy"
   },
   "enemy stats '?'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000098",
-    "locationFront": {
-      "victory": null
-    },
+    "id": "00000000-0000-4000-8000-000000000091",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Enemy"
   },
   "enemy stats 'X'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000088",
-    "locationFront": {
-      "victory": null
-    },
+    "id": "00000000-0000-4000-8000-000000000081",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Enemy"
@@ -478,7 +454,7 @@
   "enemy stats 3": {
     "class": "Mythos",
     "health": 3,
-    "id": "00000000-0000-4000-8000-000000000078",
+    "id": "00000000-0000-4000-8000-000000000071",
     "locationFront": {
       "victory": 3
     },
@@ -489,7 +465,7 @@
   },
   "enemy stats None": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000063",
+    "id": "00000000-0000-4000-8000-000000000056",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Enemy"
@@ -497,7 +473,7 @@
   "event classes ['basic weakness']": {
     "basicWeaknessCount": 1,
     "class": "Basic Weakness",
-    "id": "00000000-0000-4000-8000-000000000123",
+    "id": "00000000-0000-4000-8000-000000000116",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Event",
@@ -505,42 +481,42 @@
   },
   "event classes ['guardian', 'rogue']": {
     "class": "Guardian|Rogue",
-    "id": "00000000-0000-4000-8000-000000000114",
+    "id": "00000000-0000-4000-8000-000000000107",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Event"
   },
   "event classes ['mystic', 'survivor', 'seeker']": {
     "class": "Mystic|Survivor|Seeker",
-    "id": "00000000-0000-4000-8000-000000000117",
+    "id": "00000000-0000-4000-8000-000000000110",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Event"
   },
   "event classes ['neutral']": {
     "class": "Neutral",
-    "id": "00000000-0000-4000-8000-000000000126",
+    "id": "00000000-0000-4000-8000-000000000119",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Event"
   },
   "event classes ['seeker']": {
     "class": "Seeker",
-    "id": "00000000-0000-4000-8000-000000000111",
+    "id": "00000000-0000-4000-8000-000000000104",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Event"
   },
   "event classes ['weakness']": {
     "class": "Weakness",
-    "id": "00000000-0000-4000-8000-000000000120",
+    "id": "00000000-0000-4000-8000-000000000113",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Event",
     "weakness": true
   },
   "event classes []": {
-    "id": "00000000-0000-4000-8000-000000000108",
+    "id": "00000000-0000-4000-8000-000000000101",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Event"
@@ -549,7 +525,7 @@
     "class": "Guardian",
     "combatIcons": 1,
     "cost": 2,
-    "id": "00000000-0000-4000-8000-000000000056",
+    "id": "00000000-0000-4000-8000-000000000049",
     "permanent": true,
     "slot": "Hand",
     "traits": "Trait. Other.",
@@ -560,7 +536,7 @@
     "class": "Guardian",
     "combatIcons": 1,
     "cost": 2,
-    "id": "00000000-0000-4000-8000-000000000058",
+    "id": "00000000-0000-4000-8000-000000000051",
     "level": 0,
     "permanent": true,
     "slot": "Hand",
@@ -572,7 +548,7 @@
     "class": "Guardian",
     "combatIcons": 1,
     "cost": 2,
-    "id": "00000000-0000-4000-8000-000000000060",
+    "id": "00000000-0000-4000-8000-000000000053",
     "level": 5,
     "permanent": true,
     "slot": "Hand",
@@ -584,7 +560,7 @@
     "class": "Guardian",
     "combatIcons": 1,
     "cost": 2,
-    "id": "00000000-0000-4000-8000-000000000061",
+    "id": "00000000-0000-4000-8000-000000000054",
     "permanent": true,
     "slot": "Hand",
     "traits": "Trait. Other.",
@@ -595,7 +571,7 @@
     "class": "Guardian",
     "combatIcons": 1,
     "cost": 2,
-    "id": "00000000-0000-4000-8000-000000000055",
+    "id": "00000000-0000-4000-8000-000000000048",
     "permanent": true,
     "slot": "Hand",
     "traits": "Trait. Other.",
@@ -606,7 +582,7 @@
     "class": "Guardian",
     "combatIcons": 1,
     "cost": 2,
-    "id": "00000000-0000-4000-8000-000000000057",
+    "id": "00000000-0000-4000-8000-000000000050",
     "level": 0,
     "permanent": true,
     "slot": "Hand",
@@ -618,7 +594,7 @@
     "class": "Guardian",
     "combatIcons": 1,
     "cost": 2,
-    "id": "00000000-0000-4000-8000-000000000059",
+    "id": "00000000-0000-4000-8000-000000000052",
     "level": 3,
     "permanent": true,
     "slot": "Hand",
@@ -630,7 +606,7 @@
     "class": "Guardian",
     "combatIcons": 1,
     "cost": 2,
-    "id": "00000000-0000-4000-8000-000000000054",
+    "id": "00000000-0000-4000-8000-000000000047",
     "level": 0,
     "permanent": true,
     "slot": "Hand",
@@ -640,7 +616,7 @@
   },
   "location stats ''": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000069",
+    "id": "00000000-0000-4000-8000-000000000062",
     "locationBack": {
       "connections": "square|moonA",
       "icons": "circle"
@@ -655,15 +631,14 @@
   },
   "location stats '-'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000094",
+    "id": "00000000-0000-4000-8000-000000000087",
     "locationBack": {
       "connections": "square|moonA",
       "icons": "circle"
     },
     "locationFront": {
       "connections": "square|moonA",
-      "icons": "circle",
-      "victory": null
+      "icons": "circle"
     },
     "permanent": true,
     "traits": "Trait. Other.",
@@ -671,7 +646,7 @@
   },
   "location stats '0'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000074",
+    "id": "00000000-0000-4000-8000-000000000067",
     "locationBack": {
       "connections": "square|moonA",
       "icons": "circle"
@@ -695,7 +670,7 @@
   },
   "location stats '2'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000084",
+    "id": "00000000-0000-4000-8000-000000000077",
     "locationBack": {
       "connections": "square|moonA",
       "icons": "circle"
@@ -719,7 +694,7 @@
   },
   "location stats '2<per>'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000104",
+    "id": "00000000-0000-4000-8000-000000000097",
     "locationBack": {
       "connections": "square|moonA",
       "icons": "circle"
@@ -733,8 +708,7 @@
           "token": "clue",
           "type": "Clue"
         }
-      ],
-      "victory": null
+      ]
     },
     "permanent": true,
     "traits": "Trait. Other.",
@@ -742,15 +716,14 @@
   },
   "location stats '?'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000099",
+    "id": "00000000-0000-4000-8000-000000000092",
     "locationBack": {
       "connections": "square|moonA",
       "icons": "circle"
     },
     "locationFront": {
       "connections": "square|moonA",
-      "icons": "circle",
-      "victory": null
+      "icons": "circle"
     },
     "permanent": true,
     "traits": "Trait. Other.",
@@ -758,15 +731,14 @@
   },
   "location stats 'X'": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000089",
+    "id": "00000000-0000-4000-8000-000000000082",
     "locationBack": {
       "connections": "square|moonA",
       "icons": "circle"
     },
     "locationFront": {
       "connections": "square|moonA",
-      "icons": "circle",
-      "victory": null
+      "icons": "circle"
     },
     "permanent": true,
     "traits": "Trait. Other.",
@@ -774,7 +746,7 @@
   },
   "location stats 3": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000079",
+    "id": "00000000-0000-4000-8000-000000000072",
     "locationBack": {
       "connections": "square|moonA",
       "icons": "circle"
@@ -798,7 +770,7 @@
   },
   "location stats None": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000064",
+    "id": "00000000-0000-4000-8000-000000000057",
     "locationBack": {
       "connections": "square|moonA",
       "icons": "circle"
@@ -815,7 +787,7 @@
     "agilityIcons": 1,
     "basicWeaknessCount": 1,
     "class": "Basic Weakness",
-    "id": "00000000-0000-4000-8000-000000000124",
+    "id": "00000000-0000-4000-8000-000000000117",
     "intellectIcons": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -826,7 +798,7 @@
   "skill classes ['guardian', 'rogue']": {
     "agilityIcons": 1,
     "class": "Guardian|Rogue",
-    "id": "00000000-0000-4000-8000-000000000115",
+    "id": "00000000-0000-4000-8000-000000000108",
     "intellectIcons": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -836,7 +808,7 @@
   "skill classes ['mystic', 'survivor', 'seeker']": {
     "agilityIcons": 1,
     "class": "Mystic|Survivor|Seeker",
-    "id": "00000000-0000-4000-8000-000000000118",
+    "id": "00000000-0000-4000-8000-000000000111",
     "intellectIcons": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -846,7 +818,7 @@
   "skill classes ['neutral']": {
     "agilityIcons": 1,
     "class": "Neutral",
-    "id": "00000000-0000-4000-8000-000000000127",
+    "id": "00000000-0000-4000-8000-000000000120",
     "intellectIcons": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -856,7 +828,7 @@
   "skill classes ['seeker']": {
     "agilityIcons": 1,
     "class": "Seeker",
-    "id": "00000000-0000-4000-8000-000000000112",
+    "id": "00000000-0000-4000-8000-000000000105",
     "intellectIcons": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -866,7 +838,7 @@
   "skill classes ['weakness']": {
     "agilityIcons": 1,
     "class": "Weakness",
-    "id": "00000000-0000-4000-8000-000000000121",
+    "id": "00000000-0000-4000-8000-000000000114",
     "intellectIcons": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -876,7 +848,7 @@
   },
   "skill classes []": {
     "agilityIcons": 1,
-    "id": "00000000-0000-4000-8000-000000000109",
+    "id": "00000000-0000-4000-8000-000000000102",
     "intellectIcons": 1,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -885,7 +857,7 @@
   },
   "slots ['accessory', 'body']": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000132",
+    "id": "00000000-0000-4000-8000-000000000125",
     "level": 0,
     "permanent": true,
     "slot": "Accessory|Body",
@@ -894,7 +866,7 @@
   },
   "slots ['arcane', 'ally']": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000131",
+    "id": "00000000-0000-4000-8000-000000000124",
     "level": 0,
     "permanent": true,
     "slot": "Arcane|Ally",
@@ -903,7 +875,7 @@
   },
   "slots ['hand']": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000129",
+    "id": "00000000-0000-4000-8000-000000000122",
     "level": 0,
     "permanent": true,
     "slot": "Hand",
@@ -912,7 +884,7 @@
   },
   "slots ['hands']": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000130",
+    "id": "00000000-0000-4000-8000-000000000123",
     "level": 0,
     "permanent": true,
     "slot": "Hand x2",
@@ -921,7 +893,7 @@
   },
   "slots []": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000128",
+    "id": "00000000-0000-4000-8000-000000000121",
     "level": 0,
     "permanent": true,
     "traits": "Trait. Other.",
@@ -935,16 +907,18 @@
     "type": "Act"
   },
   "type act_agenda_full": {
+    "class": "Mythos",
     "id": "00000000-0000-4000-8000-000000000002",
     "permanent": true,
     "traits": "Trait. Other.",
-    "type": "act_agenda_full"
+    "type": "Act"
   },
   "type act_wide": {
+    "class": "Mythos",
     "id": "00000000-0000-4000-8000-000000000003",
     "permanent": true,
     "traits": "Trait. Other.",
-    "type": "act_wide"
+    "type": "Act"
   },
   "type agenda": {
     "class": "Mythos",
@@ -953,159 +927,178 @@
     "traits": "Trait. Other.",
     "type": "Agenda"
   },
-  "type agenda_front_portrait": {
+  "type agenda_wide": {
+    "class": "Mythos",
     "id": "00000000-0000-4000-8000-000000000005",
     "permanent": true,
     "traits": "Trait. Other.",
-    "type": "agenda_front_portrait"
-  },
-  "type agenda_portrait": {
-    "id": "00000000-0000-4000-8000-000000000006",
-    "permanent": true,
-    "traits": "Trait. Other.",
-    "type": "agenda_portrait"
-  },
-  "type agenda_wide": {
-    "id": "00000000-0000-4000-8000-000000000007",
-    "permanent": true,
-    "traits": "Trait. Other.",
-    "type": "agenda_wide"
+    "type": "Agenda"
   },
   "type asset": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000008",
+    "id": "00000000-0000-4000-8000-000000000006",
     "level": 0,
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Asset"
   },
-  "type asset_story": {
-    "id": "00000000-0000-4000-8000-000000000009",
-    "permanent": true,
-    "traits": "Trait. Other.",
-    "type": "asset_story"
-  },
-  "type back_portrait": {
-    "id": "00000000-0000-4000-8000-000000000010",
-    "permanent": true,
-    "traits": "Trait. Other.",
-    "type": "back_portrait"
-  },
   "type chaos": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000011",
+    "id": "00000000-0000-4000-8000-000000000007",
     "permanent": true,
+    "tokens": {
+      "back": {},
+      "front": {}
+    },
     "traits": "Trait. Other.",
     "type": "ScenarioReference"
   },
   "type chapter_2/enemy": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000012",
+    "id": "00000000-0000-4000-8000-000000000008",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Enemy"
   },
   "type chapter_2/enemy_bigger_art": {
-    "id": "00000000-0000-4000-8000-000000000013",
+    "class": "Mythos",
+    "id": "00000000-0000-4000-8000-000000000009",
     "permanent": true,
     "traits": "Trait. Other.",
-    "type": "enemy_bigger_art"
+    "type": "Enemy"
   },
   "type chapter_2/event": {
-    "id": "00000000-0000-4000-8000-000000000014",
+    "id": "00000000-0000-4000-8000-000000000010",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Event"
   },
   "type concealed": {
-    "id": "00000000-0000-4000-8000-000000000015",
+    "id": "00000000-0000-4000-8000-000000000011",
+    "permanent": true,
+    "traits": "Trait. Other.",
+    "type": "concealed"
+  },
+  "type concealed_decoy": {
+    "id": "00000000-0000-4000-8000-000000000012",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "concealed"
   },
   "type customizable": {
-    "id": "00000000-0000-4000-8000-000000000016",
+    "id": "00000000-0000-4000-8000-000000000013",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Asset"
   },
-  "type divider": {
-    "id": "00000000-0000-4000-8000-000000000017",
-    "permanent": true,
-    "traits": "Trait. Other.",
-    "type": "divider"
-  },
   "type encounter": {
-    "id": "00000000-0000-4000-8000-000000000018",
+    "id": "00000000-0000-4000-8000-000000000014",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "encounter"
   },
-  "type encounter_asset": {
-    "class": "Story",
-    "id": "00000000-0000-4000-8000-000000000019",
-    "permanent": true,
-    "traits": "Trait. Other.",
-    "type": "encounter_asset"
-  },
   "type enemy": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000020",
+    "id": "00000000-0000-4000-8000-000000000015",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Enemy"
   },
   "type enemy_deck": {
-    "id": "00000000-0000-4000-8000-000000000021",
+    "id": "00000000-0000-4000-8000-000000000016",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "enemy_deck"
   },
   "type enemy_full": {
-    "id": "00000000-0000-4000-8000-000000000022",
+    "class": "Mythos",
+    "id": "00000000-0000-4000-8000-000000000017",
     "permanent": true,
     "traits": "Trait. Other.",
-    "type": "enemy_full"
+    "type": "Enemy"
   },
   "type enemy_location": {
-    "id": "00000000-0000-4000-8000-000000000023",
+    "class": "Mythos",
+    "id": "00000000-0000-4000-8000-000000000018",
     "permanent": true,
     "traits": "Trait. Other.",
-    "type": "enemy_location"
+    "type": "Location"
   },
   "type event": {
-    "id": "00000000-0000-4000-8000-000000000024",
+    "id": "00000000-0000-4000-8000-000000000019",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Event"
   },
   "type fullart_asset": {
     "class": "Guardian",
-    "id": "00000000-0000-4000-8000-000000000025",
+    "id": "00000000-0000-4000-8000-000000000020",
     "level": 0,
     "permanent": true,
     "traits": "Trait. Other.",
-    "type": "fullart_asset"
+    "type": "Asset"
   },
   "type fullart_encounter_with_connections": {
+    "class": "Mythos",
+    "id": "00000000-0000-4000-8000-000000000021",
+    "permanent": true,
+    "traits": "Trait. Other.",
+    "type": "Location"
+  },
+  "type fullart_enemy": {
+    "class": "Mythos",
+    "id": "00000000-0000-4000-8000-000000000022",
+    "permanent": true,
+    "traits": "Trait. Other.",
+    "type": "Enemy"
+  },
+  "type fullart_event": {
+    "id": "00000000-0000-4000-8000-000000000023",
+    "permanent": true,
+    "traits": "Trait. Other.",
+    "type": "Event"
+  },
+  "type fullart_investigator": {
+    "agilityIcons": 3,
+    "class": "Guardian",
+    "combatIcons": 3,
+    "health": 7,
+    "id": "00000000-0000-4000-8000-000000000024",
+    "intellectIcons": 3,
+    "permanent": true,
+    "sanity": 7,
+    "traits": "Trait. Other.",
+    "type": "Investigator",
+    "willpowerIcons": 3
+  },
+  "type fullart_location": {
+    "class": "Mythos",
+    "id": "00000000-0000-4000-8000-000000000025",
+    "permanent": true,
+    "traits": "Trait. Other.",
+    "type": "Location"
+  },
+  "type fullart_scanning": {
+    "class": "Mythos",
     "id": "00000000-0000-4000-8000-000000000026",
     "permanent": true,
     "traits": "Trait. Other.",
-    "type": "fullart_encounter_with_connections"
+    "type": "Location"
   },
-  "type fullart_enemy": {
+  "type fullart_skill": {
     "id": "00000000-0000-4000-8000-000000000027",
     "permanent": true,
     "traits": "Trait. Other.",
-    "type": "fullart_enemy"
+    "type": "Skill"
   },
-  "type fullart_event": {
+  "type fullart_treachery": {
+    "class": "Mythos",
     "id": "00000000-0000-4000-8000-000000000028",
     "permanent": true,
     "traits": "Trait. Other.",
-    "type": "fullart_event"
+    "type": "Treachery"
   },
-  "type fullart_investigator": {
+  "type investigator": {
     "agilityIcons": 3,
     "class": "Guardian",
     "combatIcons": 3,
@@ -1115,55 +1108,18 @@
     "permanent": true,
     "sanity": 7,
     "traits": "Trait. Other.",
-    "type": "fullart_investigator",
-    "willpowerIcons": 3
-  },
-  "type fullart_location": {
-    "id": "00000000-0000-4000-8000-000000000030",
-    "permanent": true,
-    "traits": "Trait. Other.",
-    "type": "fullart_location"
-  },
-  "type fullart_scanning": {
-    "id": "00000000-0000-4000-8000-000000000031",
-    "permanent": true,
-    "traits": "Trait. Other.",
-    "type": "fullart_scanning"
-  },
-  "type fullart_skill": {
-    "id": "00000000-0000-4000-8000-000000000032",
-    "permanent": true,
-    "traits": "Trait. Other.",
-    "type": "fullart_skill"
-  },
-  "type fullart_treachery": {
-    "id": "00000000-0000-4000-8000-000000000033",
-    "permanent": true,
-    "traits": "Trait. Other.",
-    "type": "fullart_treachery"
-  },
-  "type investigator": {
-    "agilityIcons": 3,
-    "class": "Guardian",
-    "combatIcons": 3,
-    "health": 7,
-    "id": "00000000-0000-4000-8000-000000000034",
-    "intellectIcons": 3,
-    "permanent": true,
-    "sanity": 7,
-    "traits": "Trait. Other.",
     "type": "Investigator",
     "willpowerIcons": 3
   },
   "type key": {
-    "id": "00000000-0000-4000-8000-000000000035",
+    "id": "00000000-0000-4000-8000-000000000030",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "key"
   },
   "type location": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000036",
+    "id": "00000000-0000-4000-8000-000000000031",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Location"
@@ -1171,76 +1127,65 @@
   "type mini_investigator": {
     "id": "00000-m",
     "permanent": true,
-    "shoggoth": "00000000-0000-4000-8000-000000000037",
+    "shoggoth": "00000000-0000-4000-8000-000000000032",
     "traits": "Trait. Other.",
     "type": "Minicard"
   },
   "type pack_cover": {
-    "id": "00000000-0000-4000-8000-000000000038",
+    "id": "00000000-0000-4000-8000-000000000033",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "pack_cover"
   },
   "type player": {
-    "id": "00000000-0000-4000-8000-000000000039",
+    "id": "00000000-0000-4000-8000-000000000034",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "player"
   },
   "type scanning": {
-    "id": "00000000-0000-4000-8000-000000000040",
+    "class": "Mythos",
+    "id": "00000000-0000-4000-8000-000000000035",
     "permanent": true,
     "traits": "Trait. Other.",
-    "type": "scanning"
+    "type": "Location"
   },
   "type scenario": {
-    "id": "00000000-0000-4000-8000-000000000041",
+    "id": "00000000-0000-4000-8000-000000000036",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "scenario"
   },
   "type skill": {
-    "id": "00000000-0000-4000-8000-000000000042",
+    "id": "00000000-0000-4000-8000-000000000037",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Skill"
   },
   "type story": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000043",
+    "id": "00000000-0000-4000-8000-000000000038",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Story"
   },
   "type treachery": {
     "class": "Mythos",
-    "id": "00000000-0000-4000-8000-000000000044",
+    "id": "00000000-0000-4000-8000-000000000039",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "Treachery"
   },
   "type treachery_location": {
-    "id": "00000000-0000-4000-8000-000000000045",
+    "id": "00000000-0000-4000-8000-000000000040",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "treachery_location"
   },
   "type ultimatum": {
-    "id": "00000000-0000-4000-8000-000000000046",
+    "id": "00000000-0000-4000-8000-000000000041",
     "permanent": true,
     "traits": "Trait. Other.",
     "type": "ultimatum"
-  },
-  "type weakness_enemy": {
-    "id": "00000000-0000-4000-8000-000000000047",
-    "permanent": true,
-    "traits": "Trait. Other.",
-    "type": "weakness_enemy"
-  },
-  "type weakness_treachery": {
-    "id": "00000000-0000-4000-8000-000000000048",
-    "permanent": true,
-    "traits": "Trait. Other.",
-    "type": "weakness_treachery"
   }
 }

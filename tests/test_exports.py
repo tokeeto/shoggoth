@@ -4,9 +4,14 @@ type, plus the value matrices). The output is compared to a stored snapshot,
 so any change to what TTS or arkham.build receives -- intended or not -- has
 to be looked at and accepted before it can ship.
 """
+from contextlib import contextmanager
+from enum import Enum
+
 import pytest
+from PIL import Image
 
 from shoggoth import arkham_build, export_helpers, tts_lib
+from shoggoth.arkham_build.card_types import resolve_card_types
 from shoggoth.project import sort_cards
 from shoggoth.ui.browser.tree_spec import card_display_name
 
@@ -42,30 +47,44 @@ def test_tts_objects(project, snapshot):
     snapshot('tts_objects', result)
 
 
+class _BlankRenderer:
+    """ Every face renders as a blank card: what's compared is the data. """
+    locale = 'en'
+
+    @contextmanager
+    def render_card_side(self, card, side, include_bleed=True):
+        horizontal = side.get('orientation', 'vertical') == 'horizontal'
+        yield Image.new('RGB', (2100, 1500) if horizontal else (1500, 2100))
+
+
+def _arkham_build(project):
+    data = arkham_build.export_project(
+        project, {}, _BlankRenderer(),
+        card_executor=lambda cards, export_card: [export_card(card) for card in cards])
+    data['meta'].pop('date_updated', None)
+    data['meta'].pop('generator', None)
+    return data
+
+
 def test_arkham_build_cards(project, snapshot):
-    result = {}
-    for position, card in enumerate(project.get_all_cards(), start=1):
-        result[card.name] = arkham_build._export_card(
-            card, project, None, position, image_pattern='https://example.com/{code}.png')
-    snapshot('arkham_build_cards', result)
+    snapshot('arkham_build_cards', _arkham_build(project)['data']['cards'])
 
 
-def test_arkham_build_project(project):
-    data = arkham_build.export_project(project, None, image_pattern='https://example.com/{code}.png')
-    assert len(data['data']['cards']) == len(project.get_all_cards())
+def _card_type(value):
+    return value.name if isinstance(value, Enum) else list(value)
 
 
 def test_classification(project, snapshot):
-    snapshot('classification', {
-        card.name: {
+    result = {}
+    for card in project.get_all_cards():
+        front, back = resolve_card_types(card.front, card.back)
+        result[card.name] = {
             'card_types': card.card_types,
-            'export': export_helpers.get_card_export_type(card),
-            'player': export_helpers.is_player_card(card),
+            'arkham_build': [_card_type(front), _card_type(back)],
             'folder': card.folder,
             'tree_name': card_display_name(card, include_level=True),
         }
-        for card in project.get_all_cards()
-    })
+    snapshot('classification', result)
 
 
 def test_sorting(project, snapshot):

@@ -79,9 +79,10 @@ def test_upgrade_functions_are_named_so_they_get_run():
             f'{name} is for a version above SCHEMA_VERSION ({CURRENT}) and would never run')
 
 
-@pytest.mark.parametrize('version', range(1, CURRENT + 1))
+# (version 0 is every file from before versioning: nothing converts to it)
+@pytest.mark.parametrize('version', range(1, CURRENT + 1) or [None])
 def test_each_upgrade_has_a_worked_example(version):
-    if not version_upgrades.upgrades_for(version):
+    if version is None or not version_upgrades.upgrades_for(version):
         return
     before_file = HERE / 'upgrades' / f'v{version}_before.json'
     after_file = HERE / 'upgrades' / f'v{version}_after.json'
@@ -119,28 +120,62 @@ def test_new_projects_are_current():
 
 @pytest.fixture
 def card_upgrade(monkeypatch):
-    """ Pretends the current format renamed a card field. """
+    """ Pretends this Shoggoth writes the next format, which renamed a card
+        field. Returns that format's number. """
     def upgrade(cards):
         for card in cards:
             if 'name' in card:
                 card['title'] = card.pop('name')
-    monkeypatch.setitem(vars(version_upgrades), f'upgrade_cards_v{CURRENT}', upgrade)
+    target = CURRENT + 1
+    monkeypatch.setattr(version_upgrades, 'CURRENT_VERSION', target)
+    monkeypatch.setitem(vars(version_upgrades), f'upgrade_cards_v{target}', upgrade)
+    return target
 
 
 def test_converted_project_keeps_a_copy_of_the_old_file_on_save(tmp_path, card_upgrade):
-    original = _project_data(**({'version': CURRENT - 1} if CURRENT > 1 else {}))
+    original = _project_data(**({'version': CURRENT} if CURRENT else {}))
     path = Path(_write(tmp_path / 'old.json', original))
     project = Project.load(str(path))
-    assert project.upgraded_from == CURRENT - 1
+    assert project.upgraded_from == CURRENT
     assert project.data['cards'][0]['title'] == 'Card'
-    backup = tmp_path / f'old.json.v{CURRENT - 1}.bak'
+    backup = tmp_path / f'old.json.v{CURRENT}.bak'
     assert not backup.exists(), 'loading must not write anything'
 
     project.save()
     assert json.loads(backup.read_text(encoding='utf-8')) == original
     saved = json.loads(path.read_text(encoding='utf-8'))
-    assert saved['version'] == CURRENT and saved['cards'][0]['title'] == 'Card'
+    assert saved['version'] == card_upgrade and saved['cards'][0]['title'] == 'Card'
     assert project.upgraded_from is None
+
+
+def test_declined_upgrade_leaves_the_data_and_its_version(tmp_path, card_upgrade):
+    """ "Ignore" in the open dialog: the project opens as it is and is saved
+        in its old format, so the question comes up again next time. """
+    path = Path(_write(tmp_path / 'old.json', _project_data(version=CURRENT)))
+    project = Project.load(str(path), upgrade=False)
+    assert project.needs_upgrade
+    assert project.data['cards'][0]['name'] == 'Card'
+    project.save()
+    saved = json.loads(path.read_text(encoding='utf-8'))
+    assert saved['version'] == CURRENT and saved['cards'][0]['name'] == 'Card'
+    assert not list(tmp_path.glob('*.bak'))
+    assert Project.load(str(path), upgrade=False).needs_upgrade
+
+
+def test_upgrade_after_asking(tmp_path, card_upgrade):
+    """ "Upgrade" in the open dialog: the same as loading with upgrade=True. """
+    path = Path(_write(tmp_path / 'old.json', _project_data(version=CURRENT)))
+    project = Project.load(str(path), upgrade=False)
+    project.apply_upgrades()
+    assert not project.needs_upgrade
+    assert project.version == card_upgrade
+    assert project.data['cards'][0]['title'] == 'Card'
+    assert project.upgraded_from == CURRENT
+
+
+def test_current_project_needs_no_upgrade(tmp_path):
+    path = _write(tmp_path / 'p.json', _project_data(version=CURRENT))
+    assert not Project.load(path, upgrade=False).needs_upgrade
 
 
 def test_project_from_a_newer_shoggoth_opens_but_cannot_be_saved(tmp_path):
@@ -165,9 +200,27 @@ def test_modification_changes_are_upgraded_over_an_upgraded_parent(tmp_path, car
 
     project.save_all()
     saved = json.loads(path.read_text(encoding='utf-8'))
-    assert saved['version'] == CURRENT
+    assert saved['version'] == card_upgrade
     assert saved['cards'] == {'c1': {'title': 'Karte'}}
     assert json.loads(Path(parent).read_text(encoding='utf-8')) == _project_data(), 'the parent is never written'
+
+
+def test_declined_modification_upgrade_keeps_both_formats(tmp_path, card_upgrade):
+    _write(tmp_path / 'parent.json', _project_data())
+    path = Path(_write(tmp_path / 'mod.json', {
+        'type': 'modification', 'id': 'm1', 'parent': 'parent.json', 'project': {},
+        'cards': {'c1': {'name': 'Karte'}}, 'encounter_sets': {}, 'guides': {},
+    }))
+    project = ModificationProject.load(str(path), upgrade=False)
+    assert project.needs_upgrade
+    assert project.data['cards'][0]['name'] == 'Karte'
+    project.save_all()
+    assert json.loads(path.read_text(encoding='utf-8'))['version'] == CURRENT
+
+    project = ModificationProject.load(str(path), upgrade=False)
+    project.apply_upgrades()
+    assert not project.needs_upgrade
+    assert project.data['cards'][0]['title'] == 'Karte'
 
 
 def test_saving_changes_nothing_but_the_version(tmp_path):

@@ -1,6 +1,6 @@
 {
-  "fingerprint": "e0ba7a2305806bf95cbbe15854e61f2014647b0c54ea4f3cb9a87507f6056bb2",
-  "schema_version": 1,
+  "fingerprint": "289d28f8845b6f1bc98de3064905f6abdc776b5bf379ea13e6464d5cb08ae168",
+  "schema_version": 0,
   "shape": {
     "AssetRequirement": {
       "branch": "str | None",
@@ -8,6 +8,7 @@
       "modified": "list[str]"
     },
     "CardMeta": {
+      "arkham_build": "dict[str, typing.Any] | None",
       "bonded": "list[str] | str | None",
       "description": "str | None",
       "folder": "str | None",
@@ -22,7 +23,6 @@
     "CardModel": {
       "amount": "<class 'int'>",
       "back": "dict[str, typing.Any]",
-      "back_thumbnail_url": "str | None",
       "bonded": "list[str] | str | None",
       "code": "str | None",
       "copyright": "str | None",
@@ -74,6 +74,7 @@
       "damage": "str | int | float | None",
       "difficulty": "str | None",
       "doom": "str | int | float | None",
+      "dreaming": "bool | None",
       "editor": "str | None",
       "encounter_icon": "str | None",
       "encounter_overlay": "str | None",
@@ -99,6 +100,7 @@
       "illustration_shape_overflow": "typing.Any",
       "illustrator": "str | None",
       "index": "str | int | None",
+      "inherit": "dict[str, typing.Any] | None",
       "intellect": "str | int | float | None",
       "label": "str | None",
       "level": "int | str | None",
@@ -161,7 +163,6 @@
       "encounter_sets": "list[dict[str, typing.Any]]",
       "export_profiles": "list[dict[str, typing.Any]]",
       "guides": "list[dict[str, typing.Any]]",
-      "hosting_url": "str | None",
       "icon": "str | None",
       "id": "str | None",
       "language": "str | None",
@@ -183,6 +184,7 @@
       ".+_polygon": "list[tuple[float, float]] | None",
       ".+_region": "typing.Union[shoggoth.schema.types.Region, typing.Literal['<copy>'], NoneType]",
       ".+_template": "str | None",
+      ".+_unique": "str | bool | None",
       "draw_.+_overlay": "bool | None",
       "image\\d+": "str | None"
     }

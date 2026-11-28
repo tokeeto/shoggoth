@@ -175,10 +175,10 @@ def build_gm_notes(card):
 
     # class / faction
     classes = card.front.get('classes', [])
+    # in the card's order (a set here made multi-class order random per run)
     if isinstance(classes, str):
-        classes = {base_class(c.strip().lower()) for c in classes.split(',') if c}
-    else:
-        classes = {base_class(str(c).strip().lower()) for c in classes if c}
+        classes = classes.split(',')
+    classes = list(dict.fromkeys(base_class(str(c).strip().lower()) for c in classes if c))
 
     if front_type in _ENCOUNTER_TYPES:
         notes['class'] = 'Mythos'
