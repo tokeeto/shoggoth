@@ -23,6 +23,7 @@ from shoggoth.ui.compact_widgets import (
 from shoggoth.files import overlay_dir, font_dir
 from shoggoth.i18n import tr
 import shoggoth
+from shoggoth import url_images
 
 _flavor_font_family = None
 
@@ -491,6 +492,14 @@ class FaceEditor(QWidget):
             return
 
         value = self.get_widget_value(widget)
+
+        # an image address typed or pasted: fetch it again, it may have changed
+        if isinstance(value, str) and url_images.is_url(value):
+            app = getattr(shoggoth, 'app', None)
+            if app is not None and hasattr(app, 'refresh_url_image'):
+                app.refresh_url_image(value)
+            else:
+                url_images.refresh(value)
 
         if field_name in self.BOOL_FIELDS:
             self.face.set(field_name, True if value else None)

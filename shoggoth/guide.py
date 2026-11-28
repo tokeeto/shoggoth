@@ -6,7 +6,7 @@ import json
 import html as html_module
 from io import BytesIO
 from pathlib import Path
-from shoggoth import files
+from shoggoth import files, url_images
 from shoggoth.pdf_exporter import _resolve_prince
 from PIL import Image
 import markdown as md_lib
@@ -259,6 +259,8 @@ def _image_uri(project, path_str: str) -> str:
     if not path_str:
         return ''
     resolved = project.find_file(path_str)
+    if resolved is None and url_images.is_url(path_str):
+        return url_images.as_url(path_str)   # not downloaded (yet): Prince can fetch it
     if resolved is None:
         try:
             resolved = Path(path_str).resolve()

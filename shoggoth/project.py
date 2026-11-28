@@ -8,7 +8,7 @@ from pathlib import Path
 from itertools import combinations
 
 import shoggoth
-from shoggoth import guide_file
+from shoggoth import guide_file, url_images
 from shoggoth.card import TEMPLATES, FACE_NAMES, Card
 from shoggoth.encounter_set import EncounterSet, parse_number_span
 from shoggoth.export_profile import ExportProfile
@@ -358,6 +358,11 @@ class Project:
         return Path(self.file_path).parent
 
     def find_file(self, path):
+        """The file a path in the project means: as given, or relative to the
+        project's folder. An http(s) address resolves to a downloaded copy
+        (see shoggoth.url_images). None when there is no such file."""
+        if url_images.is_url(path):
+            return url_images.cached_file(path)
         path = Path(path)
         if path.exists():
             return path.resolve()
