@@ -85,6 +85,8 @@ The first time you upload a project, Shoggoth tells you it's creating a cloud pr
 
 Your submission is reviewed before it appears in the public catalogue. Anyone with an account can see it in the meantime. To update it, run the same setup again. The TTS object is automatically changed to use the uploaded images, so it works for everyone.
 
+Shoggoth uploads several files at once, and when you run the setup again it only uploads files that changed since your last upload from this computer: the rest are already there. (Translations are always uploaded in full.)
+
 Translations are published the same way. They're added to the original project's page, which must already be published (see [Translating a project](translating.md)).
 
 ---

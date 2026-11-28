@@ -11,14 +11,37 @@ from the publish-category functions above) -- see shoggoth_web's
 app/storage_projects.py and CLOUD.md for the full picture.
 """
 import io
+import threading
 from pathlib import Path
 from urllib.parse import quote
 
 import requests
+from requests.adapters import HTTPAdapter
 
 _METADATA_TIMEOUT = 15
 _UPLOAD_TIMEOUT = 3600  # large PDFs can take a while; matches the server's
                         # own NEXTCLOUD_UPLOAD_TIMEOUT_SECONDS default.
+
+
+_UPLOAD_ATTEMPTS = 3   # a dropped connection is retried (PUT is idempotent)
+
+# One keep-alive session per thread: every request after the first reuses the
+# TLS connection (and its warmed-up TCP window) instead of paying a new
+# handshake -- several round trips, which add up from far away (the server is
+# in Germany). Per thread because requests.Session isn't thread-safe and
+# uploads run in parallel (see shoggoth/cloud/bulk_upload.py).
+_local = threading.local()
+
+
+def _session() -> requests.Session:
+    session = getattr(_local, "session", None)
+    if session is None:
+        session = requests.Session()
+        adapter = HTTPAdapter(pool_connections=2, pool_maxsize=2)
+        session.mount("https://", adapter)
+        session.mount("http://", adapter)
+        _local.session = session
+    return session
 
 
 class PublishError(Exception):
@@ -60,7 +83,7 @@ def _json(resp, what: str):
 def login_with_password(base_url: str, email: str, password: str) -> str:
     """Log in with email + password. Returns the raw bearer token."""
     try:
-        resp = requests.post(
+        resp = _session().post(
             f"{base_url}/auth/login",
             json={"email": email, "password": password},
             timeout=_METADATA_TIMEOUT,
@@ -78,7 +101,7 @@ def login_with_password(base_url: str, email: str, password: str) -> str:
 def verify_token(base_url: str, token: str) -> dict:
     """Return the /users/me payload ({'email', 'has_access', ...}) for token."""
     try:
-        resp = requests.get(
+        resp = _session().get(
             f"{base_url}/users/me", headers=_auth_headers(token), timeout=_METADATA_TIMEOUT
         )
     except requests.RequestException as exc:
@@ -116,7 +139,7 @@ def ensure_project(base_url: str, token: str, project) -> tuple[str, str | None]
     existing_id = project.get_meta("cloud_project_id")
     if existing_id:
         try:
-            resp = requests.patch(
+            resp = _session().patch(
                 f"{base_url}/projects/{existing_id}",
                 json=payload,
                 headers=_auth_headers(token),
@@ -131,7 +154,7 @@ def ensure_project(base_url: str, token: str, project) -> tuple[str, str | None]
         # 404: stale/not owned by this token -- fall through and create a new one.
 
     try:
-        resp = requests.post(
+        resp = _session().post(
             f"{base_url}/projects",
             json=payload,
             headers=_auth_headers(token),
@@ -155,7 +178,7 @@ def ensure_artifact_target(
     publish does from the project name.
     """
     try:
-        resp = requests.get(
+        resp = _session().get(
             f"{base_url}/projects", headers=_auth_headers(token), timeout=_METADATA_TIMEOUT
         )
     except requests.RequestException as exc:
@@ -168,7 +191,7 @@ def ensure_artifact_target(
             return project["id"], project.get("public_url")
 
     try:
-        resp = requests.post(
+        resp = _session().post(
             f"{base_url}/projects",
             json={"title": title, "metadata": {"shoggoth_artifact_key": artifact_key}},
             headers=_auth_headers(token),
@@ -204,11 +227,19 @@ class _ProgressFile:
 
 def _do_upload(url: str, token: str, size: int, file_obj, filename: str, progress_cb) -> dict:
     headers = {**_auth_headers(token), "Content-Length": str(size)}
-    wrapped = _ProgressFile(file_obj, size, progress_cb)
-    try:
-        resp = requests.put(url, data=wrapped, headers=headers, timeout=_UPLOAD_TIMEOUT)
-    except requests.RequestException as exc:
-        raise PublishError(f"Upload of {filename} failed: {exc}") from exc
+    for attempt in range(1, _UPLOAD_ATTEMPTS + 1):
+        file_obj.seek(0)
+        wrapped = _ProgressFile(file_obj, size, progress_cb)
+        try:
+            resp = _session().put(url, data=wrapped, headers=headers, timeout=_UPLOAD_TIMEOUT)
+            break
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            # a stale keep-alive connection, or the network hiccuped
+            _local.session = None
+            if attempt == _UPLOAD_ATTEMPTS:
+                raise PublishError(f"Upload of {filename} failed: {exc}") from exc
+        except requests.RequestException as exc:
+            raise PublishError(f"Upload of {filename} failed: {exc}") from exc
     _raise_for_status(
         resp,
         f"Upload of {filename}",
@@ -255,6 +286,20 @@ def upload_bytes(
     return _do_upload(url, token, len(data), io.BytesIO(data), filename, progress_cb)
 
 
+def list_files(base_url: str, token: str, project_id: str) -> list[dict]:
+    """The project's uploaded files (ProjectFileOut dicts: path, size_bytes,
+    content_hash, updated_at, url). Owner only."""
+    try:
+        resp = _session().get(
+            f"{base_url}/projects/{project_id}/files",
+            headers=_auth_headers(token), timeout=_METADATA_TIMEOUT,
+        )
+    except requests.RequestException as exc:
+        raise PublishError(f"Listing the project's files failed: {exc}") from exc
+    _raise_for_status(resp, "Listing the project's files")
+    return _json(resp, "Listing the project's files")
+
+
 def ensure_translation(base_url: str, token: str, project_id: str, translation) -> str:
     """Return the server-side translation id for `translation` (a
     shoggoth.modification.ModificationProject), creating one if
@@ -269,7 +314,7 @@ def ensure_translation(base_url: str, token: str, project_id: str, translation) 
     existing_id = translation.get_meta('cloud_translation_id')
     if existing_id:
         try:
-            resp = requests.get(
+            resp = _session().get(
                 f"{base_url}/projects/{project_id}/translations/{existing_id}",
                 headers=_auth_headers(token),
                 timeout=_METADATA_TIMEOUT,
@@ -283,7 +328,7 @@ def ensure_translation(base_url: str, token: str, project_id: str, translation) 
         # 404: stale/not owned by this token -- fall through and create a new one.
 
     try:
-        resp = requests.post(
+        resp = _session().post(
             f"{base_url}/projects/{project_id}/translations",
             json={"language": translation.language},
             headers=_auth_headers(token),
@@ -339,7 +384,7 @@ def sync_cards(base_url: str, token: str, project_id: str, cards: list[dict]) ->
     shape). A no-op with an empty list is still a valid call -- it just clears
     the manifest, same as any other resync."""
     try:
-        resp = requests.put(
+        resp = _session().put(
             f"{base_url}/projects/{project_id}/cards",
             json={"cards": cards},
             headers=_auth_headers(token),
@@ -356,7 +401,7 @@ def sync_translation_cards(
 ) -> list[dict]:
     """Same as sync_cards, but for a translation's own manifest."""
     try:
-        resp = requests.put(
+        resp = _session().put(
             f"{base_url}/projects/{project_id}/translations/{translation_id}/cards",
             json={"cards": cards},
             headers=_auth_headers(token),
@@ -375,7 +420,7 @@ def create_storage_project(base_url: str, token: str, title: str, data: dict) ->
     """Returns the created project's StorageProjectDetail dict (id/role/
     version/... + the echoed `data`)."""
     try:
-        resp = requests.post(
+        resp = _session().post(
             f"{base_url}/storage/projects",
             json={"title": title, "data": data},
             headers=_auth_headers(token),
@@ -390,7 +435,7 @@ def create_storage_project(base_url: str, token: str, title: str, data: dict) ->
 def list_storage_projects(base_url: str, token: str) -> list[dict]:
     """Owned + shared-with-me, each carrying the caller's own `role`."""
     try:
-        resp = requests.get(
+        resp = _session().get(
             f"{base_url}/storage/projects", headers=_auth_headers(token), timeout=_METADATA_TIMEOUT
         )
     except requests.RequestException as exc:
@@ -407,7 +452,7 @@ def get_storage_project(
     it (a 304) -- the cheap "anything new?" check sync runs on open."""
     params = {"since_version": since_version} if since_version is not None else None
     try:
-        resp = requests.get(
+        resp = _session().get(
             f"{base_url}/storage/projects/{storage_project_id}",
             params=params,
             headers=_auth_headers(token),
@@ -427,7 +472,7 @@ def list_storage_files(base_url: str, token: str, storage_project_id: str) -> li
     """Every resource file in the cloud project: [{kind, path, size_bytes,
     content_hash, updated_at}], `path` relative to the project folder."""
     try:
-        resp = requests.get(
+        resp = _session().get(
             f"{base_url}/storage/projects/{storage_project_id}/files",
             headers=_auth_headers(token),
             timeout=_METADATA_TIMEOUT,
@@ -444,7 +489,7 @@ def patch_storage_project(base_url: str, token: str, storage_project_id: str, pa
     shoggoth_web's storage_projects.apply_patch. Returns the new
     StorageProjectOut (with the bumped `version`)."""
     try:
-        resp = requests.patch(
+        resp = _session().patch(
             f"{base_url}/storage/projects/{storage_project_id}",
             json=patch,
             headers=_auth_headers(token),
@@ -480,7 +525,7 @@ def download_storage_file(base_url: str, token: str, storage_project_id: str, re
     auth of its own) and stream the bytes to `dest_path`."""
     url = f"{base_url}/storage/projects/{storage_project_id}/files/{quote(rel_path, safe='/')}"
     try:
-        resp = requests.get(
+        resp = _session().get(
             url, headers=_auth_headers(token), timeout=_UPLOAD_TIMEOUT, stream=True
         )
     except requests.RequestException as exc:
@@ -496,7 +541,7 @@ def download_storage_file(base_url: str, token: str, storage_project_id: str, re
 
 def add_storage_share(base_url: str, token: str, storage_project_id: str, email: str, role: str) -> dict:
     try:
-        resp = requests.post(
+        resp = _session().post(
             f"{base_url}/storage/projects/{storage_project_id}/shares",
             json={"email": email, "role": role},
             headers=_auth_headers(token),
@@ -512,7 +557,7 @@ def add_storage_share(base_url: str, token: str, storage_project_id: str, email:
 
 def list_storage_shares(base_url: str, token: str, storage_project_id: str) -> list[dict]:
     try:
-        resp = requests.get(
+        resp = _session().get(
             f"{base_url}/storage/projects/{storage_project_id}/shares",
             headers=_auth_headers(token),
             timeout=_METADATA_TIMEOUT,
@@ -525,7 +570,7 @@ def list_storage_shares(base_url: str, token: str, storage_project_id: str) -> l
 
 def remove_storage_share(base_url: str, token: str, storage_project_id: str, user_id: str) -> None:
     try:
-        resp = requests.delete(
+        resp = _session().delete(
             f"{base_url}/storage/projects/{storage_project_id}/shares/{user_id}",
             headers=_auth_headers(token),
             timeout=_METADATA_TIMEOUT,
