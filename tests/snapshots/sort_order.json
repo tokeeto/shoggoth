@@ -99,7 +99,6 @@
   "type encounter",
   "type enemy_deck",
   "type mini_investigator",
-  "type pack_cover",
   "type player",
   "type treachery_location",
   "type ultimatum",

@@ -1697,17 +1697,6 @@
     "folder": "{player_cards}/{class}",
     "tree_name": "type mini_investigator"
   },
-  "type pack_cover": {
-    "arkham_build": [
-      "UNSUPPORTED",
-      "CARD_BACK"
-    ],
-    "card_types": [
-      "pack_cover"
-    ],
-    "folder": "{player_cards}/{class}",
-    "tree_name": "type pack_cover"
-  },
   "type player": {
     "arkham_build": [
       "CARD_BACK",

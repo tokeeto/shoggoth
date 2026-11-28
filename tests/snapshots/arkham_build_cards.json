@@ -428,7 +428,7 @@
     "type_code": "location"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000036",
+    "code": "00000000-0000-4000-8000-000000000035",
     "deck_limit": 2,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -443,7 +443,7 @@
     "type_code": "scenario"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000037",
+    "code": "00000000-0000-4000-8000-000000000036",
     "deck_limit": 2,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -458,7 +458,7 @@
     "type_code": "skill"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000038",
+    "code": "00000000-0000-4000-8000-000000000037",
     "deck_limit": 2,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -473,7 +473,7 @@
     "type_code": "story"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000039",
+    "code": "00000000-0000-4000-8000-000000000038",
     "deck_limit": 2,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -488,7 +488,7 @@
     "type_code": "treachery"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000042",
+    "code": "00000000-0000-4000-8000-000000000041",
     "cost": null,
     "encounter_code": "00000000-0000-4000-8000-0000000000e5",
     "encounter_position": 1,
@@ -506,7 +506,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000043",
+    "code": "00000000-0000-4000-8000-000000000042",
     "encounter_code": "00000000-0000-4000-8000-0000000000e5",
     "encounter_position": 1,
     "enemy_evade": null,
@@ -525,7 +525,7 @@
     "type_code": "enemy"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000044",
+    "code": "00000000-0000-4000-8000-000000000043",
     "encounter_code": "00000000-0000-4000-8000-0000000000e5",
     "encounter_position": 1,
     "faction_code": "mythos",
@@ -541,7 +541,7 @@
     "type_code": "treachery"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000045",
+    "code": "00000000-0000-4000-8000-000000000044",
     "encounter_code": "00000000-0000-4000-8000-0000000000e5",
     "encounter_position": 1,
     "faction_code": "mythos",
@@ -557,7 +557,7 @@
     "type_code": "location"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000046",
+    "code": "00000000-0000-4000-8000-000000000045",
     "encounter_code": "00000000-0000-4000-8000-0000000000e5",
     "encounter_position": 1,
     "faction_code": "mythos",
@@ -571,6 +571,26 @@
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
     "type_code": "story"
+  },
+  {
+    "code": "00000000-0000-4000-8000-000000000046",
+    "cost": 2,
+    "deck_limit": 1,
+    "faction_code": "guardian",
+    "flavor": "Flavor.",
+    "name": "Sample asset",
+    "pack_code": "00000000-0000-4000-8000-000000000000",
+    "permanent": true,
+    "position": 0,
+    "quantity": 1,
+    "skill_combat": 1,
+    "skill_willpower": 2,
+    "slot": "Hand",
+    "subname": "A subtitle",
+    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
+    "traits": "Trait. Other.",
+    "type_code": "asset",
+    "xp": 0
   },
   {
     "code": "00000000-0000-4000-8000-000000000047",
@@ -590,7 +610,7 @@
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
     "type_code": "asset",
-    "xp": 0
+    "xp": null
   },
   {
     "code": "00000000-0000-4000-8000-000000000048",
@@ -609,8 +629,7 @@
     "subname": "A subtitle",
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
-    "type_code": "asset",
-    "xp": null
+    "type_code": "asset"
   },
   {
     "code": "00000000-0000-4000-8000-000000000049",
@@ -629,7 +648,8 @@
     "subname": "A subtitle",
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
-    "type_code": "asset"
+    "type_code": "asset",
+    "xp": 0
   },
   {
     "code": "00000000-0000-4000-8000-000000000050",
@@ -669,7 +689,7 @@
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
     "type_code": "asset",
-    "xp": 0
+    "xp": 3
   },
   {
     "code": "00000000-0000-4000-8000-000000000052",
@@ -689,7 +709,7 @@
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
     "type_code": "asset",
-    "xp": 3
+    "xp": 5
   },
   {
     "code": "00000000-0000-4000-8000-000000000053",
@@ -709,30 +729,10 @@
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
     "type_code": "asset",
-    "xp": 5
-  },
-  {
-    "code": "00000000-0000-4000-8000-000000000054",
-    "cost": 2,
-    "deck_limit": 1,
-    "faction_code": "guardian",
-    "flavor": "Flavor.",
-    "name": "Sample asset",
-    "pack_code": "00000000-0000-4000-8000-000000000000",
-    "permanent": true,
-    "position": 0,
-    "quantity": 1,
-    "skill_combat": 1,
-    "skill_willpower": 2,
-    "slot": "Hand",
-    "subname": "A subtitle",
-    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
-    "traits": "Trait. Other.",
-    "type_code": "asset",
     "xp": null
   },
   {
-    "code": "00000000-0000-4000-8000-000000000055",
+    "code": "00000000-0000-4000-8000-000000000054",
     "cost": null,
     "deck_limit": 1,
     "faction_code": "guardian",
@@ -749,7 +749,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000056",
+    "code": "00000000-0000-4000-8000-000000000055",
     "enemy_evade": null,
     "enemy_fight": null,
     "faction_code": "neutral",
@@ -771,7 +771,7 @@
     "back_subname": "A subtitle",
     "back_text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "back_traits": "Trait. Other.",
-    "code": "00000000-0000-4000-8000-000000000057",
+    "code": "00000000-0000-4000-8000-000000000056",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -791,7 +791,7 @@
     "back_subname": "A subtitle",
     "back_text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "back_traits": "Trait. Other.",
-    "code": "00000000-0000-4000-8000-000000000058",
+    "code": "00000000-0000-4000-8000-000000000057",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -813,7 +813,7 @@
     "back_text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "back_traits": "Trait. Other.",
     "clues": null,
-    "code": "00000000-0000-4000-8000-000000000059",
+    "code": "00000000-0000-4000-8000-000000000058",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -829,7 +829,7 @@
     "type_code": "act"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000060",
+    "code": "00000000-0000-4000-8000-000000000059",
     "deck_limit": 1,
     "faction_code": "guardian",
     "flavor": "Flavor.",
@@ -845,7 +845,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000061",
+    "code": "00000000-0000-4000-8000-000000000060",
     "faction_code": "neutral",
     "flavor": "Flavor.",
     "name": "Sample enemy",
@@ -864,7 +864,7 @@
     "back_subname": "A subtitle",
     "back_text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "back_traits": "Trait. Other.",
-    "code": "00000000-0000-4000-8000-000000000062",
+    "code": "00000000-0000-4000-8000-000000000061",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -884,7 +884,7 @@
     "back_subname": "A subtitle",
     "back_text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "back_traits": "Trait. Other.",
-    "code": "00000000-0000-4000-8000-000000000063",
+    "code": "00000000-0000-4000-8000-000000000062",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -905,7 +905,7 @@
     "back_subname": "A subtitle",
     "back_text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "back_traits": "Trait. Other.",
-    "code": "00000000-0000-4000-8000-000000000064",
+    "code": "00000000-0000-4000-8000-000000000063",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -921,7 +921,7 @@
     "type_code": "act"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000065",
+    "code": "00000000-0000-4000-8000-000000000064",
     "cost": 0,
     "deck_limit": 1,
     "faction_code": "guardian",
@@ -941,7 +941,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000066",
+    "code": "00000000-0000-4000-8000-000000000065",
     "enemy_damage": 0,
     "enemy_evade": 0,
     "enemy_fight": 0,
@@ -968,7 +968,7 @@
     "back_traits": "Trait. Other.",
     "clues": 0,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000067",
+    "code": "00000000-0000-4000-8000-000000000066",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -992,7 +992,7 @@
     "back_traits": "Trait. Other.",
     "clues": 0,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000068",
+    "code": "00000000-0000-4000-8000-000000000067",
     "doom": 0,
     "double_sided": true,
     "faction_code": "neutral",
@@ -1016,7 +1016,7 @@
     "back_traits": "Trait. Other.",
     "clues": 0,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000069",
+    "code": "00000000-0000-4000-8000-000000000068",
     "doom": 0,
     "double_sided": true,
     "faction_code": "neutral",
@@ -1033,7 +1033,7 @@
     "type_code": "act"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000070",
+    "code": "00000000-0000-4000-8000-000000000069",
     "cost": 3,
     "deck_limit": 1,
     "faction_code": "guardian",
@@ -1053,7 +1053,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000071",
+    "code": "00000000-0000-4000-8000-000000000070",
     "enemy_damage": 3,
     "enemy_evade": 3,
     "enemy_fight": 3,
@@ -1080,7 +1080,7 @@
     "back_traits": "Trait. Other.",
     "clues": 3,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000072",
+    "code": "00000000-0000-4000-8000-000000000071",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -1104,7 +1104,7 @@
     "back_traits": "Trait. Other.",
     "clues": 3,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000073",
+    "code": "00000000-0000-4000-8000-000000000072",
     "doom": 3,
     "double_sided": true,
     "faction_code": "neutral",
@@ -1128,7 +1128,7 @@
     "back_traits": "Trait. Other.",
     "clues": 3,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000074",
+    "code": "00000000-0000-4000-8000-000000000073",
     "doom": 3,
     "double_sided": true,
     "faction_code": "neutral",
@@ -1145,7 +1145,7 @@
     "type_code": "act"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000075",
+    "code": "00000000-0000-4000-8000-000000000074",
     "cost": 2,
     "deck_limit": 1,
     "faction_code": "guardian",
@@ -1165,7 +1165,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000076",
+    "code": "00000000-0000-4000-8000-000000000075",
     "enemy_damage": 2,
     "enemy_evade": 2,
     "enemy_fight": 2,
@@ -1192,7 +1192,7 @@
     "back_traits": "Trait. Other.",
     "clues": 2,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000077",
+    "code": "00000000-0000-4000-8000-000000000076",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -1216,7 +1216,7 @@
     "back_traits": "Trait. Other.",
     "clues": 2,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000078",
+    "code": "00000000-0000-4000-8000-000000000077",
     "doom": 2,
     "double_sided": true,
     "faction_code": "neutral",
@@ -1240,7 +1240,7 @@
     "back_traits": "Trait. Other.",
     "clues": 2,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000079",
+    "code": "00000000-0000-4000-8000-000000000078",
     "doom": 2,
     "double_sided": true,
     "faction_code": "neutral",
@@ -1257,7 +1257,7 @@
     "type_code": "act"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000080",
+    "code": "00000000-0000-4000-8000-000000000079",
     "cost": -2,
     "deck_limit": 1,
     "faction_code": "guardian",
@@ -1277,7 +1277,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000081",
+    "code": "00000000-0000-4000-8000-000000000080",
     "enemy_damage": -2,
     "enemy_evade": -2,
     "enemy_fight": -2,
@@ -1304,7 +1304,7 @@
     "back_traits": "Trait. Other.",
     "clues": -2,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000082",
+    "code": "00000000-0000-4000-8000-000000000081",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -1328,7 +1328,7 @@
     "back_traits": "Trait. Other.",
     "clues": -2,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000083",
+    "code": "00000000-0000-4000-8000-000000000082",
     "doom": -2,
     "double_sided": true,
     "faction_code": "neutral",
@@ -1352,7 +1352,7 @@
     "back_traits": "Trait. Other.",
     "clues": -2,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000084",
+    "code": "00000000-0000-4000-8000-000000000083",
     "doom": -2,
     "double_sided": true,
     "faction_code": "neutral",
@@ -1369,7 +1369,7 @@
     "type_code": "act"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000085",
+    "code": "00000000-0000-4000-8000-000000000084",
     "deck_limit": 1,
     "faction_code": "guardian",
     "flavor": "Flavor.",
@@ -1385,7 +1385,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000086",
+    "code": "00000000-0000-4000-8000-000000000085",
     "faction_code": "neutral",
     "flavor": "Flavor.",
     "name": "Sample enemy",
@@ -1404,7 +1404,7 @@
     "back_subname": "A subtitle",
     "back_text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "back_traits": "Trait. Other.",
-    "code": "00000000-0000-4000-8000-000000000087",
+    "code": "00000000-0000-4000-8000-000000000086",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -1424,7 +1424,7 @@
     "back_subname": "A subtitle",
     "back_text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "back_traits": "Trait. Other.",
-    "code": "00000000-0000-4000-8000-000000000088",
+    "code": "00000000-0000-4000-8000-000000000087",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -1445,7 +1445,7 @@
     "back_subname": "A subtitle",
     "back_text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "back_traits": "Trait. Other.",
-    "code": "00000000-0000-4000-8000-000000000089",
+    "code": "00000000-0000-4000-8000-000000000088",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -1461,7 +1461,7 @@
     "type_code": "act"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000090",
+    "code": "00000000-0000-4000-8000-000000000089",
     "cost": -4,
     "deck_limit": 1,
     "faction_code": "guardian",
@@ -1481,7 +1481,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000091",
+    "code": "00000000-0000-4000-8000-000000000090",
     "enemy_damage": -4,
     "enemy_evade": -4,
     "enemy_fight": -4,
@@ -1508,7 +1508,7 @@
     "back_traits": "Trait. Other.",
     "clues": -4,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000092",
+    "code": "00000000-0000-4000-8000-000000000091",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -1532,7 +1532,7 @@
     "back_traits": "Trait. Other.",
     "clues": -4,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000093",
+    "code": "00000000-0000-4000-8000-000000000092",
     "doom": -4,
     "double_sided": true,
     "faction_code": "neutral",
@@ -1556,7 +1556,7 @@
     "back_traits": "Trait. Other.",
     "clues": -4,
     "clues_fixed": true,
-    "code": "00000000-0000-4000-8000-000000000094",
+    "code": "00000000-0000-4000-8000-000000000093",
     "doom": -4,
     "double_sided": true,
     "faction_code": "neutral",
@@ -1573,7 +1573,7 @@
     "type_code": "act"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000095",
+    "code": "00000000-0000-4000-8000-000000000094",
     "cost": 2,
     "deck_limit": 1,
     "faction_code": "guardian",
@@ -1594,7 +1594,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000096",
+    "code": "00000000-0000-4000-8000-000000000095",
     "enemy_damage": 2,
     "enemy_evade": 2,
     "enemy_evade_per_investigator": true,
@@ -1623,7 +1623,7 @@
     "back_text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "back_traits": "Trait. Other.",
     "clues": 2,
-    "code": "00000000-0000-4000-8000-000000000097",
+    "code": "00000000-0000-4000-8000-000000000096",
     "double_sided": true,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -1647,7 +1647,7 @@
     "back_text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "back_traits": "Trait. Other.",
     "clues": 2,
-    "code": "00000000-0000-4000-8000-000000000098",
+    "code": "00000000-0000-4000-8000-000000000097",
     "doom": 2,
     "doom_per_investigator": true,
     "double_sided": true,
@@ -1671,7 +1671,7 @@
     "back_text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "back_traits": "Trait. Other.",
     "clues": 2,
-    "code": "00000000-0000-4000-8000-000000000099",
+    "code": "00000000-0000-4000-8000-000000000098",
     "doom": 2,
     "doom_per_investigator": true,
     "double_sided": true,
@@ -1689,7 +1689,7 @@
     "type_code": "act"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000100",
+    "code": "00000000-0000-4000-8000-000000000099",
     "cost": null,
     "deck_limit": 1,
     "faction_code": "neutral",
@@ -1706,7 +1706,7 @@
     "xp": 1
   },
   {
-    "code": "00000000-0000-4000-8000-000000000101",
+    "code": "00000000-0000-4000-8000-000000000100",
     "cost": null,
     "deck_limit": 1,
     "faction_code": "neutral",
@@ -1722,7 +1722,7 @@
     "type_code": "event"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000102",
+    "code": "00000000-0000-4000-8000-000000000101",
     "deck_limit": 1,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -1738,6 +1738,23 @@
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
     "type_code": "skill"
+  },
+  {
+    "code": "00000000-0000-4000-8000-000000000102",
+    "cost": null,
+    "deck_limit": 1,
+    "faction_code": "seeker",
+    "flavor": "Flavor.",
+    "name": "Sample asset",
+    "pack_code": "00000000-0000-4000-8000-000000000000",
+    "permanent": true,
+    "position": 0,
+    "quantity": 1,
+    "subname": "A subtitle",
+    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
+    "traits": "Trait. Other.",
+    "type_code": "asset",
+    "xp": 1
   },
   {
     "code": "00000000-0000-4000-8000-000000000103",
@@ -1745,23 +1762,6 @@
     "deck_limit": 1,
     "faction_code": "seeker",
     "flavor": "Flavor.",
-    "name": "Sample asset",
-    "pack_code": "00000000-0000-4000-8000-000000000000",
-    "permanent": true,
-    "position": 0,
-    "quantity": 1,
-    "subname": "A subtitle",
-    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
-    "traits": "Trait. Other.",
-    "type_code": "asset",
-    "xp": 1
-  },
-  {
-    "code": "00000000-0000-4000-8000-000000000104",
-    "cost": null,
-    "deck_limit": 1,
-    "faction_code": "seeker",
-    "flavor": "Flavor.",
     "name": "Sample event",
     "pack_code": "00000000-0000-4000-8000-000000000000",
     "permanent": true,
@@ -1773,7 +1773,7 @@
     "type_code": "event"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000105",
+    "code": "00000000-0000-4000-8000-000000000104",
     "deck_limit": 1,
     "faction_code": "seeker",
     "flavor": "Flavor.",
@@ -1789,6 +1789,24 @@
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
     "type_code": "skill"
+  },
+  {
+    "code": "00000000-0000-4000-8000-000000000105",
+    "cost": null,
+    "deck_limit": 1,
+    "faction2_code": "rogue",
+    "faction_code": "guardian",
+    "flavor": "Flavor.",
+    "name": "Sample asset",
+    "pack_code": "00000000-0000-4000-8000-000000000000",
+    "permanent": true,
+    "position": 0,
+    "quantity": 1,
+    "subname": "A subtitle",
+    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
+    "traits": "Trait. Other.",
+    "type_code": "asset",
+    "xp": 1
   },
   {
     "code": "00000000-0000-4000-8000-000000000106",
@@ -1797,24 +1815,6 @@
     "faction2_code": "rogue",
     "faction_code": "guardian",
     "flavor": "Flavor.",
-    "name": "Sample asset",
-    "pack_code": "00000000-0000-4000-8000-000000000000",
-    "permanent": true,
-    "position": 0,
-    "quantity": 1,
-    "subname": "A subtitle",
-    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
-    "traits": "Trait. Other.",
-    "type_code": "asset",
-    "xp": 1
-  },
-  {
-    "code": "00000000-0000-4000-8000-000000000107",
-    "cost": null,
-    "deck_limit": 1,
-    "faction2_code": "rogue",
-    "faction_code": "guardian",
-    "flavor": "Flavor.",
     "name": "Sample event",
     "pack_code": "00000000-0000-4000-8000-000000000000",
     "permanent": true,
@@ -1826,7 +1826,7 @@
     "type_code": "event"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000108",
+    "code": "00000000-0000-4000-8000-000000000107",
     "deck_limit": 1,
     "faction2_code": "rogue",
     "faction_code": "guardian",
@@ -1843,6 +1843,25 @@
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
     "type_code": "skill"
+  },
+  {
+    "code": "00000000-0000-4000-8000-000000000108",
+    "cost": null,
+    "deck_limit": 1,
+    "faction2_code": "survivor",
+    "faction3_code": "seeker",
+    "faction_code": "mystic",
+    "flavor": "Flavor.",
+    "name": "Sample asset",
+    "pack_code": "00000000-0000-4000-8000-000000000000",
+    "permanent": true,
+    "position": 0,
+    "quantity": 1,
+    "subname": "A subtitle",
+    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
+    "traits": "Trait. Other.",
+    "type_code": "asset",
+    "xp": 1
   },
   {
     "code": "00000000-0000-4000-8000-000000000109",
@@ -1852,25 +1871,6 @@
     "faction3_code": "seeker",
     "faction_code": "mystic",
     "flavor": "Flavor.",
-    "name": "Sample asset",
-    "pack_code": "00000000-0000-4000-8000-000000000000",
-    "permanent": true,
-    "position": 0,
-    "quantity": 1,
-    "subname": "A subtitle",
-    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
-    "traits": "Trait. Other.",
-    "type_code": "asset",
-    "xp": 1
-  },
-  {
-    "code": "00000000-0000-4000-8000-000000000110",
-    "cost": null,
-    "deck_limit": 1,
-    "faction2_code": "survivor",
-    "faction3_code": "seeker",
-    "faction_code": "mystic",
-    "flavor": "Flavor.",
     "name": "Sample event",
     "pack_code": "00000000-0000-4000-8000-000000000000",
     "permanent": true,
@@ -1882,7 +1882,7 @@
     "type_code": "event"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000111",
+    "code": "00000000-0000-4000-8000-000000000110",
     "deck_limit": 1,
     "faction2_code": "survivor",
     "faction3_code": "seeker",
@@ -1900,6 +1900,24 @@
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
     "type_code": "skill"
+  },
+  {
+    "code": "00000000-0000-4000-8000-000000000111",
+    "cost": null,
+    "deck_limit": 1,
+    "faction_code": "neutral",
+    "flavor": "Flavor.",
+    "name": "Sample asset",
+    "pack_code": "00000000-0000-4000-8000-000000000000",
+    "permanent": true,
+    "position": 0,
+    "quantity": 1,
+    "subname": "A subtitle",
+    "subtype_code": "weakness",
+    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
+    "traits": "Trait. Other.",
+    "type_code": "asset",
+    "xp": 1
   },
   {
     "code": "00000000-0000-4000-8000-000000000112",
@@ -1907,24 +1925,6 @@
     "deck_limit": 1,
     "faction_code": "neutral",
     "flavor": "Flavor.",
-    "name": "Sample asset",
-    "pack_code": "00000000-0000-4000-8000-000000000000",
-    "permanent": true,
-    "position": 0,
-    "quantity": 1,
-    "subname": "A subtitle",
-    "subtype_code": "weakness",
-    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
-    "traits": "Trait. Other.",
-    "type_code": "asset",
-    "xp": 1
-  },
-  {
-    "code": "00000000-0000-4000-8000-000000000113",
-    "cost": null,
-    "deck_limit": 1,
-    "faction_code": "neutral",
-    "flavor": "Flavor.",
     "name": "Sample event",
     "pack_code": "00000000-0000-4000-8000-000000000000",
     "permanent": true,
@@ -1937,7 +1937,7 @@
     "type_code": "event"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000114",
+    "code": "00000000-0000-4000-8000-000000000113",
     "deck_limit": 1,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -1954,6 +1954,24 @@
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
     "type_code": "skill"
+  },
+  {
+    "code": "00000000-0000-4000-8000-000000000114",
+    "cost": null,
+    "deck_limit": 1,
+    "faction_code": "neutral",
+    "flavor": "Flavor.",
+    "name": "Sample asset",
+    "pack_code": "00000000-0000-4000-8000-000000000000",
+    "permanent": true,
+    "position": 0,
+    "quantity": 1,
+    "subname": "A subtitle",
+    "subtype_code": "basicweakness",
+    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
+    "traits": "Trait. Other.",
+    "type_code": "asset",
+    "xp": 1
   },
   {
     "code": "00000000-0000-4000-8000-000000000115",
@@ -1961,24 +1979,6 @@
     "deck_limit": 1,
     "faction_code": "neutral",
     "flavor": "Flavor.",
-    "name": "Sample asset",
-    "pack_code": "00000000-0000-4000-8000-000000000000",
-    "permanent": true,
-    "position": 0,
-    "quantity": 1,
-    "subname": "A subtitle",
-    "subtype_code": "basicweakness",
-    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
-    "traits": "Trait. Other.",
-    "type_code": "asset",
-    "xp": 1
-  },
-  {
-    "code": "00000000-0000-4000-8000-000000000116",
-    "cost": null,
-    "deck_limit": 1,
-    "faction_code": "neutral",
-    "flavor": "Flavor.",
     "name": "Sample event",
     "pack_code": "00000000-0000-4000-8000-000000000000",
     "permanent": true,
@@ -1991,7 +1991,7 @@
     "type_code": "event"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000117",
+    "code": "00000000-0000-4000-8000-000000000116",
     "deck_limit": 1,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -2008,6 +2008,23 @@
     "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
     "traits": "Trait. Other.",
     "type_code": "skill"
+  },
+  {
+    "code": "00000000-0000-4000-8000-000000000117",
+    "cost": null,
+    "deck_limit": 1,
+    "faction_code": "neutral",
+    "flavor": "Flavor.",
+    "name": "Sample asset",
+    "pack_code": "00000000-0000-4000-8000-000000000000",
+    "permanent": true,
+    "position": 0,
+    "quantity": 1,
+    "subname": "A subtitle",
+    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
+    "traits": "Trait. Other.",
+    "type_code": "asset",
+    "xp": 1
   },
   {
     "code": "00000000-0000-4000-8000-000000000118",
@@ -2015,23 +2032,6 @@
     "deck_limit": 1,
     "faction_code": "neutral",
     "flavor": "Flavor.",
-    "name": "Sample asset",
-    "pack_code": "00000000-0000-4000-8000-000000000000",
-    "permanent": true,
-    "position": 0,
-    "quantity": 1,
-    "subname": "A subtitle",
-    "text": "<b>Forced</b> - Test [willpower] (3). Permanent.",
-    "traits": "Trait. Other.",
-    "type_code": "asset",
-    "xp": 1
-  },
-  {
-    "code": "00000000-0000-4000-8000-000000000119",
-    "cost": null,
-    "deck_limit": 1,
-    "faction_code": "neutral",
-    "flavor": "Flavor.",
     "name": "Sample event",
     "pack_code": "00000000-0000-4000-8000-000000000000",
     "permanent": true,
@@ -2043,7 +2043,7 @@
     "type_code": "event"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000120",
+    "code": "00000000-0000-4000-8000-000000000119",
     "deck_limit": 1,
     "faction_code": "neutral",
     "flavor": "Flavor.",
@@ -2061,7 +2061,7 @@
     "type_code": "skill"
   },
   {
-    "code": "00000000-0000-4000-8000-000000000121",
+    "code": "00000000-0000-4000-8000-000000000120",
     "cost": null,
     "deck_limit": 1,
     "faction_code": "guardian",
@@ -2078,7 +2078,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000122",
+    "code": "00000000-0000-4000-8000-000000000121",
     "cost": null,
     "deck_limit": 1,
     "faction_code": "guardian",
@@ -2096,7 +2096,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000123",
+    "code": "00000000-0000-4000-8000-000000000122",
     "cost": null,
     "deck_limit": 1,
     "faction_code": "guardian",
@@ -2114,7 +2114,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000124",
+    "code": "00000000-0000-4000-8000-000000000123",
     "cost": null,
     "deck_limit": 1,
     "faction_code": "guardian",
@@ -2132,7 +2132,7 @@
     "xp": 0
   },
   {
-    "code": "00000000-0000-4000-8000-000000000125",
+    "code": "00000000-0000-4000-8000-000000000124",
     "cost": null,
     "deck_limit": 1,
     "faction_code": "guardian",
