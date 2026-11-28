@@ -126,7 +126,8 @@ def test_strip_line_styles():
 # (old text, what the format 1 upgrade makes of it). Each pair was checked to
 # lay out identically while the renderer still read the old tags. A line
 # takes the alignment in effect where it *ends*, so `<center>B</center>`
-# followed by a newline was drawn left-aligned: those tags simply go.
+# followed by a newline was drawn left-aligned: those tags simply go. A
+# blockquote is different: a line was quoted when any of its text was.
 LEGACY = [
     ('<center>Centered</center>', '::: center\nCentered\n:::'),
     ('<center>Only', '::: center\nOnly'),
@@ -148,6 +149,12 @@ LEGACY = [
     ('<center>X\n<right>Y</right>\nZ</center>', '::: center\nX\nY\nZ\n:::'),
     ('Line one\n<center>Two</center>\n\n<right>Three</right>', 'Line one\nTwo\n\n::: right\nThree\n:::'),
     ('A <hr> B', 'A\n::: hr\nB'),
+    ('<blockquote>Story</blockquote>\nRules', '::: blockquote\nStory\n:::\nRules'),
+    ('<blockquote>A\nB</blockquote>\nC', '::: blockquote\nA\nB\n:::\nC'),
+    ('<blockquote>Story </blockquote>Rules\nMore', '::: blockquote\nStory Rules\n:::\nMore'),
+    ('A\n</blockquote>B', 'A\nB'),
+    ('<center><blockquote>A</blockquote></center>\nB', '::: blockquote\nA\n:::\nB'),
+    ('<blockquote><center>A\nB</blockquote>\nC</center>', '::: blockquote, center\nA\nB\n:::\n::: center\nC\n:::'),
 ]
 
 

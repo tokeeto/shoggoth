@@ -187,33 +187,65 @@ def has_legacy_line_tags(text):
     return isinstance(text, str) and _LEGACY_RE.search(text) is not None
 
 
-def _directive_lines(tags):
+def _close_block(kind, stack):
+    """ `:::` lines for an older closing tag of `kind` ('center', 'indent',
+        'blockquote', ...). The older tags closed by name, `:::` closes the
+        innermost block: blocks opened inside the one being closed are closed
+        too and opened again, and the other options of a block opened on the
+        same line (`<center><blockquote>`) carry on. A closing tag with
+        nothing of its kind open did nothing and gives nothing. """
+    for index in range(len(stack) - 1, -1, -1):
+        if any(option.split()[0] == kind for option in stack[index]):
+            break
+    else:
+        return []
+    block = stack[index]
+    position = max(i for i, option in enumerate(block) if option.split()[0] == kind)
+    rest = block[:position] + block[position + 1:]
+    inner = stack[index + 1:]
+    lines = [':::'] * (len(stack) - index)
+    del stack[index:]
+    for reopened in ([rest] if rest else []) + inner:
+        lines.append('::: ' + ', '.join(reopened))
+        stack.append(reopened)
+    return lines
+
+
+def _directive_lines(tags, stack):
     """ `:::` lines for a run of older tags, in order: openings (and one-off
-        options) gather on one line, each closing tag is a bare `:::`. """
-    lines, options = [], []
+        options) gather on one line, closing tags close what they opened
+        (`_close_block`). `stack` holds the open blocks (their options) and
+        is updated in place. """
+    lines, options, block = [], [], []
+
+    def flush():
+        if options:
+            lines.append('::: ' + ', '.join(options))
+            if block:
+                stack.append(list(block))
+        options.clear()
+        block.clear()
+
     for match in tags:
         if match['close']:
-            if options:
-                lines.append('::: ' + ', '.join(options))
-                options = []
-            lines.append(':::')
+            flush()
+            lines.extend(_close_block(match['close'].lower(), stack))
         elif match['hr']:
-            if options:
-                lines.append('::: ' + ', '.join(options))
-                options = []
+            flush()
             lines.append('::: hr')
         elif match['open']:
             options.append(match['open'].lower())
+            block.append(match['open'].lower())
         elif match['indent']:
             options.append(f'indent {match["indent"]}')
+            block.append(f'indent {match["indent"]}')
         elif match['margin']:
             options.append(f'margin {match["margin"]}')
         elif match['align']:
             options.append(f'valign {match["align"].lower()}')
         else:
             options.append('valign center')
-    if options:
-        lines.append('::: ' + ', '.join(options))
+    flush()
     return lines
 
 
@@ -248,8 +280,11 @@ def legacy_to_line_styles(text):
         in the line they were -- except on the last line, which ends at its
         last character: tags after that come below it. `<center>B</center>`
         followed by more lines therefore becomes plain `B`: that is how it
-        was drawn (left-aligned). An `<hr>` amid text gets a line of its own.
-        Text without such tags comes back unchanged. """
+        was drawn (left-aligned). A blockquote is the exception: a line was
+        quoted when any of its text was, so a `</blockquote>` after text goes
+        below that line (`<blockquote>Story</blockquote>` stays quoted). An
+        `<hr>` amid text gets a line of its own. Text without such tags comes
+        back unchanged. """
     if not has_legacy_line_tags(text):
         return text
     lines = []
@@ -257,7 +292,7 @@ def legacy_to_line_styles(text):
         # an <hr> sharing its line with text gets a line of its own first
         parts = re.split(r'[ \t]*(<hr>)[ \t]*', line, flags=re.IGNORECASE)
         lines.extend([part for part in parts if part] if len(parts) > 1 else parts)
-    out = []
+    out, stack = [], []
     for index, line in enumerate(lines):
         matches = list(_LEGACY_RE.finditer(line))
         if not matches:
@@ -265,7 +300,7 @@ def legacy_to_line_styles(text):
             continue
         plain = _LEGACY_RE.sub('', line)
         if not plain:                       # a line of tags only: no line drawn
-            out.extend(_directive_lines(matches))
+            out.extend(_directive_lines(matches, stack))
             continue
         if index == len(lines) - 1:
             # ends at its last character: what comes after styles nothing here
@@ -274,7 +309,12 @@ def legacy_to_line_styles(text):
             after = [m for m in matches if m.start() > last_text]
         else:
             before, after = matches, []
-        out.extend(_directive_lines(before))
+        # a line with quoted text is quoted: closing after text waits for the line's end
+        first_text = min(i for i in range(len(line)) if not any(m.start() <= i < m.end() for m in matches))
+        late_quotes = [m for m in before if (m['close'] or '').lower() == 'blockquote' and m.start() > first_text]
+        before = [m for m in before if m not in late_quotes]
+        after = late_quotes + after
+        out.extend(_directive_lines(before, stack))
         out.append(plain)
-        out.extend(_directive_lines(after))
+        out.extend(_directive_lines(after, stack))
     return '\n'.join(_drop_empty_blocks(out))
