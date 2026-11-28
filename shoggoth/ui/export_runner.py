@@ -218,6 +218,12 @@ def _run_tts(parent, project, renderer, cards, scope_type, d):
         ]
     sync = d['sync']
     update_file = d['update_file']
+    covers = None
+    from shoggoth import tts_covers
+    if (d.get('covers', True) and tts_covers.available()
+            and not (update_file and Path(update_file).exists())):
+        covers = tts_lib.export_covers(project, renderer, folder)
+        image_paths = [*image_paths, *tts_lib.cover_paths(covers)]
     # 'campaign'/'all' keep tts_lib's dedicated bag structure (grouped by
     # encounter set); every other scope (player cards, or the new specific
     # encounter-sets/cards scopes) exports the resolved card list as one
@@ -226,11 +232,13 @@ def _run_tts(parent, project, renderer, cards, scope_type, d):
         status = tts_lib.update_file(cards, folder, update_file, d['export_images'])
         path = update_file
     elif scope_type == 'campaign':
-        status, path = tts_lib.export_campaign(project, folder, sync=sync)
+        status, path = tts_lib.export_campaign(project, folder, sync=sync, covers=covers)
     elif scope_type == 'all':
-        status, path = tts_lib.export_all(project, folder, sync=sync)
+        status, path = tts_lib.export_all(project, folder, sync=sync, covers=covers)
     else:
-        status, path = tts_lib.export_player_cards(cards, folder, sync=sync)
+        status, path = tts_lib.export_player_cards(
+            cards, folder, sync=sync, project=project, covers=covers
+        )
 
     key = "TTS_RESULT_TTS_DIR"
     if update_file and Path(update_file).exists():

@@ -1,5 +1,5 @@
 {
-  "fingerprint": "289d28f8845b6f1bc98de3064905f6abdc776b5bf379ea13e6464d5cb08ae168",
+  "fingerprint": "c2592b5a00db29dbd126bc08d844d638cf2976df2060e6392f468355a82f7c09",
   "schema_version": 1,
   "shape": {
     "AssetRequirement": {
@@ -49,7 +49,8 @@
       "id": "str | None",
       "meta": "dict[str, typing.Any] | None",
       "name": "<class 'str'>",
-      "order": "int | str | None"
+      "order": "int | str | None",
+      "pack_cover": "shoggoth.schema.models.CoverModel | None"
     },
     "FaceModel": {
       "agility": "str | int | float | None",
@@ -157,6 +158,7 @@
       "website_url": "str | None"
     },
     "ProjectModel": {
+      "box_cover": "shoggoth.schema.models.CoverModel | None",
       "cards": "list[dict[str, typing.Any]]",
       "code": "str | None",
       "default_copyright": "str | None",

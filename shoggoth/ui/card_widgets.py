@@ -288,12 +288,16 @@ class IllustrationPositionView(QWidget):
         return self._art is not None
 
     def set_state(self, path, region, pan_x, pan_y, scale, mirror, rotation,
-                  orientation='vertical'):
+                  orientation='vertical', canvas=None, centre_unset=False):
         """Update the viewport from face data.
 
         `path` is a resolved image path or None. `pan_x`/`pan_y`/`scale` are
         the explicit values or None where unset; the effective values are
         derived here exactly as the renderer does.
+
+        For other images than cards (the TTS covers): `canvas` (x, y, width,
+        height) replaces the card outline, and `centre_unset` centres an
+        unset pan in the region instead of aligning it to its top left.
         """
         if self._dragging:
             return
@@ -322,7 +326,9 @@ class IllustrationPositionView(QWidget):
             region.get('x', 0), region.get('y', 0),
             region.get('width', 0), region.get('height', 0)
         )
-        if orientation == 'horizontal':
+        if canvas is not None:
+            self._card_rect = QRectF(*canvas)
+        elif orientation == 'horizontal':
             self._card_rect = QRectF(72, 72, 2100, 1500)
         else:
             self._card_rect = QRectF(72, 72, 1500, 2100)
@@ -332,9 +338,13 @@ class IllustrationPositionView(QWidget):
 
         auto = self._auto_scale()
         self._scale = scale if scale else (auto or 1.0)
+        default_x, default_y = self._region.x(), self._region.y()
+        if centre_unset and self._art_size:
+            default_x += (self._region.width() - self._art_size.width() * self._scale) / 2
+            default_y += (self._region.height() - self._art_size.height() * self._scale) / 2
         self._pan = QPointF(
-            self._region.x() if pan_x is None else pan_x,
-            self._region.y() if pan_y is None else pan_y,
+            default_x if pan_x is None else pan_x,
+            default_y if pan_y is None else pan_y,
         )
 
         self._update_cursor()

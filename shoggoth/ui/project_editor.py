@@ -70,6 +70,9 @@ class ProjectEditor(QWidget):
         self.tabs = QTabWidget()
         self.tabs.addTab(self._build_info_tab(), tr("TAB_INFO"))
         self.tabs.addTab(self._build_meta_tab(), tr("TAB_META"))
+        from shoggoth.ui.cover_editor import CoverEditor
+        self.cover_editor = CoverEditor('box', self.project, self.card_renderer)
+        self.tabs.addTab(self.cover_editor, tr("TAB_BOX_COVER"))
 
         outer_layout = QVBoxLayout()
         outer_layout.setContentsMargins(0, 0, 0, 0)

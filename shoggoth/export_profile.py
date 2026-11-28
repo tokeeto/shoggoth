@@ -61,7 +61,10 @@ DEFAULT_SETTINGS = {
         'folder': None,
         'export_images': True,
         'sync': False,
-        'update_file': None
+        'update_file': None,
+        # the project and encounter set bags become boxes wearing their
+        # box/pack covers (see tts_covers)
+        'covers': True,
     },
     'arkham_build': {
         'upload_adapter': 'manual',

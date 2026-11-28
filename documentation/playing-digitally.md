@@ -13,6 +13,23 @@ If Shoggoth finds your Tabletop Simulator folder, the object is saved straight i
 
 Cards are exported with the metadata the **SCED** mod (the community Arkham Horror mod for TTS) uses, so they're recognized as player cards, enemies, locations and so on. Some of it is read from the card text: *Permanent.*, *Hidden.*, *Uses (3 charges).* and *Dreaming 2.* (or *Dreaming X.*) are picked up automatically.
 
+### Boxes: box cover and pack covers
+
+With **Box and pack covers** ticked (the default), the export doesn't use plain bags. The project comes in a campaign box and each encounter set in a scenario pack box, the same box models SCED uses for official content. Untick it to get plain bags.
+
+You design the boxes on two tabs, each with a live preview of the box's texture:
+
+- **Box cover**, on the project. Its illustration is the project's cover art (the banner on the **Meta** tab) unless you choose another. The box's bottom shows the same image unless you give it its own, and you place it separately.
+- **Pack cover**, on each encounter set. Its tint is the box cover's unless you untick **Use the box cover's tint** and choose one.
+
+On both you can set:
+
+- **Title**, the name printed on the box. Leave it empty to use the project's or encounter set's name.
+- **Illustration**, an image file or an `https://` address. Place it like a card's illustration: click the view beside the fields, then drag the image to move it, scroll to zoom, and double-click to go back to filling the area. Until you move it, the image is centred and fills its area. **Pan X**/**Pan Y** are the image's top left corner and **Scale** its size (1 is the image's own size), in pixels of the box texture.
+- **Tint**: **Hue**, **Saturation** and **Brightness** recolour the frame around the illustration. They work like the tint in Strange Eons' Box Cover and Pack Cover components.
+
+The covers are only used by the Tabletop Simulator export. They're saved as images next to the card images (`box_cover.jpg`, `pack_cover_<encounter set id>.jpg`), and [publishing to the Library of Celaeno](sharing.md#publishing-to-the-library-of-celaeno) uploads them along with the cards. **Update an existing TTS export** leaves the boxes in that file as they are.
+
 ### Live updates while you playtest
 
 Tick **Send to TTS?** and keep Tabletop Simulator running. Every time you run the export, Shoggoth sends the updated cards into your open game, **replacing the cards where they are on the table**. Fix a typo, run the export setup from **Export → Setups**, and the card on the table updates. You don't need to reload anything.

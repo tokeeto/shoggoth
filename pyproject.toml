@@ -26,6 +26,7 @@ dependencies = [
     "numpy>=2.0.0",
     "scipy>=1.14.0",
     "websocket-client>=1.9.2",
+    "pydantic>=2.9",
 ]
 
 [project.urls]

@@ -253,6 +253,21 @@ class CardModel(_Stored):
 
 # ── Encounter sets, guides ───────────────────────────────────────────────────
 
+class CoverModel(_Stored):
+    """ A box or pack cover for Tabletop Simulator (see shoggoth.tts_covers). """
+    illustration: str | None = None
+    illustration_scale: float | str | None = None
+    illustration_pan_x: float | str | None = None
+    illustration_pan_y: float | str | None = None
+    illustration_bottom: str | None = None
+    illustration_bottom_scale: float | str | None = None
+    illustration_bottom_pan_x: float | str | None = None
+    illustration_bottom_pan_y: float | str | None = None
+    # [hue degrees, saturation, brightness], as Strange Eons stores a tint
+    tint: list[float] | None = None
+    title: str | None = None
+
+
 class EncounterSetModel(_Stored):
     id: str | None = None
     name: str
@@ -261,6 +276,7 @@ class EncounterSetModel(_Stored):
     order: int | str | None = None
     card_amount: int | None = None
     icon_url: str | None = None
+    pack_cover: CoverModel | None = None
     meta: dict[str, Any] | None = None
 
 
@@ -326,6 +342,7 @@ class ProjectModel(_Stored):
     language: str | None = None
     meta: ProjectMeta | None = None
     requires: Requirements | None = None
+    box_cover: CoverModel | None = None
     cards: list[dict[str, Any]] = Field(default_factory=list)
     encounter_sets: list[dict[str, Any]] = Field(default_factory=list)
     guides: list[dict[str, Any]] = Field(default_factory=list)
@@ -336,6 +353,6 @@ class ProjectModel(_Stored):
 __all__ = [
     'COPY', 'SCHEMA_VERSION', 'FACE_KEY_FAMILIES', 'LEGACY_SUFFIX_RE',
     'FaceModel', 'DefaultsModel', 'VariantModel', 'ResolvedFace',
-    'CardModel', 'CardMeta', 'EncounterSetModel', 'GuideModel', 'GuideSectionModel',
+    'CardModel', 'CardMeta', 'CoverModel', 'EncounterSetModel', 'GuideModel', 'GuideSectionModel',
     'ProjectModel', 'ProjectMeta', 'Requirements', 'AssetRequirement',
 ]
