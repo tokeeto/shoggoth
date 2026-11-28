@@ -127,7 +127,7 @@ Before Shoggoth's project format 1, line styles were tags too (`<center>`, `<ind
 - A tag in the middle of a line moves to a `:::` line above it. That's where it took effect anyway: a line is aligned and indented by whatever is in effect where it ends.
 - `<center>Text</center>` followed by more lines drew `Text` *left*-aligned, because the closing tag came before the line ended. The upgrade keeps it that way, so the tags simply disappear. Wrap the line in a `::: center` block if you want it centered.
 
-The old tags still work in text you type, and in templates.
+Shoggoth no longer reads the old tags: typed now, `<center>` shows up as text on the card. If you choose **Ignore** when opening an older project, its old line tags show up that way too until you upgrade. The same goes for your own templates (defaults files in a project folder): replace their old line tags with `:::` lines by hand.
 
 Pixel values are in card pixels. A card is about 1500 pixels wide, and normal rules text is around 70 pixels tall. To see the exact text box a field is drawn in, turn on **Settings → Display → Show layout regions**.
 

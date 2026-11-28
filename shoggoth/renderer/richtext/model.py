@@ -23,10 +23,10 @@ class TokenType(Enum):
     BREAK = auto()
     MARGIN = auto()
     LETTER_SPACING = auto()
-    VALIGN = auto()          # <align top|center|bottom>, <valign>
+    VALIGN = auto()          # ::: valign top|center|bottom
     FORMAT = auto()          # <b> <i> <bi> <icon>
-    ALIGN = auto()           # <center> <left> <right>
-    STORY = auto()           # <blockquote>
+    ALIGN = auto()           # ::: center|left|right
+    STORY = auto()           # ::: blockquote
     UNDERLINE = auto()       # <u>
     DBL_UNDERLINE = auto()   # <dbl>
     STRIKE = auto()          # <s>
@@ -34,8 +34,8 @@ class TokenType(Enum):
     FONT_POP = auto()
     SIZE = auto()            # <size N>
     SIZE_POP = auto()
-    INDENT_PUSH = auto()     # <indent N>
-    INDENT_POP = auto()      # </indent>
+    INDENT_PUSH = auto()     # ::: indent N
+    INDENT_POP = auto()      # end of a ::: indent block
     COLOR_PUSH = auto()      # <color "red">
     COLOR_POP = auto()
 
@@ -52,9 +52,9 @@ class PieceType(Enum):
     BREAK = auto()           # <br>
     PAR = auto()             # paragraph break (newline)
     HR_BREAK = auto()        # a rule alone on its line
-    VSPACE = auto()          # <margin N>
+    VSPACE = auto()          # ::: margin N
     LETTER_SPACING = auto()  # <spacing N>, stripped before layout
-    VALIGN = auto()          # <align center|bottom>: vertical anchor for the rest of the text
+    VALIGN = auto()          # ::: valign center|bottom: vertical anchor for the rest of the text
 
 
 class Align(Enum):
@@ -81,8 +81,8 @@ class Style(NamedTuple):
     dbl_underline: bool = False
     strike: bool = False          # <s>, or the missing-font marker
     align: Align = Align.LEFT
-    indent: int = 0               # <indent N>, px
-    quote: bool = False           # inside <blockquote>
+    indent: int = 0               # ::: indent N, px
+    quote: bool = False           # inside ::: blockquote
     color: Optional[str] = None   # <color "...">, '#rrggbb[aa]'; None = the text block's fill
 
 

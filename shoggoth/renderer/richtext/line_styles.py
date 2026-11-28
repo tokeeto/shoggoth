@@ -18,29 +18,25 @@ Card text has two kinds of markup (project format 1 and later):
   nest, like the guide format's `:::` blocks. `margin`, `hr` and `valign`
   happen once, where they are, and open nothing.
 
-The renderer still understands the older single-tag spellings (`<center>`,
-`<indent 40>`, `<hr>`, ...), which asset pack defaults may use;
-`expand_line_styles` turns `:::` lines into exactly those, so layout and PDF
-text capture need no changes. `legacy_to_line_styles` is the opposite
-direction, used by the format 1 upgrade (shoggoth/version_upgrades.py).
+The tokenizer (parser.py) turns each `:::` line into layout tokens with
+`line_style_tokens`. There are no tag spellings of line styles: the older
+`<center>`, `<indent 40>`, `<hr>`, ... tags are rewritten by the format 1
+upgrade (`legacy_to_line_styles`, used by shoggoth/version_upgrades.py) and
+otherwise not understood.
 
 No Qt in here.
 """
 import logging
 import re
 
+from shoggoth.renderer.richtext.model import Align, Token, TokenType
+
 logger = logging.getLogger('shoggoth')
 
 LINE_STYLE_RE = re.compile(r'^[ \t]*:::(?P<options>[^\n]*)$')
 
-# option -> (opening tags, closing tags) for options that open a block
-_BLOCK_OPTIONS = {
-    'left': ('<left>', '</left>'),
-    'center': ('<center>', '</center>'),
-    'right': ('<right>', '</right>'),
-    'blockquote': ('<blockquote>', '</blockquote>'),
-    'story': ('<blockquote>', '</blockquote>'),
-}
+_ALIGN_OPTIONS = {'left': Align.LEFT, 'center': Align.CENTER, 'right': Align.RIGHT}
+_QUOTE_OPTIONS = ('blockquote', 'story')
 _VALIGN_VALUES = ('top', 'center', 'bottom')
 
 # Every option, for the editor's completion and highlighting.
@@ -68,28 +64,30 @@ def parse_options(text):
 
 def _number(params):
     if params and re.fullmatch(r'\d+', params[0]):
-        return params[0]
+        return int(params[0])
     return None
 
 
 def _translate(options):
-    """ (opening tags, closing tags, one-off tags, is_rule) for one line's
-        options. Unknown or malformed options are skipped (and logged). """
+    """ (opening tokens, closing tokens, one-off tokens, is_rule) for one
+        line's options. Unknown or malformed options are skipped (and logged). """
     opening, closing, once, rule = [], [], [], False
     for name, params in options:
-        if name in _BLOCK_OPTIONS:
-            start, end = _BLOCK_OPTIONS[name]
-            opening.append(start)
-            closing.insert(0, end)
-        elif name == 'indent' and _number(params):
-            opening.append(f'<indent {_number(params)}>')
-            closing.insert(0, '</indent>')
-        elif name == 'margin' and _number(params):
-            once.append(f'<margin {_number(params)}>')
+        if name in _ALIGN_OPTIONS:
+            opening.append(Token(TokenType.ALIGN, _ALIGN_OPTIONS[name], start=True))
+            closing.insert(0, Token(TokenType.ALIGN, _ALIGN_OPTIONS[name], start=False))
+        elif name in _QUOTE_OPTIONS:
+            opening.append(Token(TokenType.STORY, 'quote', start=True))
+            closing.insert(0, Token(TokenType.STORY, 'quote', start=False))
+        elif name == 'indent' and _number(params) is not None:
+            opening.append(Token(TokenType.INDENT_PUSH, _number(params)))
+            closing.insert(0, Token(TokenType.INDENT_POP))
+        elif name == 'margin' and _number(params) is not None:
+            once.append(Token(TokenType.MARGIN, _number(params)))
         elif name == 'valign':
             value = (params[0].lower() if params else 'center')
             if value in _VALIGN_VALUES:
-                once.append(f'<align {value}>')
+                once.append(Token(TokenType.VALIGN, value))
             else:
                 logger.debug('unknown valign value %r', value)
         elif name == 'hr':
@@ -99,62 +97,64 @@ def _translate(options):
     return opening, closing, once, rule
 
 
-def expand_line_styles(text, glue=False):
-    """ Text with `:::` lines replaced by the single-tag markup the renderer
-        lays out: each `:::` line becomes a line of only those tags, which
-        the renderer draws as no line at all. Every line inside a block gets
-        its style -- including the last one, which `<center>B</center>`
-        followed by a newline would leave left-aligned.
+def line_style_tokens(line, stack):
+    """ The tokens one `:::` line stands for, as a list of (tokens, is_rule)
+        source lines: an `hr` is a line of its own (so it is drawn as a rule
+        between paragraphs), everything else is a line of control tokens
+        only, which takes no vertical space. `stack` holds the closing tokens
+        of the blocks still open and is updated in place: a bare `:::` closes
+        the innermost one (a stray one does nothing). """
+    options = parse_options(line)
+    if not options:
+        return [(stack.pop(), False)] if stack else []
+    opening, closing, once, rule = _translate(options)
+    lines = []
+    if rule:
+        lines.append(([Token(TokenType.HR)], True))
+    if once or opening:
+        lines.append((once + opening, False))
+    if opening:
+        stack.append(closing)
+    return lines
 
-        glue=True instead attaches opening tags to the next text line and
-        closing tags to the previous one, leaving no lines behind: for exports
-        that drop the tags (arkham.build), where a tag-only line would be an
-        empty line. """
+
+def export_line_styles(text, quote_tags=('<blockquote>', '</blockquote>'), rule='<hr>'):
+    """ Text for exports with their own markup (arkham.build): `:::` lines
+        removed, blockquotes as `quote_tags` glued to the first and last line
+        they cover, `hr` as `rule` on its own line. Alignment, indents,
+        margins and vertical alignment have no equivalent there and are
+        dropped. """
     if not text or ':::' not in text:
         return text
-    out = []           # finished lines
-    pending = ''       # (glue) tags waiting for the next text line
-    stack = []         # closing tags of each open block
-    tag_line = None    # index in out of a tags-only line just written
-
-    def emit(tags, closing=False):
-        nonlocal pending, tag_line
-        if not tags:
-            return
-        if not glue:
-            # consecutive `:::` lines share one line: the renderer collapses
-            # a single tags-only line, not a run of them at the end
-            if tag_line is not None and tag_line == len(out) - 1:
-                out[tag_line] += tags
-            else:
-                out.append(tags)
-                tag_line = len(out) - 1
-        elif closing and not pending and out and out[-1] != '':
-            out[-1] += tags
-        else:
-            pending += tags
-
+    out = []            # finished lines
+    pending = ''        # opening tags waiting for the next text line
+    stack = []          # per open block: its closing tag ('' if none)
     for line in text.split('\n'):
         if not is_line_style(line):
-            if glue and line != '':
+            if line != '':
                 line, pending = pending + line, ''
             out.append(line)
             continue
         options = parse_options(line)
         if not options:
-            if stack:
-                emit(''.join(stack.pop()), closing=True)
+            closing = stack.pop() if stack else ''
+            if closing:
+                if not pending and out and out[-1] != '':
+                    out[-1] += closing
+                else:
+                    pending += closing
             continue
-        opening, closing, once, rule = _translate(options)
-        if rule:
-            if glue:
-                out.append(pending + '<hr>')
-                pending = ''
-            else:
-                out.append('<hr>')
-        emit(''.join(once) + ''.join(opening))
-        if opening:
-            stack.append(closing)
+        names = [name for name, _ in options]
+        if 'hr' in names:
+            out.append(pending + rule)
+            pending = ''
+        quote = any(name in _QUOTE_OPTIONS for name in names)
+        if quote:
+            pending += quote_tags[0]
+        if any(name in _ALIGN_OPTIONS or name in _QUOTE_OPTIONS
+               or (name == 'indent' and _number(params) is not None)
+               for name, params in options):
+            stack.append(quote_tags[1] if quote else '')
     if pending:
         if out and out[-1] != '':
             out[-1] += pending

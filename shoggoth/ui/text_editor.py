@@ -511,9 +511,6 @@ class ArkhamTextEdit(_LiveTextEditMixin, QTextEdit):
 
             # Special text tags
             '<for>', '<prey>', '<rev>', '<spawn>', '<obj>', '<objective>',
-            '<center>', '</center>', '<left>', '</left>', '<right>', '</right>',
-            '<story>', '</story>', '<blockquote>', '</blockquote>',
-            '<align top>', '<align center>', '<align bottom>',
 
             # Icon tags - stats
             '<agility>', '<agi>', '[agility]',

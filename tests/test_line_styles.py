@@ -1,11 +1,11 @@
 """`:::` line styles (project format 1): parsing, what they render as, and
-the upgrade from the older line-level tags. No asset pack needed: compared
-are the layout pieces, not pixels."""
+the upgrade from the older line-level tags (which the renderer no longer
+reads). No asset pack needed: compared are the layout pieces, not pixels."""
 import pytest
 
 from shoggoth.renderer.richtext import parser
 from shoggoth.renderer.richtext.line_styles import (
-    expand_line_styles, legacy_to_line_styles, parse_options, strip_line_styles,
+    export_line_styles, legacy_to_line_styles, parse_options, strip_line_styles,
 )
 from shoggoth.renderer.richtext.tags import TagTable
 
@@ -44,100 +44,120 @@ def lines(text):
     return result
 
 
+def shape(text):
+    """ (align, indent, quote, words) per drawn line, and the breaks between. """
+    return [entry if isinstance(entry, str) else
+            (entry[0], entry[1], entry[2], ' '.join(item[1] for item in entry[3] if item[0] == 'TEXT' and item[1].strip()))
+            for entry in lines(text)]
+
+
 def test_options_are_split_on_commas_and_spaces():
     assert parse_options('::: center, indent 40,  margin 10 20') == [
         ('center', []), ('indent', ['40']), ('margin', ['10', '20'])]
     assert parse_options(':::') == []
 
 
-@pytest.mark.parametrize('line_styles, tags', [
-    ('::: center\nCentered\n:::\nAfter', '<center>\nCentered\n</center>\nAfter'),
-    ('Before\n::: right\nRight', 'Before\n<right>Right'),
-    ('::: indent 40\nA\nB\n:::\nC', '<indent 40>\nA\nB\n</indent>\nC'),
-    ('::: blockquote\nStory\n::: right\n— author\n:::\n:::', '<blockquote>Story\n<right>— author</right></blockquote>'),
-    ('::: center, indent 20\nBoth\n:::', '<center><indent 20>Both</indent></center>'),
-    ('A\n::: hr\nB', 'A\n<hr>\nB'),
-    ('::: valign bottom\nLow', '<align bottom>Low'),
-    ('::: margin 30\nSpaced', '<margin 30>Spaced'),
-    ('::: center\n\nAfter a blank line', '<center>\n\nAfter a blank line'),
-])
-def test_line_styles_lay_out_like_the_tags_they_replace(line_styles, tags):
-    assert pieces(line_styles) == pieces(tags)
+def test_a_block_styles_every_line_until_it_closes():
+    assert shape('::: center\nA\nB\n:::\nC') == [
+        ('center', 0, False, 'A'), 'PAR', ('center', 0, False, 'B'), 'PAR', ('left', 0, False, 'C')]
 
 
-def test_every_line_of_a_block_gets_its_style():
-    """ Unlike `<center>B</center>` + newline, which left B's line left-aligned
-        (a line takes the alignment of the break that ends it). """
-    result = pieces('::: center\nA\nB\n:::\nC')
-    aligns = [(piece.type.name, piece.style.align.value) for piece in result]
-    assert aligns == [('TEXT', 'center'), ('PAR', 'center'), ('TEXT', 'center'),
-                      ('PAR', 'center'), ('TEXT', 'left')]
+def test_a_block_left_open_lasts_to_the_end():
+    assert shape('Before\n::: right\nRight') == [
+        ('left', 0, False, 'Before'), 'PAR', ('right', 0, False, 'Right')]
 
 
-def test_glued_expansion_leaves_no_empty_lines():
-    assert expand_line_styles('::: center\nA\n:::\nB', glue=True) == '<center>A</center>\nB'
-    assert expand_line_styles('A\n::: hr\nB', glue=True) == 'A\n<hr>\nB'
+def test_indent_blockquote_and_combined_options():
+    assert shape('::: indent 40\nA\n:::\nB') == [('left', 40, False, 'A'), 'PAR', ('left', 0, False, 'B')]
+    assert shape('::: center, indent 20\nBoth\n:::') == [('center', 20, False, 'Both')]
+    assert shape('::: blockquote\nStory\n::: right\nauthor\n:::\n:::\nRules') == [
+        ('left', 0, True, 'Story'), 'PAR', ('right', 0, True, 'author'), 'PAR', ('left', 0, False, 'Rules')]
+    assert shape('::: story\nX') == shape('::: blockquote\nX')
+
+
+def test_blocks_nest():
+    assert shape('::: indent 20\nA\n::: center\nB\n:::\nC\n:::\nD') == [
+        ('left', 20, False, 'A'), 'PAR', ('center', 20, False, 'B'), 'PAR',
+        ('left', 20, False, 'C'), 'PAR', ('left', 0, False, 'D')]
+
+
+def test_one_off_options():
+    assert shape('A\n::: hr\nB') == [('left', 0, False, 'A'), 'HR_BREAK', ('left', 0, False, 'B')]
+    margin = [p for p in pieces('::: margin 30\nSpaced') if p.type.name == 'VSPACE']
+    assert [p.px for p in margin] == [30]
+    valign = [p.valign for p in pieces('::: valign bottom\nLow') if p.type.name == 'VALIGN']
+    assert valign == ['bottom']
+    assert [p.valign for p in pieces('::: valign\nMid') if p.type.name == 'VALIGN'] == ['center']
 
 
 def test_a_line_style_line_takes_no_space():
-    assert pieces('A\n::: center\nB') == pieces('A\n<center>B')
-    assert pieces('::: center\nB') == pieces('<center>B')
+    assert shape('A\n::: center\nB') == [('left', 0, False, 'A'), 'PAR', ('center', 0, False, 'B')]
+    assert shape('::: center\nB') == [('center', 0, False, 'B')]
+    # several in a row, also at the end
+    assert shape('A\n:::\n::: right\nB\n:::\n:::') == shape('A\n::: right\nB')
+    assert shape('A\n::: center\n\nB') == [('left', 0, False, 'A'), 'PAR', ('center', 0, False, ''), 'PAR',
+                                           ('center', 0, False, 'B')]
 
 
 def test_unknown_options_and_stray_closings_are_ignored():
     assert pieces('::: sparkle\nText\n:::\n:::') == pieces('Text')
 
 
-def test_text_styles_are_untouched():
-    text = '<b>Bold</b> and <i>italic</i> <action> <size 30>small</size>'
-    assert expand_line_styles(text) == text
-    assert legacy_to_line_styles(text) == text
+def test_old_line_tags_are_plain_text_now():
+    words = [p.text for p in pieces('<center>X</center>') if p.type.name == 'TEXT']
+    assert ''.join(words) == '<center>X</center>'
+
+
+def test_export_line_styles():
+    assert export_line_styles('::: center\nA\n:::\nB') == 'A\nB'
+    assert export_line_styles('A\n::: hr\nB') == 'A\n<hr>\nB'
+    assert export_line_styles('::: blockquote\nStory\nmore\n:::\nRules') == (
+        '<blockquote>Story\nmore</blockquote>\nRules')
+    assert export_line_styles('::: blockquote, center\nS\n::: right\n- a\n:::\n:::') == (
+        '<blockquote>S\n- a</blockquote>')
+    text = '<b>Bold</b> and <i>italic</i>'
+    assert export_line_styles(text) == text
 
 
 def test_strip_line_styles():
     assert strip_line_styles('::: center\nA\n:::\nB') == 'A\nB'
 
 
+# (old text, what the format 1 upgrade makes of it). Each pair was checked to
+# lay out identically while the renderer still read the old tags. A line
+# takes the alignment in effect where it *ends*, so `<center>B</center>`
+# followed by a newline was drawn left-aligned: those tags simply go.
 LEGACY = [
-    '<center>Centered</center>',
-    '<center>Only',
-    '<indent 20>\nA\nB\n</indent>\nC',
-    'A\n<hr>\nB',
-    '<blockquote>Story\n<right>— author</right></blockquote>',
-    '<align bottom>Text',
-    '<valign>Middle',
-    '<center><b>Bold</b></center>',
-    '<margin 20>Hi',
-    '<CENTER>Upper case</CENTER>',
-    '<center>\n\nB',
-    '<center>\nA\n</center>\nB',
-    # a line takes the alignment in effect where it ends -- these quirks stay
-    '<center>Centered</center>\nAfter',
-    'A\n<center>B</center>\nC',
-    'Left <center>middle',
-    'Play: <center>Not today.</center>',
-    '<center>X\n<right>Y</right>\nZ</center>',
-    'Line one\n<center>Two</center>\n\n<right>Three</right>',
+    ('<center>Centered</center>', '::: center\nCentered\n:::'),
+    ('<center>Only', '::: center\nOnly'),
+    ('<indent 20>\nA\nB\n</indent>\nC', '::: indent 20\nA\nB\n:::\nC'),
+    ('A\n<hr>\nB', 'A\n::: hr\nB'),
+    ('<blockquote>Story\n<right>— author</right></blockquote>',
+     '::: blockquote\nStory\n::: right\n— author\n:::\n:::'),
+    ('<align bottom>Text', '::: valign bottom\nText'),
+    ('<valign>Middle', '::: valign center\nMiddle'),
+    ('<center><b>Bold</b></center>', '::: center\n<b>Bold</b>\n:::'),
+    ('<margin 20>Hi', '::: margin 20\nHi'),
+    ('<CENTER>Upper case</CENTER>', '::: center\nUpper case\n:::'),
+    ('<center>\n\nB', '::: center\n\nB'),
+    ('<center>\nA\n</center>\nB', '::: center\nA\n:::\nB'),
+    ('<center>Centered</center>\nAfter', 'Centered\nAfter'),
+    ('A\n<center>B</center>\nC', 'A\nB\nC'),
+    ('Left <center>middle', '::: center\nLeft middle'),
+    ('Play: <center>Not today.</center>', '::: center\nPlay: Not today.\n:::'),
+    ('<center>X\n<right>Y</right>\nZ</center>', '::: center\nX\nY\nZ\n:::'),
+    ('Line one\n<center>Two</center>\n\n<right>Three</right>', 'Line one\nTwo\n\n::: right\nThree\n:::'),
+    ('A <hr> B', 'A\n::: hr\nB'),
 ]
 
 
-@pytest.mark.parametrize('legacy', LEGACY)
-def test_upgrade_keeps_the_layout(legacy):
-    converted = legacy_to_line_styles(legacy)
-    assert '<center>' not in converted.lower() and '<hr>' not in converted
-    assert lines(converted) == lines(legacy)
+@pytest.mark.parametrize('legacy, expected', LEGACY)
+def test_upgrade(legacy, expected):
+    assert legacy_to_line_styles(legacy) == expected
     # running it again changes nothing
-    assert legacy_to_line_styles(converted) == converted
+    assert legacy_to_line_styles(expected) == expected
 
 
-def test_upgrade_gives_an_hr_its_own_line():
-    assert legacy_to_line_styles('A <hr> B') == 'A\n::: hr\nB'
-
-
-def test_upgrade_drops_blocks_that_styled_nothing():
-    # `</center>` before the newline: B was drawn left-aligned
-    assert legacy_to_line_styles('<center>B</center>\nC') == 'B\nC'
-
-
-def test_upgrade_puts_a_tag_in_the_middle_of_a_line_above_it():
-    assert legacy_to_line_styles('Left <center>middle') == '::: center\nLeft middle'
+def test_upgrade_leaves_text_styles_alone():
+    text = '<b>Bold</b> and <i>italic</i> <action> <size 30>small</size>'
+    assert legacy_to_line_styles(text) == text

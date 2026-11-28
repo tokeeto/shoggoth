@@ -11,7 +11,7 @@ import re
 from shoggoth.card_translations import CARD_KEYWORD_DEFAULTS
 from shoggoth.files import font_dir
 from shoggoth.i18n import tr
-from shoggoth.renderer.richtext.model import Align, Token, TokenType
+from shoggoth.renderer.richtext.model import Token, TokenType
 
 
 FORMATTING_TAGS = {
@@ -27,14 +27,6 @@ FORMATTING_TAGS = {
     ']]': Token(TokenType.FORMAT, 'bolditalic', start=False),
     '<icon>': Token(TokenType.FORMAT, 'icon', start=True),
     '</icon>': Token(TokenType.FORMAT, 'icon', start=False),
-    '<center>': Token(TokenType.ALIGN, Align.CENTER, start=True),
-    '</center>': Token(TokenType.ALIGN, Align.CENTER, start=False),
-    '<left>': Token(TokenType.ALIGN, Align.LEFT, start=True),
-    '</left>': Token(TokenType.ALIGN, Align.LEFT, start=False),
-    '<right>': Token(TokenType.ALIGN, Align.RIGHT, start=True),
-    '</right>': Token(TokenType.ALIGN, Align.RIGHT, start=False),
-    '<blockquote>': Token(TokenType.STORY, 'quote', start=True),
-    '</blockquote>': Token(TokenType.STORY, 'quote', start=False),
     '<u>': Token(TokenType.UNDERLINE, start=True),
     '</u>': Token(TokenType.UNDERLINE, start=False),
     '<dbl>': Token(TokenType.DBL_UNDERLINE, start=True),
@@ -42,12 +34,6 @@ FORMATTING_TAGS = {
     '<s>': Token(TokenType.STRIKE, start=True),
     '</s>': Token(TokenType.STRIKE, start=False),
     '<br>': Token(TokenType.BREAK),
-    '<hr>': Token(TokenType.HR),
-    '</indent>': Token(TokenType.INDENT_POP),
-    '<align top>': Token(TokenType.VALIGN, 'top'),
-    '<align center>': Token(TokenType.VALIGN, 'center'),
-    '<align bottom>': Token(TokenType.VALIGN, 'bottom'),
-    '<valign>': Token(TokenType.VALIGN, 'center'),
 }
 
 REPLACEMENT_TAGS = {
@@ -145,8 +131,6 @@ LOCALE_FONT_OVERRIDES = {
 
 # Parametric tags (the rare ones that carry arguments).
 SIZE_RE = re.compile(r'<size (\d+)>', flags=re.IGNORECASE)
-MARGIN_RE = re.compile(r'<margin (\d+)(\s\d+)*>', flags=re.IGNORECASE)  # only the first number is used
-INDENT_RE = re.compile(r'<indent (\d+)>', flags=re.IGNORECASE)
 FONT_RE = re.compile(r'<font "(.+?)">', flags=re.IGNORECASE)
 COLOR_RE = re.compile(r'<color "(.+?)">', flags=re.IGNORECASE)
 IMAGE_RE = re.compile(r'<image(\s\w+=\".+?\"){1,}?>', flags=re.IGNORECASE)
@@ -196,8 +180,6 @@ def trie_match(root, text, position):
 
 _TOKEN_HELP = {
     TokenType.BREAK: 'line break',
-    TokenType.HR: 'horizontal rule',
-    TokenType.INDENT_POP: 'end indent',
     TokenType.UNDERLINE: 'underline',
     TokenType.DBL_UNDERLINE: 'double underline heading',
     TokenType.STRIKE: 'strikethrough',
@@ -224,10 +206,8 @@ class TagTable:
     def get_help_text(self, font_names):
         lines = [tr("HELP_SPECIAL_TAGS_INTRO"), "", tr("HELP_FORMATTING_TAGS")]
         for tag, token in FORMATTING_TAGS.items():
-            if token.type in (TokenType.FORMAT, TokenType.ALIGN, TokenType.STORY):
-                description = token.value.value if isinstance(token.value, Align) else token.value
-            elif token.type is TokenType.VALIGN:
-                description = f'vertically align the text from this line on: {token.value}'
+            if token.type is TokenType.FORMAT:
+                description = token.value
             else:
                 description = _TOKEN_HELP.get(token.type, token.type.name.lower())
             lines.append(f'  {tag}  ({description})')
@@ -252,7 +232,7 @@ class TagTable:
 # editor converts on the way in and out. Only known tag names convert, so
 # `[[Trait]]` and ordinary bracketed text stay what they are.
 
-_PARAMETRIC_TAG_NAMES = ('size', 'font', 'color', 'image', 'spacing', 'indent', 'margin', 'align')
+_PARAMETRIC_TAG_NAMES = ('size', 'font', 'color', 'image', 'spacing')
 _DYNAMIC_TAG_NAMES = ('name', 'copy', 'copyright', 'exi', 'exn', 'esn', 'est', 'esi',
                       'project.icon', 'encounter.icon', 'clues', 'doom', 'question')
 

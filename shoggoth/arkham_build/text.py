@@ -4,7 +4,7 @@ from collections.abc import Callable
 from shoggoth.card import Card, Face
 from shoggoth.card_translations import CARD_KEYWORD_DEFAULTS, load_card_translations
 from shoggoth.i18n import load_catalog
-from shoggoth.renderer.richtext.line_styles import expand_line_styles
+from shoggoth.renderer.richtext.line_styles import export_line_styles
 
 # Maps an <image> tag to HTML.
 type ImageMapper = Callable[[str], str | None]
@@ -42,22 +42,11 @@ _TAG_REMOVALS = re.compile(
             "<icon>",
             "</icon>",
             "<unique>",
-            "<center>",
-            "</center>",
-            "<left>",
-            "</left>",
-            "<right>",
-            "</right>",
             r"<size\s+\d+>",
             "</size>",
             r'<font\s+"[^"\n]+">',
             "</font>",
-            r"<indent\s+\d+>",
-            "</indent>",
-            r"<margin\s+\d+(?:\s+\d+)*>",
             r"<spacing\s+(?:\d+(?:\.\d*)?|\.\d+)>",
-            "<valign>",
-            r"<align\s+(?:top|center|bottom)>",
             r"<image(?:\s+[^>]*)?>",
             "<resource>",
             "<clues>",
@@ -166,7 +155,7 @@ def map_text(
     face: Face, field: str, value: str, *, image_mapper: ImageMapper | None = None
 ) -> str:
     mapper = _TextMapper(image_mapper)
-    resolved_text = expand_line_styles(mapper.resolve_values(face, field, value), glue=True)
+    resolved_text = export_line_styles(mapper.resolve_values(face, field, value))
     return _replace_plain_text(mapper.map_tags(face, resolved_text))
 
 
