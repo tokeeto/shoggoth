@@ -11,7 +11,7 @@ Add a **Tabletop Simulator** entry to an export setup (see [Exporting card image
 
 If Shoggoth finds your Tabletop Simulator folder, the object is saved straight into TTS's **Saved Objects**, so it shows up in the game's _Objects → Saved Objects_ menu. Otherwise it's saved in the project's export folder, and Shoggoth tells you where.
 
-Cards are exported with the metadata the **SCED** mod (the community Arkham Horror mod for TTS) uses, so they're recognized as player cards, enemies, locations and so on.
+Cards are exported with the metadata the **SCED** mod (the community Arkham Horror mod for TTS) uses, so they're recognized as player cards, enemies, locations and so on. Some of it is read from the card text: *Permanent.*, *Hidden.*, *Uses (3 charges).* and *Dreaming 2.* (or *Dreaming X.*) are picked up automatically.
 
 ### Live updates while you playtest
 
@@ -31,6 +31,8 @@ The exported object points to the card images _on your computer_, so other playe
 
 [arkham.build](https://arkham.build) is a popular deck builder that supports fan-made content. Add an **arkham.build** entry to an export setup (see [Exporting card images](exporting.md)) to export your cards as an arkham.build data file. Shoggoth always keeps a local copy at
 `Export of <project name>/arkham-build/<project ID>.json` inside the project folder.
+
+Keywords on the card's first line (*Permanent.*, *Exceptional.*, *Myriad.*) are exported as arkham.build keywords, and *Dreaming 2.* (or *Dreaming X.*) anywhere in the text as the card's Dreaming value.
 
 ### Choosing which cards to export
 

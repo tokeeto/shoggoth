@@ -1218,6 +1218,7 @@
   "CARD_KEYWORD_PERMANENT": "Permanent",
   "CARD_KEYWORD_EXCEPTIONAL": "Exceptional",
   "CARD_KEYWORD_MYRIAD": "Myriad",
+  "CARD_KEYWORD_DREAMING": "Dreaming",
   "CTX_GUIDE_TO_FILE": "Store in Separate File...",
   "CTX_GUIDE_INLINE": "Store in Project File",
   "DLG_STORE_GUIDE_IN_FILE": "Store Guide in Separate File",

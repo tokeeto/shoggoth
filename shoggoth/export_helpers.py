@@ -204,6 +204,9 @@ def build_gm_notes(card):
         notes['permanent'] = True
     if 'Hidden.' in front_text:
         notes['hidden'] = True
+    dreaming = parse_dreaming(front_text)
+    if dreaming is not None:
+        notes['dreaming'] = dreaming
 
     # slots
     slot = _sced_slot(card.front)
@@ -280,6 +283,19 @@ def build_gm_notes(card):
         notes.update(manual_metadata)
 
     return notes
+
+
+def parse_dreaming(text):
+    """The value of "Dreaming X." / "Dreaming <n>." in card text (English only,
+    like the other text-based properties), or None. X is -2, the value
+    arkham.build uses for X."""
+    if not text:
+        return None
+    plain = re.sub(r'<[^>]*>', '', str(text))
+    match = re.search(r'(?<!\w)Dreaming\s+(X|\d+)\.', plain)
+    if not match:
+        return None
+    return -2 if match.group(1) == 'X' else int(match.group(1))
 
 
 def get_modifier(text):

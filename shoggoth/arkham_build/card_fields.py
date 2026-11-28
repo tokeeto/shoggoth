@@ -271,18 +271,23 @@ def _collapse_tags(text: str) -> str:
     return " ".join(re.sub(r"<[^>]*>", "", text).split())
 
 
-def _keywords(face: Face, text: str | None) -> dict[str, bool]:
-    if text is None:
-        return {}
+def _plain_text(text: str) -> str:
+    """Card text without markup, one line per printed line."""
     text = re.sub(
         r"<(?:br|hr)\b[^>]*>|</(?:p|div|blockquote)>",
         "\n",
         text,
         flags=re.IGNORECASE,
     )
-    text = unescape(re.sub(r"<[^>]*>", "", text))
+    return unescape(re.sub(r"<[^>]*>", "", text))
+
+
+def _keywords(face: Face, text: str | None) -> dict[str, bool | int]:
+    if text is None:
+        return {}
+    text = _plain_text(text)
     first_line = text.split("\n", 1)[0]
-    return {
+    keywords: dict[str, bool | int] = {
         keyword: True
         for keyword in ("permanent", "exceptional", "myriad")
         if any(
@@ -291,6 +296,24 @@ def _keywords(face: Face, text: str | None) -> dict[str, bool]:
             for stop in ".。"
         )
     }
+    dreaming = _dreaming(face, text)
+    if dreaming is not None:
+        keywords["dreaming"] = dreaming
+    return keywords
+
+
+def _dreaming(face: Face, text: str) -> int | None:
+    """The value of "Dreaming X." / "Dreaming <n>." anywhere in the text; X is
+    exported as -2, like other X values (_NUMERICAL_MAP)."""
+    labels = card_labels(face, "CARD_KEYWORD_DREAMING")
+    if not labels:
+        return None
+    pattern = "|".join(re.escape(label) for label in sorted(labels, key=len, reverse=True))
+    match = re.search(rf"(?<!\w)(?:{pattern})\s+(X|\d+)[.。]", text)
+    if not match:
+        return None
+    value = match.group(1)
+    return _NUMERICAL_MAP["X"] if value == "X" else int(value)
 
 
 def _deck_limit(face: Face, is_exceptional: bool) -> int | None:

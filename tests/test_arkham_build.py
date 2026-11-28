@@ -743,3 +743,36 @@ def test_circular_keyword(export, monkeypatch):
 
     with pytest.raises(ValueError, match="Circular keyword translation"):
         export(project)
+
+
+@pytest.mark.parametrize(
+    ("card_text", "value"),
+    [
+        ("Dreaming 2.", 2),
+        ("Dreaming 0.", 0),
+        ("Dreaming X.", -2),
+        ("Fast. Dreaming 3.", 3),
+        ("<b>Dreaming 1.</b>\n<action>: Draw 1 card.", 1),
+        ("<action>: Draw 1 card.\nDreaming 4.", 4),
+    ],
+)
+def test_dreaming_keyword(export, card_text, value):
+    card = _card("dream-01", "Lucid Dream")
+    card["front"]["text"] = card_text
+
+    exported = export(_project(cards=[card]))["data"]["cards"]
+
+    assert exported[0]["dreaming"] == value
+
+
+@pytest.mark.parametrize(
+    "card_text",
+    ["Dreaming.", "Dreaming Y.", "Dreaming 2", "Daydreaming 2.", "<action>: Draw 1 card."],
+)
+def test_no_dreaming_without_the_keyword(export, card_text):
+    card = _card("dream-01", "Lucid Dream")
+    card["front"]["text"] = card_text
+
+    exported = export(_project(cards=[card]))["data"]["cards"]
+
+    assert "dreaming" not in exported[0]
