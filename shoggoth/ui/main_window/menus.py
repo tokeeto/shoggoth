@@ -115,6 +115,8 @@ def _create_project_menu(window, menubar):
 
     _add_action(window, project_menu, tr("Freeze Project..."),
                 lambda: freeze_ui.freeze_project(window))
+    _add_action(window, project_menu, tr("Freeze a Copy..."),
+                lambda: freeze_ui.freeze_copy_project(window))
     _add_action(window, project_menu, tr("Unfreeze Project..."),
                 lambda: freeze_ui.unfreeze_project(window))
 

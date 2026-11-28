@@ -23,10 +23,15 @@ from `shoggoth/app/`, or with the project file on the command line -- see
 later only gets a notice and an offer to restart (shoggoth/ui/freeze_ui.py).
 The folder's assets are never updated.
 
+`freeze_copy` does the same for a copy of the project in a new folder (the
+project's folder, plus any file it names outside it), leaving the original
+project as it was -- for setting aside the version that goes to print.
+
 No Qt in here.
 """
 import json
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -225,6 +230,143 @@ def unfreeze(project, delete_files=False):
         shutil.rmtree(target)
 
 
+# ── Freezing a copy ──────────────────────────────────────────────────────────
+
+# Where a frozen copy keeps the files the project named outside its folder.
+OUTSIDE_FILES = 'outside files'
+
+_SRC_RE = re.compile(r'(src\s*=\s*")([^"]+)(")', flags=re.IGNORECASE)
+
+
+def _project_tree(project):
+    """ Every file in the project's folder that a frozen copy takes along:
+        all of it, except a frozen folder of its own (it gets a fresh one). """
+    folder = Path(project.folder).resolve()
+    skip = {folder / files.FROZEN_FOLDER, folder / (files.FROZEN_FOLDER + '.part')}
+    for root, dirs, names in os.walk(folder):
+        root = Path(root)
+        dirs[:] = [d for d in dirs if root / d not in skip]
+        for name in names:
+            yield root / name
+
+
+def copy_project_size(project):
+    """ Bytes freeze_copy copies on top of copy_size(): the project's folder. """
+    return sum(path.stat().st_size for path in _project_tree(project) if path.is_file())
+
+
+def check_can_freeze_copy(project, destination):
+    """ Raises FreezeError when the project can't be copied to destination. """
+    if project.is_cloud_project:
+        raise FreezeError("Cloud projects can't be frozen. Save a local copy first (File → Save Project As).")
+    if not Path(project.file_path).is_file():
+        raise FreezeError("Save the project before freezing it.")
+    if project.has_unsaved_changes():
+        raise FreezeError("The project has unsaved changes. Save it first: the copy is made from the saved file.")
+    if project.is_modification:
+        parent = Path(project.parent_path).resolve()
+        if not parent.is_relative_to(Path(project.folder).resolve()):
+            raise FreezeError("This modification's parent project is outside its folder, so a copy couldn't "
+                              "find it. Freeze it in place instead (Project → Freeze Project).")
+    destination = Path(destination).resolve()
+    if destination.is_relative_to(Path(project.folder).resolve()):
+        raise FreezeError("The copy can't go inside the project's own folder.")
+    if destination.exists() and (not destination.is_dir() or any(destination.iterdir())):
+        raise FreezeError(f"{destination} isn't empty. Choose a new or empty folder.")
+    if not files.asset_dir.is_dir():
+        raise FreezeError("There is no asset pack to copy.")
+
+
+def _localize(value, folder, source, copied):
+    """ value with every path to a file outside the project's folder -- an
+        absolute one, or a relative one leading out of it ('../art/x.png',
+        relative to `source`, the original folder) -- replaced by a copy of
+        that file in folder/OUTSIDE_FILES, relative to folder (the copy).
+        Walks dicts and lists; `<image src="...">` in text too. """
+    if isinstance(value, dict):
+        return {key: _localize(item, folder, source, copied) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_localize(item, folder, source, copied) for item in value]
+    if not isinstance(value, str):
+        return value
+    if '<' in value and 'src' in value.lower():
+        return _SRC_RE.sub(lambda m: m[1] + _localize_path(m[2], folder, source, copied) + m[3], value)
+    return _localize_path(value, folder, source, copied)
+
+
+def _localize_path(value, folder, source, copied):
+    if not value or len(value) > 1024 or '\n' in value:
+        return value
+    if os.path.isabs(value):
+        path = Path(value)
+    elif value.startswith('..'):
+        path = source / value
+    else:
+        return value
+    try:
+        resolved = path.resolve()
+        if not resolved.is_file() or resolved.is_relative_to(folder) or resolved.is_relative_to(source):
+            return value
+    except OSError:
+        return value
+    if value not in copied:
+        target_folder = folder / OUTSIDE_FILES
+        target_folder.mkdir(exist_ok=True)
+        target = target_folder / path.name
+        counter = 1
+        while target.exists():
+            target = target_folder / f'{path.stem}_{counter}{path.suffix}'
+            counter += 1
+        shutil.copy2(path, target)
+        copied[value] = target.relative_to(folder).as_posix()
+    return copied[value]
+
+
+def freeze_copy(project, destination, progress=None):
+    """ Copies the project's folder to destination (which must be new or
+        empty), brings along any file the project names by an absolute path
+        outside its folder, and freezes the copy (see freeze). The original
+        project isn't changed. Returns the copy's project file.
+
+        `progress(done_bytes, total_bytes)` covers both the project's files
+        and the frozen Shoggoth.
+    """
+    from shoggoth.project import Project
+    check_can_freeze_copy(project, destination)
+    source = Path(project.folder).resolve()
+    destination = Path(destination).resolve()
+    project_bytes = copy_project_size(project)
+    total = project_bytes + copy_size()
+    done = 0
+
+    def report(extra=0):
+        if progress:
+            progress(done + extra, total)
+
+    destination.mkdir(parents=True, exist_ok=True)
+    try:
+        for path in _project_tree(project):
+            target = destination / path.relative_to(source)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
+            done += path.stat().st_size
+            report()
+
+        copy_path = destination / Path(project.file_path).resolve().relative_to(source)
+        raw = json.loads(copy_path.read_text(encoding='utf-8'))
+        localized = _localize(raw, destination, source, {})
+        if localized != raw:
+            copy_path.write_text(json.dumps(localized, indent=4, ensure_ascii=False), encoding='utf-8')
+
+        copy = Project.load(str(copy_path))
+        freeze(copy, lambda copied, _total: report(copied))
+    except BaseException:
+        # only remove what we made: the folder was new or empty
+        shutil.rmtree(destination, ignore_errors=True)
+        raise
+    return copy_path
+
+
 # ── Starting the frozen Shoggoth ─────────────────────────────────────────────
 
 def launch_command(project):
@@ -232,8 +374,13 @@ def launch_command(project):
         Shoggoth kept in the folder when there is one for this platform,
         otherwise this Shoggoth (which then uses the folder's assets).
     """
-    folder = files.frozen_folder_of(project.file_path)
-    project_path = str(Path(project.file_path).resolve())
+    return launch_command_for(project.file_path)
+
+
+def launch_command_for(project_file):
+    """ launch_command for a project file that isn't open. """
+    folder = files.frozen_folder_of(project_file)
+    project_path = str(Path(project_file).resolve())
     if folder:
         try:
             info = json.loads((folder / INFO_FILE).read_text(encoding='utf-8'))
