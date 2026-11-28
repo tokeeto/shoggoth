@@ -43,7 +43,8 @@ Shoggoth is not affiliated with, or endorsed by, Fantasy Flight Games.
 15. **[Using your own fonts](fonts.md)**: use any font file, or any installed font, on your cards.
 16. **[Controlling card numbering](numbering.md)**: collection numbers, encounter set numbers, and how to change them.
 17. **[Making your own card types](custom-card-types.md)**: your own templates, layouts and fields.
-18. **[Working with the project file directly](project-files.md)**: the JSON format, text-editor workflows, and command-line rendering.
+18. **[Keeping a finished project from changing](freezing.md)**: freeze a project so its cards keep looking the same, whatever updates arrive.
+19. **[Working with the project file directly](project-files.md)**: the JSON format, text-editor workflows, and command-line rendering.
 
 ## Reference
 

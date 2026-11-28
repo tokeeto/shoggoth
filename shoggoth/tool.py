@@ -13,6 +13,7 @@ else:
     load_dotenv()
 
 
+from shoggoth import files
 from shoggoth.files import asset_dir, root_dir
 from shoggoth.settings import EXPORT_SIZES
 from shoggoth import updater
@@ -42,6 +43,7 @@ def run():
     parser.add_argument('-s', '--size', metavar='INT', type=int, help='--render mode option. Should be one of 0, 1 or 2, for either full, half or quater resolution.', default=0)
     parser.add_argument('-re', '--refresh', metavar='FLAG', help='Re-downloads the asset files. Use in case of corrupt asset folder, or in case of new version.')
     parser.add_argument('--test', help='Runs the test case, and exports the text project.', action='store_true')
+    parser.add_argument('project', nargs='?', metavar='FILE', help='Project to open. If its folder has a frozen "shoggoth" folder, the assets in there are used.')
     args = parser.parse_args()
 
     # ensure directories exist
@@ -49,7 +51,7 @@ def run():
 
     # --refresh clears the local state file so the next asset check triggers
     # a full re-download regardless of path.
-    if args.refresh:
+    if args.refresh and not files.assets_unmanaged:
         (asset_dir / updater.ASSETS_STATE_FILE).unlink(missing_ok=True)
 
     # For CLI render/test paths, ensure assets are available before proceeding.
@@ -73,6 +75,9 @@ def run():
         from shoggoth.project import Project
 
         p = Project.load(args.render)
+        from shoggoth import freeze
+        for mismatch in freeze.mismatches(p):
+            print(f'Warning: this project was {mismatch}. The cards may not look as intended.')
         r = CardRenderer(locale=p.language, hyphenation_enabled=p.auto_hyphenate,
                           french_punctuation=p.french_punctuation)
         if args.card_id:
@@ -140,7 +145,7 @@ def run():
 
     # Start in normal mode
     from shoggoth.ui.app import main
-    main()
+    main(open_path=args.project)
 
 
 if __name__ == '__main__':

@@ -14,6 +14,7 @@ from shoggoth.encounter_set import EncounterSet, parse_number_span
 from shoggoth.export_profile import ExportProfile
 from shoggoth.guide import Guide
 from shoggoth.project_writer import CloudWriter, Writer, atomic_write
+from shoggoth import version_upgrades
 
 
 type_order = {
@@ -64,6 +65,18 @@ player_type_order = {
 }
 
 
+def level_sort_key(card):
+    """ Orders cards by level: 0, 1, 2, ..., then anything a custom setup
+        calls a level, and cards without a level last.
+    """
+    level = card.front.resolved.level
+    if isinstance(level, int):
+        return (0, level, '')
+    if level is not None:
+        return (1, 0, level)
+    return (2, 0, '')
+
+
 def sort_cards(cards):
     # Separate the linked and bonded cards
     linked, bonded, rest = [], [], []
@@ -83,7 +96,7 @@ def sort_cards(cards):
         type_order.get(card.card_type, 15),
         str(card.front.get('index', 15)),
         class_sort_key(card), # helper to sort the cards within the multi-colored segment if there are any, otherwise defaults to what was here before
-        str(card.front.get('level', 15)),
+        level_sort_key(card),
         str(player_type_order.get(card.card_type, 15)),
         str(card.name),
     ))
@@ -230,9 +243,12 @@ class Project:
     _guide_prints = {}
     missing_guide_files = {}
 
-    def __init__(self, file_path, data):
+    def __init__(self, file_path, data, upgrade=True):
+        """ upgrade=False leaves data from an older format as it is (see
+            needs_upgrade / apply_upgrades): the UI asks before converting. """
         self.file_path = file_path
         self.data = data
+        self.upgrade_declined = not upgrade
         if 'id' not in self.data:
             self.data['id'] = str(uuid4())
         self.id = data['id']
@@ -241,6 +257,80 @@ class Project:
         # it (None: unknown, e.g. a project that hasn't been saved yet).
         self._disk_fingerprint = None
         self._load_guide_files()
+        self._upgrade()
+
+    # ── Format version ────────────────────────────────────────────────────
+
+    # The file's format version when it was read, if upgrades had to convert
+    # its data (None otherwise): the next save keeps a copy of the old file.
+    upgraded_from = None
+    # Saved by a newer Shoggoth than this one: opens, but must not be saved.
+    is_newer_format = False
+    # Opened from an older format without converting it (the user chose
+    # "Ignore"): the data stays as it was, and is saved with its old version.
+    upgrade_declined = False
+
+    def _upgrade(self):
+        """ Brings freshly read data up to the current format (see
+            shoggoth.version_upgrades). Purely in memory: the file changes
+            when the user saves. The project isn't marked as having unsaved
+            changes -- the same upgrade simply runs again on the next load.
+            Does nothing while upgrade_declined is set.
+        """
+        version = version_upgrades.file_version(self.data)
+        self.is_newer_format = version_upgrades.is_newer(self.data)
+        if self.upgrade_declined:
+            return
+        if version_upgrades.upgrade(self.data):
+            self.upgraded_from = version
+
+    @property
+    def version(self):
+        """ The format version the project's data is in. """
+        return version_upgrades.file_version(self.data)
+
+    @property
+    def needs_upgrade(self):
+        """ Whether the data is in an older format than this Shoggoth writes
+            (only when it was opened with upgrade=False). """
+        return not self.is_newer_format and self.version < version_upgrades.CURRENT_VERSION
+
+    def apply_upgrades(self):
+        """ Converts a project opened with upgrade=False to the current
+            format, in memory (like a normal load does). """
+        self.upgrade_declined = False
+        self._upgrade()
+
+    def problems(self):
+        """ What in this project's data doesn't have the shape the code
+            expects (see shoggoth.schema): wrong value types, and keys nothing
+            knows. A project with problems still opens and renders -- this is
+            for the log and for tests.
+        """
+        from shoggoth.schema import validate_project
+        return validate_project(self.data)
+
+    # ── Requirements ──────────────────────────────────────────────────────
+
+    @property
+    def requires(self):
+        """ What this project is meant to be rendered with -- the Shoggoth
+            version and asset pack commit recorded when it was frozen (see
+            shoggoth/freeze.py) -- or None when it doesn't say.
+        """
+        requires = self.data.get('requires')
+        return requires if isinstance(requires, dict) else None
+
+    @requires.setter
+    def requires(self, value):
+        if value:
+            self.data['requires'] = value
+        else:
+            self.data.pop('requires', None)
+
+    @property
+    def is_frozen(self):
+        return bool((self.requires or {}).get('frozen'))
 
     @classmethod
     def add_change_listener(cls, callback):
@@ -638,17 +728,21 @@ class Project:
                 raise Exception('Invalid project file.') from None
 
     @staticmethod
-    def load(file_path):
+    def load(file_path, upgrade=True):
         """Load a project file -- a ModificationProject when the file is a
-        modification of another project (see shoggoth.modification)."""
+        modification of another project (see shoggoth.modification).
+
+        A file in an older format is converted in memory, unless upgrade is
+        False: then it's left as it is, and `needs_upgrade` says so (the UI
+        asks the user, then calls `apply_upgrades`)."""
         with open(file_path, 'r', encoding='utf-8') as f:
             data = json.load(f)
         from shoggoth.modification import ModificationProject, is_modification_data
         if is_modification_data(data):
-            return ModificationProject.load(file_path)
+            return ModificationProject.load(file_path, upgrade=upgrade)
         Project._validate(data)
         fingerprint = _fingerprint(data)  # before __init__ adds a missing id
-        project = Project(file_path, data)
+        project = Project(file_path, data, upgrade=upgrade)
         project._disk_fingerprint = fingerprint
         return project
 
@@ -705,6 +799,8 @@ class Project:
         self.id = data['id']
         self._disk_fingerprint = fingerprint
         self._load_guide_files()
+        self.upgraded_from = None
+        self._upgrade()
 
     def save_as(self, file_path):
         """Points the project at a new file and writes it there; the old file
@@ -960,6 +1056,7 @@ class Project:
     def new(name, code, icon):
         """ Returns the base data for a new Project """
         return {
+            'version': version_upgrades.CURRENT_VERSION,
             'name': name,
             'code': code,
             'icon': icon,

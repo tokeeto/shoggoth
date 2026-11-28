@@ -50,9 +50,9 @@ def test_missing_value_comes_from_defaults(defaults):
     project = make_project(card_data('a'))
     face = project.get_card('a').front
     assert face['text'] == 'default text'
-    assert face.get('nothing', 'fallback') == 'fallback'
+    assert face.get('subtitle', 'fallback') == 'fallback'
     with pytest.raises(KeyError):
-        face['nothing']
+        face['subtitle']
 
 
 def test_parent_chain_child_overrides(defaults):
@@ -232,7 +232,7 @@ def test_changing_type_reloads_defaults(defaults):
 def test_broken_defaults_file_does_not_crash(defaults, tmp_path):
     (tmp_path / 'defaults' / 'asset.json').write_text('{not json', encoding='utf-8')
     face = make_project(card_data('x')).get_card('x').front
-    assert face.get('anything', 'default') == 'default'
+    assert face.get('subtitle', 'default') == 'default'
 
 
 # ── '<copy>' and inheritance ─────────────────────────────────────────────

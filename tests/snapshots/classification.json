@@ -1,0 +1,1811 @@
+{
+  "act stats ''": {
+    "arkham_build": [
+      [
+        "act",
+        false
+      ],
+      [
+        "act",
+        true
+      ]
+    ],
+    "card_types": [
+      "act"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_ACT_LABEL"
+  },
+  "act stats '-'": {
+    "arkham_build": [
+      [
+        "act",
+        false
+      ],
+      [
+        "act",
+        true
+      ]
+    ],
+    "card_types": [
+      "act"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_ACT_LABEL"
+  },
+  "act stats '0'": {
+    "arkham_build": [
+      [
+        "act",
+        false
+      ],
+      [
+        "act",
+        true
+      ]
+    ],
+    "card_types": [
+      "act"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_ACT_LABEL"
+  },
+  "act stats '2'": {
+    "arkham_build": [
+      [
+        "act",
+        false
+      ],
+      [
+        "act",
+        true
+      ]
+    ],
+    "card_types": [
+      "act"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_ACT_LABEL"
+  },
+  "act stats '2<per>'": {
+    "arkham_build": [
+      [
+        "act",
+        false
+      ],
+      [
+        "act",
+        true
+      ]
+    ],
+    "card_types": [
+      "act"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_ACT_LABEL"
+  },
+  "act stats '?'": {
+    "arkham_build": [
+      [
+        "act",
+        false
+      ],
+      [
+        "act",
+        true
+      ]
+    ],
+    "card_types": [
+      "act"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_ACT_LABEL"
+  },
+  "act stats 'X'": {
+    "arkham_build": [
+      [
+        "act",
+        false
+      ],
+      [
+        "act",
+        true
+      ]
+    ],
+    "card_types": [
+      "act"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_ACT_LABEL"
+  },
+  "act stats 3": {
+    "arkham_build": [
+      [
+        "act",
+        false
+      ],
+      [
+        "act",
+        true
+      ]
+    ],
+    "card_types": [
+      "act"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_ACT_LABEL"
+  },
+  "act stats None": {
+    "arkham_build": [
+      [
+        "act",
+        false
+      ],
+      [
+        "act",
+        true
+      ]
+    ],
+    "card_types": [
+      "act"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_ACT_LABEL"
+  },
+  "agenda stats ''": {
+    "arkham_build": [
+      [
+        "agenda",
+        false
+      ],
+      [
+        "agenda",
+        true
+      ]
+    ],
+    "card_types": [
+      "agenda"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_AGENDA_LABEL"
+  },
+  "agenda stats '-'": {
+    "arkham_build": [
+      [
+        "agenda",
+        false
+      ],
+      [
+        "agenda",
+        true
+      ]
+    ],
+    "card_types": [
+      "agenda"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_AGENDA_LABEL"
+  },
+  "agenda stats '0'": {
+    "arkham_build": [
+      [
+        "agenda",
+        false
+      ],
+      [
+        "agenda",
+        true
+      ]
+    ],
+    "card_types": [
+      "agenda"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_AGENDA_LABEL"
+  },
+  "agenda stats '2'": {
+    "arkham_build": [
+      [
+        "agenda",
+        false
+      ],
+      [
+        "agenda",
+        true
+      ]
+    ],
+    "card_types": [
+      "agenda"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_AGENDA_LABEL"
+  },
+  "agenda stats '2<per>'": {
+    "arkham_build": [
+      [
+        "agenda",
+        false
+      ],
+      [
+        "agenda",
+        true
+      ]
+    ],
+    "card_types": [
+      "agenda"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_AGENDA_LABEL"
+  },
+  "agenda stats '?'": {
+    "arkham_build": [
+      [
+        "agenda",
+        false
+      ],
+      [
+        "agenda",
+        true
+      ]
+    ],
+    "card_types": [
+      "agenda"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_AGENDA_LABEL"
+  },
+  "agenda stats 'X'": {
+    "arkham_build": [
+      [
+        "agenda",
+        false
+      ],
+      [
+        "agenda",
+        true
+      ]
+    ],
+    "card_types": [
+      "agenda"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_AGENDA_LABEL"
+  },
+  "agenda stats 3": {
+    "arkham_build": [
+      [
+        "agenda",
+        false
+      ],
+      [
+        "agenda",
+        true
+      ]
+    ],
+    "card_types": [
+      "agenda"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_AGENDA_LABEL"
+  },
+  "agenda stats None": {
+    "arkham_build": [
+      [
+        "agenda",
+        false
+      ],
+      [
+        "agenda",
+        true
+      ]
+    ],
+    "card_types": [
+      "agenda"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_AGENDA_LABEL"
+  },
+  "asset stats ''": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "asset stats ''"
+  },
+  "asset stats '-'": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "asset stats '-'"
+  },
+  "asset stats '0'": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "asset stats '0'"
+  },
+  "asset stats '2'": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "asset stats '2'"
+  },
+  "asset stats '2<per>'": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "asset stats '2<per>'"
+  },
+  "asset stats '?'": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "asset stats '?'"
+  },
+  "asset stats 'X'": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "asset stats 'X'"
+  },
+  "asset stats 3": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "asset stats 3"
+  },
+  "asset stats None": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "asset stats None"
+  },
+  "classes ['basic weakness']": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "classes ['basic weakness'] (1)"
+  },
+  "classes ['guardian', 'rogue']": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "classes ['guardian', 'rogue'] (1)"
+  },
+  "classes ['mystic', 'survivor', 'seeker']": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "classes ['mystic', 'survivor', 'seeker'] (1)"
+  },
+  "classes ['neutral']": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "classes ['neutral'] (1)"
+  },
+  "classes ['seeker']": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "classes ['seeker'] (1)"
+  },
+  "classes ['weakness']": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "classes ['weakness'] (1)"
+  },
+  "classes []": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "classes [] (1)"
+  },
+  "encounter asset": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{campaign_cards}/{encounter_set}/{story}",
+    "tree_name": "encounter asset"
+  },
+  "encounter enemy": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{campaign_cards}/{encounter_set}/{encounter}",
+    "tree_name": "encounter enemy"
+  },
+  "encounter location": {
+    "arkham_build": [
+      [
+        "location",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{campaign_cards}/{encounter_set}/{locations}",
+    "tree_name": "encounter location"
+  },
+  "encounter story": {
+    "arkham_build": [
+      [
+        "story",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "story"
+    ],
+    "folder": "{campaign_cards}/{encounter_set}/{story}",
+    "tree_name": "encounter story"
+  },
+  "encounter treachery": {
+    "arkham_build": [
+      [
+        "treachery",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "treachery"
+    ],
+    "folder": "{campaign_cards}/{encounter_set}/{encounter}",
+    "tree_name": "encounter treachery"
+  },
+  "enemy stats ''": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "enemy stats ''"
+  },
+  "enemy stats '-'": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "enemy stats '-'"
+  },
+  "enemy stats '0'": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "enemy stats '0'"
+  },
+  "enemy stats '2'": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "enemy stats '2'"
+  },
+  "enemy stats '2<per>'": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "enemy stats '2<per>'"
+  },
+  "enemy stats '?'": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "enemy stats '?'"
+  },
+  "enemy stats 'X'": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "enemy stats 'X'"
+  },
+  "enemy stats 3": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "enemy stats 3"
+  },
+  "enemy stats None": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "enemy stats None"
+  },
+  "event classes ['basic weakness']": {
+    "arkham_build": [
+      [
+        "event",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "event"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "event classes ['basic weakness']"
+  },
+  "event classes ['guardian', 'rogue']": {
+    "arkham_build": [
+      [
+        "event",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "event"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "event classes ['guardian', 'rogue']"
+  },
+  "event classes ['mystic', 'survivor', 'seeker']": {
+    "arkham_build": [
+      [
+        "event",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "event"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "event classes ['mystic', 'survivor', 'seeker']"
+  },
+  "event classes ['neutral']": {
+    "arkham_build": [
+      [
+        "event",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "event"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "event classes ['neutral']"
+  },
+  "event classes ['seeker']": {
+    "arkham_build": [
+      [
+        "event",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "event"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "event classes ['seeker']"
+  },
+  "event classes ['weakness']": {
+    "arkham_build": [
+      [
+        "event",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "event"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "event classes ['weakness']"
+  },
+  "event classes []": {
+    "arkham_build": [
+      [
+        "event",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "event"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "event classes []"
+  },
+  "level ''": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "level ''"
+  },
+  "level '0'": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "level '0'"
+  },
+  "level '5'": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "level '5' (5)"
+  },
+  "level 'Custom'": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "level 'Custom' (Custom)"
+  },
+  "level 'None'": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "level 'None'"
+  },
+  "level 0": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "level 0"
+  },
+  "level 3": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "level 3 (3)"
+  },
+  "level None": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "level None"
+  },
+  "location stats ''": {
+    "arkham_build": [
+      [
+        "location",
+        false
+      ],
+      [
+        "location",
+        true
+      ]
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "location stats ''"
+  },
+  "location stats '-'": {
+    "arkham_build": [
+      [
+        "location",
+        false
+      ],
+      [
+        "location",
+        true
+      ]
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "location stats '-'"
+  },
+  "location stats '0'": {
+    "arkham_build": [
+      [
+        "location",
+        false
+      ],
+      [
+        "location",
+        true
+      ]
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "location stats '0'"
+  },
+  "location stats '2'": {
+    "arkham_build": [
+      [
+        "location",
+        false
+      ],
+      [
+        "location",
+        true
+      ]
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "location stats '2'"
+  },
+  "location stats '2<per>'": {
+    "arkham_build": [
+      [
+        "location",
+        false
+      ],
+      [
+        "location",
+        true
+      ]
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "location stats '2<per>'"
+  },
+  "location stats '?'": {
+    "arkham_build": [
+      [
+        "location",
+        false
+      ],
+      [
+        "location",
+        true
+      ]
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "location stats '?'"
+  },
+  "location stats 'X'": {
+    "arkham_build": [
+      [
+        "location",
+        false
+      ],
+      [
+        "location",
+        true
+      ]
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "location stats 'X'"
+  },
+  "location stats 3": {
+    "arkham_build": [
+      [
+        "location",
+        false
+      ],
+      [
+        "location",
+        true
+      ]
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "location stats 3"
+  },
+  "location stats None": {
+    "arkham_build": [
+      [
+        "location",
+        false
+      ],
+      [
+        "location",
+        true
+      ]
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "location stats None"
+  },
+  "skill classes ['basic weakness']": {
+    "arkham_build": [
+      [
+        "skill",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "skill"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "skill classes ['basic weakness']"
+  },
+  "skill classes ['guardian', 'rogue']": {
+    "arkham_build": [
+      [
+        "skill",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "skill"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "skill classes ['guardian', 'rogue']"
+  },
+  "skill classes ['mystic', 'survivor', 'seeker']": {
+    "arkham_build": [
+      [
+        "skill",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "skill"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "skill classes ['mystic', 'survivor', 'seeker']"
+  },
+  "skill classes ['neutral']": {
+    "arkham_build": [
+      [
+        "skill",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "skill"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "skill classes ['neutral']"
+  },
+  "skill classes ['seeker']": {
+    "arkham_build": [
+      [
+        "skill",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "skill"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "skill classes ['seeker']"
+  },
+  "skill classes ['weakness']": {
+    "arkham_build": [
+      [
+        "skill",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "skill"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "skill classes ['weakness']"
+  },
+  "skill classes []": {
+    "arkham_build": [
+      [
+        "skill",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "skill"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "skill classes []"
+  },
+  "slots ['accessory', 'body']": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "slots ['accessory', 'body']"
+  },
+  "slots ['arcane', 'ally']": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "slots ['arcane', 'ally']"
+  },
+  "slots ['hand']": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "slots ['hand']"
+  },
+  "slots ['hands']": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "slots ['hands']"
+  },
+  "slots []": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "slots []"
+  },
+  "type act": {
+    "arkham_build": [
+      [
+        "act",
+        false
+      ],
+      [
+        "act",
+        true
+      ]
+    ],
+    "card_types": [
+      "act"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_ACT_LABEL"
+  },
+  "type act_agenda_full": {
+    "arkham_build": [
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ],
+    "card_types": [
+      "act",
+      "agenda"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type act_agenda_full"
+  },
+  "type act_wide": {
+    "arkham_build": [
+      [
+        "act",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "act"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_ACT_LABEL"
+  },
+  "type agenda": {
+    "arkham_build": [
+      [
+        "agenda",
+        false
+      ],
+      [
+        "agenda",
+        true
+      ]
+    ],
+    "card_types": [
+      "agenda"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_AGENDA_LABEL"
+  },
+  "type agenda_wide": {
+    "arkham_build": [
+      [
+        "agenda",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "agenda"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "TREE_AGENDA_LABEL"
+  },
+  "type asset": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type asset"
+  },
+  "type chaos": {
+    "arkham_build": [
+      [
+        "scenario",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "chaos"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type chaos"
+  },
+  "type chapter_2/enemy": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type chapter_2/enemy"
+  },
+  "type chapter_2/enemy_bigger_art": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type chapter_2/enemy_bigger_art"
+  },
+  "type chapter_2/event": {
+    "arkham_build": [
+      [
+        "event",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "event"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type chapter_2/event"
+  },
+  "type concealed": {
+    "arkham_build": [
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ],
+    "card_types": [
+      "concealed"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type concealed"
+  },
+  "type concealed_decoy": {
+    "arkham_build": [
+      "UNSUPPORTED",
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "concealed"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type concealed_decoy"
+  },
+  "type customizable": {
+    "arkham_build": [
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ],
+    "card_types": [
+      "customizable"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type customizable"
+  },
+  "type encounter": {
+    "arkham_build": [
+      "CARD_BACK",
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "encounter"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type encounter"
+  },
+  "type enemy": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type enemy"
+  },
+  "type enemy_deck": {
+    "arkham_build": [
+      "UNSUPPORTED",
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy_deck"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type enemy_deck"
+  },
+  "type enemy_full": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type enemy_full"
+  },
+  "type enemy_location": {
+    "arkham_build": [
+      [
+        "enemy_location",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "location",
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type enemy_location"
+  },
+  "type event": {
+    "arkham_build": [
+      [
+        "event",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "event"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type event"
+  },
+  "type fullart_asset": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type fullart_asset"
+  },
+  "type fullart_encounter_with_connections": {
+    "arkham_build": [
+      "UNSUPPORTED",
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type fullart_encounter_with_connections"
+  },
+  "type fullart_enemy": {
+    "arkham_build": [
+      [
+        "enemy",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "enemy"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type fullart_enemy"
+  },
+  "type fullart_event": {
+    "arkham_build": [
+      [
+        "event",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "event"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type fullart_event"
+  },
+  "type fullart_investigator": {
+    "arkham_build": [
+      [
+        "investigator",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "investigator"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type fullart_investigator"
+  },
+  "type fullart_location": {
+    "arkham_build": [
+      [
+        "location",
+        false
+      ],
+      [
+        "location",
+        true
+      ]
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type fullart_location"
+  },
+  "type fullart_scanning": {
+    "arkham_build": [
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type fullart_scanning"
+  },
+  "type fullart_skill": {
+    "arkham_build": [
+      [
+        "skill",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "skill"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type fullart_skill"
+  },
+  "type fullart_treachery": {
+    "arkham_build": [
+      [
+        "treachery",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "treachery"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type fullart_treachery"
+  },
+  "type investigator": {
+    "arkham_build": [
+      [
+        "investigator",
+        false
+      ],
+      [
+        "investigator",
+        true
+      ]
+    ],
+    "card_types": [
+      "investigator"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type investigator"
+  },
+  "type key": {
+    "arkham_build": [
+      [
+        "key",
+        false
+      ],
+      [
+        "key",
+        true
+      ]
+    ],
+    "card_types": [
+      "key"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type key"
+  },
+  "type location": {
+    "arkham_build": [
+      [
+        "location",
+        false
+      ],
+      [
+        "location",
+        true
+      ]
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type location"
+  },
+  "type mini_investigator": {
+    "arkham_build": [
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ],
+    "card_types": [
+      "mini_investigator"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type mini_investigator"
+  },
+  "type pack_cover": {
+    "arkham_build": [
+      "UNSUPPORTED",
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "pack_cover"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type pack_cover"
+  },
+  "type player": {
+    "arkham_build": [
+      "CARD_BACK",
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "player"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type player"
+  },
+  "type scanning": {
+    "arkham_build": [
+      "UNSUPPORTED",
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type scanning"
+  },
+  "type scenario": {
+    "arkham_build": [
+      [
+        "scenario",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "scenario"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type scenario"
+  },
+  "type skill": {
+    "arkham_build": [
+      [
+        "skill",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "skill"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type skill"
+  },
+  "type story": {
+    "arkham_build": [
+      [
+        "story",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "story"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type story"
+  },
+  "type treachery": {
+    "arkham_build": [
+      [
+        "treachery",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "treachery"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type treachery"
+  },
+  "type treachery_location": {
+    "arkham_build": [
+      "UNSUPPORTED",
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "treachery_location"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type treachery_location"
+  },
+  "type ultimatum": {
+    "arkham_build": [
+      "UNSUPPORTED",
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "ultimatum"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type ultimatum"
+  }
+}

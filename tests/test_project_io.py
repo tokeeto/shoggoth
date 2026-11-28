@@ -5,6 +5,7 @@ import pytest
 
 from shoggoth.card import Card
 from shoggoth.project import Project
+from shoggoth.version_upgrades import CURRENT_VERSION
 from shoggoth.project_writer import order_dict
 
 from conftest import card_data, project_data
@@ -30,6 +31,7 @@ def test_save_and_reload_keeps_everything(load_project):
     reloaded = Project.load(project.file_path)
     saved = reloaded.data
     saved['meta'].pop('dirty', None)
+    assert saved.pop('version') == CURRENT_VERSION  # every saved file says its format
     assert saved == data
 
 

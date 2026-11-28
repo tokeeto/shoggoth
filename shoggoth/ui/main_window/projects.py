@@ -2,6 +2,7 @@
 Project lifecycle actions: open/close/save, modification projects, and the
 Project-menu template generators.
 """
+import logging
 from pathlib import Path
 
 from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox
@@ -9,10 +10,14 @@ from PySide6.QtWidgets import QFileDialog, QInputDialog, QMessageBox
 from shoggoth import telemetry
 from shoggoth.files import path_key
 from shoggoth.i18n import tr
+from shoggoth.ui import freeze_ui
 from shoggoth.project import (
     Project,
     has_legacy_collection_fields, migrate_legacy_collection_fields,
 )
+
+
+logger = logging.getLogger('shoggoth')
 
 
 def open_project_dialog(window):
@@ -42,8 +47,22 @@ def open_project(window, file_path):
                 window.status_bar.showMessage(tr("STATUS_SWITCHED_TO").format(name=project['name']))
                 return
 
-        # Load new project
-        project = Project.load(file_path)
+        # Load new project (an older format is only converted if the user agrees)
+        project = Project.load(file_path, upgrade=False)
+        if project.needs_upgrade and not ask_to_upgrade(window, project):
+            return
+
+        # never in the way of opening: just leave a trace for bug reports
+        problems = [problem for problem in project.problems() if problem.kind == 'type']
+        for problem in problems[:25]:
+            logger.warning('%s: %s', project.name, problem)
+
+        if project.is_newer_format:
+            QMessageBox.warning(
+                window, tr("Newer project format"),
+                tr("This project was saved by a newer version of Shoggoth. It may not "
+                   "look right here, and it can't be saved from this version. "
+                   "Update Shoggoth to work on it."))
 
         # (a modification would record the migration as its own change)
         if not project.is_modification and has_legacy_collection_fields(project.data):
@@ -68,8 +87,40 @@ def open_project(window, file_path):
         # A project living in the cloud folder syncs in the background --
         # opening it above was purely local, so this never delays the open.
         window.cloud.attach(project)
+        freeze_ui.notice_on_open(window, project)
     except Exception as e:
         QMessageBox.critical(window, tr("DLG_ERROR"), tr("ERR_OPEN_PROJECT").format(error=e))
+
+
+def ask_to_upgrade(window, project):
+    """Asks what to do with a project saved in an older format: Upgrade
+    (convert it now, in memory -- the file changes on save, keeping a backup
+    of the old one), Ignore (open it as it is, and save it in its old format)
+    or Cancel (don't open it). Returns False for Cancel."""
+    from shoggoth import version_upgrades
+    box = QMessageBox(window)
+    box.setIcon(QMessageBox.Question)
+    box.setWindowTitle(tr("Older project format"))
+    box.setText(tr("“{name}” was saved in an older project format (version {old}). "
+                   "This version of Shoggoth uses version {new}.").format(
+        name=project.name, old=project.version, new=version_upgrades.CURRENT_VERSION))
+    box.setInformativeText(tr(
+        "Upgrade converts it now; the old file is kept as a backup when you save. "
+        "Ignore opens it unchanged, which may not look or work right. "
+        "Cancel closes it again."))
+    upgrade = box.addButton(tr("Upgrade"), QMessageBox.AcceptRole)
+    ignore = box.addButton(tr("Ignore"), QMessageBox.DestructiveRole)
+    box.addButton(QMessageBox.Cancel)
+    box.setDefaultButton(upgrade)
+    box.exec()
+    clicked = box.clickedButton()
+    if clicked is upgrade:
+        project.apply_upgrades()
+        return True
+    if clicked is ignore:
+        logger.warning('%s: opened in format %s without upgrading', project.name, project.version)
+        return True
+    return False
 
 
 def close_project(window, project=None):

@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
     QLabel, QPushButton, QTextBrowser, QProgressBar,
     QPlainTextEdit, QMessageBox, QApplication
 )
+from shoggoth import files
 from shoggoth.files import root_dir
 from shoggoth.i18n import tr
 from shoggoth.updater import (
@@ -796,6 +797,9 @@ class UpdateManager(QObject):
         self._is_manual_check = False
 
     def should_check_for_updates(self) -> bool:
+        if files.frozen_root:
+            # the copy of Shoggoth a frozen project keeps must stay as it is
+            return False
         if self.checker.installation_type == InstallationType.DEVELOPMENT:
             logger.info("Skipping update check in development mode")
             return False

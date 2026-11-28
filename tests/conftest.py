@@ -8,13 +8,21 @@ build on GitHub runs.
 Tests marked `assets` run against the SHOGGOTH_ASSET_DIR folder (usually set in
 .env), never the installed pack, and skip when it isn't set. Rendering against
 the real asset pack is the visual check's job (scripts/visual_check.py).
+
+`uv run python scripts/release_check.py` runs everything with
+SHOGGOTH_REQUIRE_ASSETS set (a missing pack fails instead of skipping) and
+records that it passed for this exact code; the build checks that record.
 """
+import difflib
 import json
 import os
 from pathlib import Path
 
 import pytest
 from dotenv import load_dotenv
+
+# before anything imports shoggoth: undeclared field access must raise
+os.environ['SHOGGOTH_STRICT_SCHEMA'] = '1'
 
 # Never open windows, even if a test imports Qt modules.
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
@@ -107,3 +115,65 @@ def _no_leaked_listeners():
     listeners = list(Project._change_listeners)
     yield
     Project._change_listeners[:] = listeners
+
+
+SNAPSHOT_DIR = Path(__file__).parent / 'snapshots'
+
+
+def pytest_addoption(parser):
+    parser.addoption('--snapshot-update', action='store_true',
+                     help='Accept the current output as the new snapshots.')
+    parser.addoption('--release', action='store_true',
+                     help='Release check: a skipped test counts as a failure.')
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+    if item.config.getoption('--release') and report.skipped and not hasattr(report, 'wasxfail'):
+        report.outcome = 'failed'
+        report.longrepr = f'skipped during a release check: {report.longrepr}'
+
+
+@pytest.fixture(autouse=True)
+def no_undeclared_fields():
+    """ Fails a test during which code touched a card/face key the schema
+        doesn't declare -- even if something caught the error on the way.
+    """
+    from shoggoth.schema import strict
+    strict.violations.clear()
+    yield
+    found, strict.violations[:] = sorted(set(strict.violations)), []
+    assert not found, (
+        'Code used keys that shoggoth/schema/models.py does not declare '
+        f'(declare them there, or fix the name): {found}')
+
+
+@pytest.fixture
+def snapshot(request):
+    """ snapshot(name, data): compares JSON-serialisable *data* to the stored
+        tests/snapshots/<name>.json. A difference fails the test until it is
+        accepted with `pytest --snapshot-update` -- review the diff in git.
+    """
+    update = request.config.getoption('--snapshot-update')
+
+    def check(name, data):
+        path = SNAPSHOT_DIR / f'{name}.json'
+        text = json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + '\n'
+        if update:
+            path.write_text(text, encoding='utf-8')
+            return
+        if not path.exists():
+            pytest.fail(f'no snapshot {path.name} yet -- run pytest --snapshot-update and review it')
+        expected = path.read_text(encoding='utf-8')
+        if expected != text:
+            diff = ''.join(difflib.unified_diff(
+                expected.splitlines(True), text.splitlines(True), 'accepted', 'now', n=2))
+            if len(diff) > 6000:
+                diff = diff[:6000] + '\n... (diff truncated)'
+            pytest.fail(
+                f'{path.name} changed. If this is intended, run pytest --snapshot-update '
+                f'and commit the result.\n{diff}', pytrace=False)
+
+    return check

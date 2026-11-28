@@ -1,0 +1,10 @@
+[
+  "classes [] / front: Failed in render_level: Error(\"unable to load from file b'<assets>/overlays/levels/None_1.png'\")",
+  "event classes [] / front: Failed in render_level: Error(\"unable to load from file b'<assets>/overlays/levels/None_no_level.png'\")",
+  "skill classes ['guardian', 'rogue'] / front: Failed in render_class_symbols: ValueError('height and width must be > 0')",
+  "skill classes ['mystic', 'survivor', 'seeker'] / front: Failed in render_class_symbols: ValueError('height and width must be > 0')",
+  "skill classes [] / front: Failed in render_icons: TypeError('replace() argument 2 must be str, not None')",
+  "type chapter_2/event / front: Failed in render_level: Error(\"unable to load from file b'<assets>/overlays/levels/None_no_level.png'\")",
+  "type event / front: Failed in render_level: Error(\"unable to load from file b'<assets>/overlays/levels/None_no_level.png'\")",
+  "type fullart_event / front: Failed in render_level: Error(\"unable to load from file b'<assets>/overlays/levels/None_no_level.png'\")"
+]

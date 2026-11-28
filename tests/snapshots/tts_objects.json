@@ -1,0 +1,1816 @@
+{
+  "act stats ''": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "act stats ''",
+    "Tags": [
+      "Act",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "act stats '-'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "act stats '-'",
+    "Tags": [
+      "Act",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "act stats '0'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "act stats '0'",
+    "Tags": [
+      "Act",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "act stats '2'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "act stats '2'",
+    "Tags": [
+      "Act",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "act stats '2<per>'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "act stats '2'",
+    "Tags": [
+      "Act",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "act stats '?'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "act stats '?'",
+    "Tags": [
+      "Act",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "act stats 'X'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "act stats 'X'",
+    "Tags": [
+      "Act",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "act stats 3": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "act stats 3",
+    "Tags": [
+      "Act",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "act stats None": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "act stats None",
+    "Tags": [
+      "Act",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "agenda stats ''": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "agenda stats ''",
+    "Tags": [
+      "Agenda",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "agenda stats '-'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "agenda stats '-'",
+    "Tags": [
+      "Agenda",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "agenda stats '0'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "agenda stats '0'",
+    "Tags": [
+      "Agenda",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "agenda stats '2'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "agenda stats '2'",
+    "Tags": [
+      "Agenda",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "agenda stats '2<per>'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "agenda stats '2'",
+    "Tags": [
+      "Agenda",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "agenda stats '?'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "agenda stats '?'",
+    "Tags": [
+      "Agenda",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "agenda stats 'X'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "agenda stats 'X'",
+    "Tags": [
+      "Agenda",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "agenda stats 3": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "agenda stats 3",
+    "Tags": [
+      "Agenda",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "agenda stats None": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "agenda stats None",
+    "Tags": [
+      "Agenda",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "asset stats ''": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "asset stats ''",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "asset stats '-'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "asset stats '-'",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "asset stats '0'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "asset stats '0'",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "asset stats '2'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "asset stats '2'",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "asset stats '2<per>'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "asset stats '2'",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "asset stats '?'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "asset stats '?'",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "asset stats 'X'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "asset stats 'X'",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "asset stats 3": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "asset stats 3",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "asset stats None": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "asset stats None",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "classes ['basic weakness']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "classes ['basic weakness']",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "classes ['guardian', 'rogue']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "classes ['guardian', 'rogue']",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "classes ['mystic', 'survivor', 'seeker']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "classes ['mystic', 'survivor', 'seeker']",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "classes ['neutral']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "classes ['neutral']",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "classes ['seeker']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "classes ['seeker']",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "classes ['weakness']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "classes ['weakness']",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "classes []": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "classes []",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "encounter asset": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "encounter asset",
+    "Tags": [
+      "Asset",
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "encounter enemy": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "encounter enemy",
+    "Tags": [
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "encounter location": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "encounter location",
+    "Tags": [
+      "Location",
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "encounter story": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "encounter story",
+    "Tags": [
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "encounter treachery": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "encounter treachery",
+    "Tags": [
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "enemy stats ''": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "enemy stats ''",
+    "Tags": [
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "enemy stats '-'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "enemy stats '-'",
+    "Tags": [
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "enemy stats '0'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "enemy stats '0'",
+    "Tags": [
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "enemy stats '2'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "enemy stats '2'",
+    "Tags": [
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "enemy stats '2<per>'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "enemy stats '2'",
+    "Tags": [
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "enemy stats '?'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "enemy stats '?'",
+    "Tags": [
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "enemy stats 'X'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "enemy stats 'X'",
+    "Tags": [
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "enemy stats 3": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "enemy stats 3",
+    "Tags": [
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "enemy stats None": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "enemy stats None",
+    "Tags": [
+      "ScenarioCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "event classes ['basic weakness']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "event classes ['basic weakness']",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "event classes ['guardian', 'rogue']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "event classes ['guardian', 'rogue']",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "event classes ['mystic', 'survivor', 'seeker']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "event classes ['mystic', 'survivor', 'seeker']",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "event classes ['neutral']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "event classes ['neutral']",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "event classes ['seeker']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "event classes ['seeker']",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "event classes ['weakness']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "event classes ['weakness']",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "event classes []": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "event classes []",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "level ''": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "level ''",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "level '0'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "level '0'",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "level '5'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "level '5'",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "level 'Custom'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "level 'Custom'",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "level 'None'": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "level 'None'",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "level 0": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "level 0",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "level 3": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "level 3",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "level None": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "level None",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "location stats ''": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "location stats ''",
+    "Tags": [
+      "Location"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "location stats '-'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "location stats '-'",
+    "Tags": [
+      "Location"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "location stats '0'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "location stats '0'",
+    "Tags": [
+      "Location"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "location stats '2'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "location stats '2'",
+    "Tags": [
+      "Location"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "location stats '2<per>'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "location stats '2'",
+    "Tags": [
+      "Location"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "location stats '?'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "location stats '?'",
+    "Tags": [
+      "Location"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "location stats 'X'": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "location stats 'X'",
+    "Tags": [
+      "Location"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "location stats 3": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "location stats 3",
+    "Tags": [
+      "Location"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "location stats None": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "location stats None",
+    "Tags": [
+      "Location"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "skill classes ['basic weakness']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "skill classes ['basic weakness']",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "skill classes ['guardian', 'rogue']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "skill classes ['guardian', 'rogue']",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "skill classes ['mystic', 'survivor', 'seeker']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "skill classes ['mystic', 'survivor', 'seeker']",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "skill classes ['neutral']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "skill classes ['neutral']",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "skill classes ['seeker']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "skill classes ['seeker']",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "skill classes ['weakness']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "skill classes ['weakness']",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "skill classes []": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "skill classes []",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "slots ['accessory', 'body']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "slots ['accessory', 'body']",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "slots ['arcane', 'ally']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "slots ['arcane', 'ally']",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "slots ['hand']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "slots ['hand']",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "slots ['hands']": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "slots ['hands']",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "slots []": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "slots []",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type act": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "type act",
+    "Tags": [
+      "Act",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "type act_agenda_full": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "type act_agenda_full",
+    "Tags": [
+      "Act",
+      "Agenda",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "type act_wide": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type act_wide",
+    "Tags": [
+      "Act",
+      "PlayerCard",
+      "Sideways",
+      "DynamicAltView"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "type agenda": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "type agenda",
+    "Tags": [
+      "Agenda",
+      "Sideways"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "type agenda_wide": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type agenda_wide",
+    "Tags": [
+      "Agenda",
+      "PlayerCard",
+      "Sideways",
+      "DynamicAltView"
+    ],
+    "scale": [
+      0.7143,
+      0.7143
+    ]
+  },
+  "type asset": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type asset",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type chaos": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type chaos",
+    "Tags": [
+      "ScenarioReference",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type chapter_2/enemy": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type chapter_2/enemy",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type chapter_2/enemy_bigger_art": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type chapter_2/enemy_bigger_art",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type chapter_2/event": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type chapter_2/event",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type concealed": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "type concealed",
+    "Tags": [],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type concealed_decoy": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type concealed_decoy",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type customizable": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "type customizable",
+    "Tags": [],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type encounter": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940351785/F64D8EFB75A9E15446D24343DA0A6EEF5B3E43DB/",
+    "HideWhenFaceDown": true,
+    "Nickname": "type encounter",
+    "Tags": [
+      "ScenarioCard",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type enemy": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type enemy",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type enemy_deck": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type enemy_deck",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type enemy_full": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type enemy_full",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type enemy_location": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type enemy_location",
+    "Tags": [
+      "Location",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type event": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type event",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type fullart_asset": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type fullart_asset",
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type fullart_encounter_with_connections": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type fullart_encounter_with_connections",
+    "Tags": [
+      "Location",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type fullart_enemy": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type fullart_enemy",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type fullart_event": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type fullart_event",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type fullart_investigator": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type fullart_investigator",
+    "Tags": [
+      "Investigator",
+      "PlayerCard",
+      "Sideways",
+      "DynamicAltView"
+    ],
+    "scale": [
+      0.8214,
+      0.8214
+    ]
+  },
+  "type fullart_location": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type fullart_location",
+    "Tags": [
+      "Location"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type fullart_scanning": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type fullart_scanning",
+    "Tags": [
+      "Location"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type fullart_skill": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type fullart_skill",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type fullart_treachery": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type fullart_treachery",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type investigator": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "type investigator",
+    "Tags": [
+      "Investigator",
+      "Sideways"
+    ],
+    "scale": [
+      0.8214,
+      0.8214
+    ]
+  },
+  "type key": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "type key",
+    "Tags": [],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type location": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type location",
+    "Tags": [
+      "Location"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type mini_investigator": {
+    "BackURL": "file",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": null,
+    "Nickname": "type mini_investigator",
+    "Tags": [
+      "Minicard"
+    ],
+    "scale": [
+      0.6,
+      0.6
+    ]
+  },
+  "type pack_cover": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type pack_cover",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type player": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "HideWhenFaceDown": true,
+    "Nickname": "type player",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type scanning": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type scanning",
+    "Tags": [
+      "Location",
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type scenario": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type scenario",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type skill": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type skill",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type story": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type story",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type treachery": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type treachery",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type treachery_location": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type treachery_location",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  },
+  "type ultimatum": {
+    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "Description": "",
+    "FaceURL": "file",
+    "HideWhenFaceDown": true,
+    "Nickname": "type ultimatum",
+    "Tags": [
+      "PlayerCard"
+    ],
+    "scale": [
+      1,
+      1
+    ]
+  }
+}

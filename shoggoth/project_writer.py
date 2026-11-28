@@ -1,7 +1,10 @@
 import json
 import os
+import shutil
 from pathlib import Path
 import tempfile
+
+from shoggoth import version_upgrades
 
 
 class Writer:
@@ -22,9 +25,25 @@ class Writer:
 
     def _write(self, data):
         """Writes the project file, and tells the project what it now holds."""
+        project = self.project
+        if project.is_newer_format:
+            # written by a newer Shoggoth: we'd drop whatever we don't know
+            raise version_upgrades.NewerProjectError(project.version)
+        if project.upgraded_from is not None:
+            self._keep_old_format_copy(project.upgraded_from)
+            project.upgraded_from = None
         text = json.dumps(order_dict(data), indent=4, ensure_ascii=False)
-        atomic_write(self.project.file_path, text)
-        self.project.remember_saved(json.loads(text))
+        atomic_write(project.file_path, text)
+        project.remember_saved(json.loads(text))
+
+    def _keep_old_format_copy(self, version):
+        """Before the first save after an upgrade converted the project's
+        data, keeps the file as it was (`<name>.v<N>.bak`) so the project
+        can still be opened in the Shoggoth version that wrote it."""
+        path = Path(project_path := self.project.file_path)
+        backup = path.with_name(f'{path.name}.v{version}.bak')
+        if path.exists() and not backup.exists():
+            shutil.copy2(project_path, backup)
 
     def save_card(self, card):
         with open(self.project.file_path, 'r', encoding='utf-8') as f:
@@ -105,6 +124,8 @@ def atomic_write(filepath, data, mode="w", **kwargs):
 KEY_ORDER = [
     "name",
     "id",
+    "version",
+    "requires",
     "code",
     "default_copyright",
     "icon",
