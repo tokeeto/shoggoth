@@ -297,8 +297,6 @@
   "FIELD_COVER_TITLE": "Заголовок",
   "GROUP_COVER_ILLUSTRATION": "Иллюстрация",
   "GROUP_COVER_BOTTOM": "Дно коробки",
-  "FIELD_COVER_OFFSET_X": "Смещение X",
-  "FIELD_COVER_OFFSET_Y": "Смещение Y",
   "PLACEHOLDER_SAME_AS_COVER": "Как иллюстрация",
   "GROUP_COVER_TINT": "Оттенок",
   "FIELD_HUE": "Тон",

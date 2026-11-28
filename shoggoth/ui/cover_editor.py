@@ -8,49 +8,77 @@ from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QCheckBox, QFileDialog, QFormLayout, QGroupBox, QHBoxLayout, QLabel,
-    QPushButton, QSizePolicy, QSlider, QVBoxLayout, QWidget,
+    QPushButton, QScrollArea, QSizePolicy, QSlider, QVBoxLayout, QWidget,
 )
 
 import shoggoth
 from shoggoth import tts_covers, url_images
 from shoggoth.i18n import tr
+from shoggoth.ui.card_widgets import IllustrationPositionView
 from shoggoth.ui.field_widgets import LabeledLineEdit
 
 PREVIEW_WIDTH = 900
 
 
-class _IllustrationFields(QGroupBox):
-    """Path + browse, offset x/y and scale of one cover illustration."""
+class _CoverIllustration(QGroupBox):
+    """One cover illustration, laid out like a card's illustration widget:
+    the drag/zoom placement view on the left, path, pan and scale on the
+    right. Pan is absolute texture px like a card's; unset pan and scale
+    centre and fill the area, as the cover renderer does."""
 
     changed = Signal()
 
-    def __init__(self, title, key, project):
+    def __init__(self, title, key, kind, project, inherited=None):
         super().__init__(title)
         self.key = key
         self.project = project
-        layout = QVBoxLayout(self)
+        self.area = tts_covers.LAYOUTS[kind].areas[key]
+        self.canvas = (0, 0, *tts_covers.LAYOUTS[kind].size)
+        # () -> the path or URL shown when the field is empty
+        self.inherited = inherited or (lambda: None)
+        self._committing = False
 
+        root = QHBoxLayout(self)
+        root.setSpacing(14)
+
+        self.position_view = IllustrationPositionView()
+        self.position_view.pan_committed.connect(self._on_view_pan)
+        self.position_view.scale_committed.connect(self._on_view_scale)
+        self.position_view.reset_requested.connect(self._on_view_reset)
+        root.addWidget(self.position_view, 3)
+
+        right = QVBoxLayout()
+        right.setSpacing(8)
         path_row = QHBoxLayout()
-        self.path = LabeledLineEdit(tr("FIELD_IMAGE_PATH"))
+        self.path = LabeledLineEdit(tr("FIELD_IMAGE_PATH"), upper=False)
         path_row.addWidget(self.path)
         browse = QPushButton(tr("BTN_BROWSE"))
         browse.clicked.connect(self._browse)
-        path_row.addWidget(browse)
-        layout.addLayout(path_row)
+        path_row.addWidget(browse, 0, Qt.AlignBottom)
+        right.addLayout(path_row)
 
         row = QHBoxLayout()
-        self.pan_x = LabeledLineEdit(tr("FIELD_COVER_OFFSET_X"), step=1)
-        self.pan_y = LabeledLineEdit(tr("FIELD_COVER_OFFSET_Y"), step=1)
-        self.scale = LabeledLineEdit(tr("FIELD_SCALE"), step=0.01)
+        self.pan_x = LabeledLineEdit(tr("FIELD_PAN_X"), step=1, upper=False)
+        self.pan_y = LabeledLineEdit(tr("FIELD_PAN_Y"), step=1, upper=False)
+        self.scale = LabeledLineEdit(tr("FIELD_SCALE"), step=0.01, upper=False)
         for widget in (self.pan_x, self.pan_y, self.scale):
             row.addWidget(widget)
-        layout.addLayout(row)
+        row.addStretch(1)
+        right.addLayout(row)
+        right.addStretch(1)
+        root.addLayout(right, 7)
 
         for widget in (self.path, self.pan_x, self.pan_y, self.scale):
             widget.input.textChanged.connect(self.changed)
+            widget.input.textChanged.connect(self.sync_viewport)
 
     def _browse(self):
+        current = self.path.text().strip()
         start = str(self.project.folder)
+        if current and not url_images.is_url(current):
+            folder = (self.project.folder / current).parent
+            if folder.is_dir():
+                start = str(folder)
         file_path, _ = QFileDialog.getOpenFileName(
             self, tr("DLG_SELECT_IMAGE"), start, tr("FILTER_IMAGES")
         )
@@ -64,6 +92,54 @@ class _IllustrationFields(QGroupBox):
             f'{self.key}_pan_y': self.pan_y,
             f'{self.key}_scale': self.scale,
         }
+
+    @staticmethod
+    def _float(field):
+        try:
+            return float(field.text().strip())
+        except ValueError:
+            return None
+
+    def sync_viewport(self):
+        if self._committing:
+            return
+        raw = self.path.text().strip() or self.inherited()
+        path = self.project.find_file(raw) if raw else None
+        x, y, width, height = self.area
+        self.position_view.set_state(
+            path=path,
+            region={'x': x, 'y': y, 'width': width, 'height': height},
+            pan_x=self._float(self.pan_x),
+            pan_y=self._float(self.pan_y),
+            scale=self._float(self.scale) or None,
+            mirror=False, rotation=0,
+            canvas=self.canvas, centre_unset=True,
+        )
+        self.position_view.setVisible(self.position_view.has_image())
+
+    def _on_view_pan(self, pan_x, pan_y):
+        self._committing = True
+        try:
+            self.pan_x.setText(str(int(round(pan_x))))
+            self.pan_y.setText(str(int(round(pan_y))))
+        finally:
+            self._committing = False
+
+    def _on_view_scale(self, scale):
+        self._committing = True
+        try:
+            self.scale.setText(f"{scale:.3f}")
+        finally:
+            self._committing = False
+
+    def _on_view_reset(self):
+        self._committing = True
+        try:
+            for widget in (self.pan_x, self.pan_y, self.scale):
+                widget.setText('')
+        finally:
+            self._committing = False
+        self.sync_viewport()
 
 
 class _TintFields(QGroupBox):
@@ -159,46 +235,59 @@ class CoverEditor(QWidget):
         self._loading = False
         self._render_version = 0
 
-        root = QHBoxLayout(self)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QScrollArea.NoFrame)
+        outer.addWidget(scroll)
+        content = QWidget()
+        scroll.setWidget(content)
+        root = QVBoxLayout(content)
 
-        # Left: the preview
-        left = QVBoxLayout()
+        # Top: the preview
         self.preview = QLabel()
         self.preview.setAlignment(Qt.AlignCenter)
         self.preview.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
-        self.preview.setMinimumWidth(320)
-        left.addWidget(self.preview)
+        self.preview.setMinimumHeight(160)
+        root.addWidget(self.preview)
         hint = QLabel(tr("HELP_BOX_COVER" if kind == 'box' else "HELP_PACK_COVER"))
         hint.setWordWrap(True)
         hint.setStyleSheet("color: #888; font-style: italic;")
-        left.addWidget(hint)
-        left.addStretch(1)
-        root.addLayout(left, 3)
+        root.addWidget(hint)
 
-        # Right: the fields
-        right = QVBoxLayout()
-        self.title = LabeledLineEdit(tr("FIELD_COVER_TITLE"))
-        right.addWidget(self.title)
+        # Below: the fields
+        self.title = LabeledLineEdit(tr("FIELD_COVER_TITLE"), upper=False)
+        root.addWidget(self.title)
 
         self._fields = {'title': self.title}
-        self.illustrations = [
-            _IllustrationFields(tr("GROUP_COVER_ILLUSTRATION"), 'illustration', self.project)
-        ]
         if kind == 'box':
-            self.illustrations.append(
-                _IllustrationFields(tr("GROUP_COVER_BOTTOM"), 'illustration_bottom', self.project)
-            )
-        for group in self.illustrations:
-            right.addWidget(group)
+            groups = [
+                (tr("GROUP_COVER_ILLUSTRATION"), 'illustration',
+                 lambda: self.project.get_meta('banner_url')),
+                (tr("GROUP_COVER_BOTTOM"), 'illustration_bottom',
+                 lambda: self._fields['illustration'].text().strip()
+                 or self.project.get_meta('banner_url')),
+            ]
+        else:
+            groups = [(tr("GROUP_COVER_ILLUSTRATION"), 'illustration', None)]
+        self.illustrations = []
+        for title, key, inherited in groups:
+            group = _CoverIllustration(title, key, kind, self.project, inherited)
+            self.illustrations.append(group)
+            root.addWidget(group)
             self._fields.update(group.fields())
             group.changed.connect(self._on_changed)
         self.title.input.textChanged.connect(self._on_changed)
+        if kind == 'box':
+            # the bottom shows the top's image while it has none of its own
+            self._fields['illustration'].input.textChanged.connect(
+                self.illustrations[1].sync_viewport)
 
         self.tint = _TintFields(tr("CHECK_USE_BOX_TINT") if kind == 'pack' else None)
         self.tint.changed.connect(self._on_changed)
-        right.addWidget(self.tint)
-        right.addStretch(1)
-        root.addLayout(right, 2)
+        root.addWidget(self.tint)
+        root.addStretch(1)
 
         self._timer = QTimer(self)
         self._timer.setSingleShot(True)
@@ -239,6 +328,8 @@ class CoverEditor(QWidget):
         self.tint.set_tint(resolved['tint'])
         self.tint._on_inherit(bool(self.tint.inherit and self.tint.inherit.isChecked()))
         self._loading = False
+        for group in self.illustrations:
+            group.sync_viewport()
 
     def showEvent(self, event):
         super().showEvent(event)
@@ -335,7 +426,7 @@ class CoverEditor(QWidget):
         pixmap = getattr(self, '_pixmap', None)
         if pixmap is None or pixmap.isNull():
             return
-        width = max(200, self.preview.width())
+        width = max(200, min(PREVIEW_WIDTH, self.preview.width()))
         self.preview.setPixmap(pixmap.scaledToWidth(width, Qt.SmoothTransformation))
 
     def resizeEvent(self, event):

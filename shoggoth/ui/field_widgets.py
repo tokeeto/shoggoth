@@ -85,13 +85,13 @@ class CompactLabeledField(QWidget):
     supports placeholder-style fallback display" without knowing every concrete subclass.
     """
 
-    def __init__(self, label_text):
+    def __init__(self, label_text, upper=True):
         super().__init__()
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(4)
 
-        self.label = QLabel(label_text.upper())
+        self.label = QLabel(label_text.upper() if upper else label_text)
         self.label.setProperty("role", "field-label")
         layout.addWidget(self.label)
 
@@ -111,8 +111,8 @@ class LabeledLineEdit(CompactLabeledField):
 
     textChanged = Signal(str)
 
-    def __init__(self, label_text, step=None):
-        super().__init__(label_text)
+    def __init__(self, label_text, step=None, upper=True):
+        super().__init__(label_text, upper=upper)
         self.input = QLineEdit()
         self.input.textChanged.connect(self.textChanged.emit)
         self._add_input(self.input)

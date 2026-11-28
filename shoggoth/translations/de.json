@@ -267,8 +267,6 @@
   "FIELD_COVER_TITLE": "Titel",
   "GROUP_COVER_ILLUSTRATION": "Illustration",
   "GROUP_COVER_BOTTOM": "Schachtelboden",
-  "FIELD_COVER_OFFSET_X": "Versatz X",
-  "FIELD_COVER_OFFSET_Y": "Versatz Y",
   "PLACEHOLDER_SAME_AS_COVER": "Wie die Illustration",
   "GROUP_COVER_TINT": "Tönung",
   "FIELD_HUE": "Farbton",

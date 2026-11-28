@@ -267,8 +267,6 @@
   "FIELD_COVER_TITLE": "Titre",
   "GROUP_COVER_ILLUSTRATION": "Illustration",
   "GROUP_COVER_BOTTOM": "Fond de la boîte",
-  "FIELD_COVER_OFFSET_X": "Décalage X",
-  "FIELD_COVER_OFFSET_Y": "Décalage Y",
   "PLACEHOLDER_SAME_AS_COVER": "Comme l'illustration",
   "GROUP_COVER_TINT": "Teinte",
   "FIELD_HUE": "Teinte (angle)",

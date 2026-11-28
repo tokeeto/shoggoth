@@ -11,14 +11,15 @@ Stored as plain dicts, `project.data['box_cover']` and
 
     illustration                image path or URL
     illustration_scale          image px -> texture px; unset = fill the area
-    illustration_pan_x / _y     offset from the centred position, texture px
+    illustration_pan_x / _y     the image's top left on the texture, texture px
+                                (as a card's pan); unset = centred in the area
     illustration_bottom(_...)   box only: the box's bottom, same keys
     tint                        [hue degrees, saturation, brightness], as SE
     title                       text drawn on it; unset = the element's name
 
 What a cover doesn't set comes from elsewhere: a box's illustration is the
-project's cover art (`meta.banner_url`), its bottom repeats the
-illustration, and a pack's tint is the box's.
+project's cover art (`meta.banner_url`), its bottom shows the same image
+(placed on its own), and a pack's tint is the box's.
 """
 from __future__ import annotations
 
@@ -70,9 +71,6 @@ LAYOUTS = {
     ),
 }
 
-ILLUSTRATION_KEYS = ('', '_scale', '_pan_x', '_pan_y')
-
-
 def available() -> bool:
     """Whether the asset pack has the cover templates (older packs don't)."""
     return all(
@@ -93,9 +91,9 @@ def box_cover(project) -> dict:
         banner = project.get_meta('banner_url')
         if banner:
             cover['illustration'] = banner
-    if not cover.get('illustration_bottom'):
-        for suffix in ILLUSTRATION_KEYS:
-            cover[f'illustration_bottom{suffix}'] = cover.get(f'illustration{suffix}')
+    if not cover.get('illustration_bottom') and cover.get('illustration'):
+        # the image only: the placement belongs to the other area
+        cover['illustration_bottom'] = cover['illustration']
     cover.setdefault('tint', NO_TINT)
     cover['title'] = cover.get('title') or project.name
     return cover
@@ -158,14 +156,13 @@ def _paint_illustration(canvas, renderer, project, cover, key, area):
     path = None
     if cover.get(key):
         path = project.find_file(cover[key])
-    pan_x = pan_y = 0.0
-    scale = None
+    pan_x = pan_y = scale = None
     if path is None:
         path = template_dir / DEFAULT_TEXTURE
     else:
         scale = _number(cover.get(f'{key}_scale'))
-        pan_x = _number(cover.get(f'{key}_pan_x'), 0.0)
-        pan_y = _number(cover.get(f'{key}_pan_y'), 0.0)
+        pan_x = _number(cover.get(f'{key}_pan_x'))
+        pan_y = _number(cover.get(f'{key}_pan_y'))
 
     dims = renderer.get_illustration_cached(path)
     if not scale or scale <= 0:
@@ -173,8 +170,8 @@ def _paint_illustration(canvas, renderer, project, cover, key, area):
     size = (max(1, round(dims.width * scale)), max(1, round(dims.height * scale)))
     image = renderer.get_illustration_resized_cached(path, size).convert('RGBA')
 
-    left = round(x + (width - size[0]) / 2 + pan_x)
-    top = round(y + (height - size[1]) / 2 + pan_y)
+    left = round(x + (width - size[0]) / 2 if pan_x is None else pan_x)
+    top = round(y + (height - size[1]) / 2 if pan_y is None else pan_y)
     # cut to the area: the parts outside it would show on other box sides
     crop = (x - left, y - top, x - left + width, y - top + height)
     image = image.crop(crop)

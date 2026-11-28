@@ -38,7 +38,12 @@ def test_box_cover_uses_the_cover_art_and_repeats_it_on_the_bottom(tmp_path):
                                  'illustration_bottom': 'bottom.png', 'title': 'Box'}
     cover = tts_covers.box_cover(project)
     assert (cover['illustration'], cover['illustration_bottom'], cover['title']) == ('own.png', 'bottom.png', 'Box')
-    assert 'illustration_bottom_scale' not in cover or cover['illustration_bottom_scale'] is None
+    assert 'illustration_bottom_scale' not in cover
+
+    # the bottom shows the illustration but doesn't take its placement
+    project.data['box_cover'] = {'illustration': 'own.png', 'illustration_pan_x': 500}
+    cover = tts_covers.box_cover(project)
+    assert cover['illustration_bottom'] == 'own.png' and 'illustration_bottom_pan_x' not in cover
 
 
 def test_pack_cover_inherits_the_box_tint_unless_it_has_its_own(tmp_path):
