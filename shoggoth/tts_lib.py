@@ -122,74 +122,79 @@ card_template = {
     }
 }
 
-campaign_box_template = {
-  "AltLookAngle": {
-    "x": 0,
-    "y": 0,
-    "z": 0
-  },
-  "Autoraise": True,
-  "ColorDiffuse": {
-    "a": 0.27451,
-    "b": 1,
-    "g": 1,
-    "r": 1
-  },
-  "CustomMesh": {
-    "CastShadows": True,
-    "ColliderURL": "",
-    "Convex": True,
-    "CustomShader": {
-      "FresnelStrength": 0,
-      "SpecularColor": {
-        "b": 1,
-        "g": 1,
-        "r": 1
-      },
-      "SpecularIntensity": 0,
-      "SpecularSharpness": 2
-    },
-    "DiffuseURL": "https://steamusercontent-a.akamaihd.net/ugc/2038486699957628515/8202EA3F06FDDD807A34BD6F62FE2E0A0723B8CD/",
-    "MaterialIndex": 3,
-    "MeshURL": "https://steamusercontent-a.akamaihd.net/ugc/62583916778515295/AFB8F257CE1E4973F4C06160A2E156C147AEE1E3/",
-    "NormalURL": "",
-    "TypeIndex": 0
-  },
-  "Description": "",
-  "DragSelectable": True,
-  "GMNotes": "",
-  "Grid": True,
-  "GridProjection": False,
-  "Hands": False,
-  "HideWhenFaceDown": False,
-  "IgnoreFoW": False,
-  "LayoutGroupSortIndex": 0,
-  "Locked": False,
-  "LuaScript": "",
-  "LuaScriptState": "",
-  "MeasureMovement": False,
-  "Name": "Custom_Model",
-  "Nickname": "The Scarlet Keys",
-  "Snap": True,
-  "Sticky": True,
-  "Tags": [
-    "CampaignBox"
-  ],
-  "Tooltip": True,
-  "Transform": {
-    "posX": 60,
-    "posY": 1.481,
-    "posZ": -63.33,
-    "rotX": 0,
-    "rotY": 270,
-    "rotZ": 0,
-    "scaleX": 1,
-    "scaleY": 0.14,
-    "scaleZ": 1
-  },
-  "Value": 0,
-  "XmlUI": ""
-}
+# SCED's box models (see tts_covers for their textures): a campaign box for
+# the project and a scenario pack box per encounter set, both bags.
+BOX_MESH_URL = "https://steamusercontent-a.akamaihd.net/ugc/62583916778515295/AFB8F257CE1E4973F4C06160A2E156C147AEE1E3/"
+PACK_MESH_URL = "https://steamusercontent-a.akamaihd.net/ugc/62583916778515333/9F0BE0C211BE3BD1725B4B855F5D3C9C0D020394/"
+COVER_FORMAT = 'jpg'
+COVER_QUALITY = 90
+
+
+def _cover_bag(bag, mesh_url, diffuse_url, scale):
+    """Turn a plain Bag into a box-shaped one wearing the cover texture."""
+    bag['Name'] = 'Custom_Model_Bag'
+    bag['ColorDiffuse'] = {'r': 1, 'g': 1, 'b': 1}
+    bag['CustomMesh'] = {
+        'MeshURL': mesh_url,
+        'DiffuseURL': diffuse_url,
+        'NormalURL': '',
+        'ColliderURL': '',
+        'Convex': True,
+        'MaterialIndex': 3,
+        'TypeIndex': 6,
+        'CastShadows': True,
+        'CustomShader': {
+            'SpecularColor': {'r': 1, 'g': 1, 'b': 1},
+            'SpecularIntensity': 0,
+            'SpecularSharpness': 2,
+            'FresnelStrength': 0,
+        },
+    }
+    bag['Transform'].update(zip(('scaleX', 'scaleY', 'scaleZ'), scale))
+    bag['Hands'] = False
+
+
+def export_covers(project, renderer, folder):
+    """Render the box cover and every encounter set's pack cover into
+    `folder`. Returns {'box': path, 'packs': {encounter set id: path}}."""
+    from shoggoth import tts_covers
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+
+    def save(image, name):
+        path = folder / f'{name}.{COVER_FORMAT}'
+        image.save(path, quality=COVER_QUALITY)
+        return str(path)
+
+    return {
+        'box': save(tts_covers.render_box_cover(project, renderer), 'box_cover'),
+        'packs': {
+            es.id: save(tts_covers.render_pack_cover(es, renderer), f'pack_cover_{es.id}')
+            for es in project.encounter_sets
+        },
+    }
+
+
+def cover_paths(covers):
+    """Every image file in an export_covers result."""
+    if not covers:
+        return []
+    return [covers['box'], *covers['packs'].values()]
+
+
+def _apply_box(wrapper, project, covers):
+    if not covers:
+        return
+    bag = wrapper['ObjectStates'][0]
+    bag['Nickname'] = project.name
+    _cover_bag(bag, BOX_MESH_URL, f"file:///{covers['box']}", (1, 0.14, 1))
+
+
+def _apply_pack(bag, encounter, covers):
+    path = (covers or {}).get('packs', {}).get(encounter.id)
+    if path:
+        _cover_bag(bag, PACK_MESH_URL, f'file:///{path}', (2.21, 0.46, 2.42))
+
 
 DEFAULT_IMAGES = {
     'player': 'https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/',
@@ -280,14 +285,16 @@ def _resolve_included_sets(project, encounter):
     return [es for es in resolved if es is not None]
 
 
-def export_all(project, image_folder, sync=True):
+def export_all(project, image_folder, sync=True, covers=None):
     wrapper = deepcopy(wrapper_template)
+    _apply_box(wrapper, project, covers)
     image_id = 0
     for encounter in project.encounter_sets:
         encounter_wrapper = deepcopy(encounter_template)
         wrapper['ObjectStates'][0]['ContainedObjects'].append(encounter_wrapper)
         encounter_wrapper['DeckIDs'] = []
         encounter_wrapper['Nickname'] = encounter.name
+        _apply_pack(encounter_wrapper, encounter, covers)
 
         other_sets = _resolve_included_sets(project, encounter)
         for enc_set in [encounter] + other_sets:
@@ -333,14 +340,16 @@ def export_card(card, image_folder, sync=True):
         tts_sync.push_to_tts(wrapper)
 
 
-def export_campaign(project, image_folder, sync=True):
+def export_campaign(project, image_folder, sync=True, covers=None):
     wrapper = deepcopy(wrapper_template)
+    _apply_box(wrapper, project, covers)
     image_id = 0
     for encounter in project.encounter_sets:
         encounter_wrapper = deepcopy(encounter_template)
         wrapper['ObjectStates'][0]['ContainedObjects'].append(encounter_wrapper)
         encounter_wrapper['DeckIDs'] = []
         encounter_wrapper['Nickname'] = encounter.name
+        _apply_pack(encounter_wrapper, encounter, covers)
 
         other_sets = _resolve_included_sets(project, encounter)
         for enc_set in [encounter] + other_sets:
@@ -365,8 +374,10 @@ def export_campaign(project, image_folder, sync=True):
     return return_status, output_path
 
 
-def export_player_cards(cards, image_folder, sync=True):
+def export_player_cards(cards, image_folder, sync=True, project=None, covers=None):
     wrapper = deepcopy(wrapper_template)
+    if project is not None:
+        _apply_box(wrapper, project, covers)
     image_id = 0
     for card in cards:
         image_id += 1

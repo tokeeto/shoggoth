@@ -339,6 +339,11 @@ class TtsEntryWidget(QWidget):
         info.setStyleSheet("color: #888; font-style: italic; font-size: 9pt;")
         layout.addWidget(info)
 
+        self._covers = QCheckBox(tr("TTS_COVERS_CHECK"))
+        self._covers.setChecked(True)
+        self._covers.setToolTip(tr("TTS_COVERS_TOOLTIP"))
+        layout.addWidget(self._covers)
+
         self._sync = QCheckBox(tr("TTS_SEND_TO_TTS"))
         layout.addWidget(self._sync)
 
@@ -358,6 +363,7 @@ class TtsEntryWidget(QWidget):
         self._export_images_cb.setChecked(d.get('export_images', True))
         self._folder.set_folder(d.get('folder'))
         self._sync.setChecked(d.get('sync', False))
+        self._covers.setChecked(d.get('covers', True))
         self._update_file.set_file_path(d.get('update_file'))
 
     def read(self):
@@ -366,6 +372,7 @@ class TtsEntryWidget(QWidget):
             'export_images': self._export_images_cb.isChecked(),
             'sync': self._sync.isChecked(),
             'update_file': self._update_file.get_file_path(),
+            'covers': self._covers.isChecked(),
         }
         return {'scope': self._scope_selector.read_scope(), 'settings': settings}
 

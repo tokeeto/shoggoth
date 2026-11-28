@@ -6,7 +6,7 @@ TTS_PORT = 39999
 
 
 def rewrite_urls(wrapper: dict, path_to_url: dict) -> int:
-    """Rewrite FaceURL/BackURL entries that point at a local file:/// path in
+    """Rewrite FaceURL/BackURL (and box covers' DiffuseURL) entries that point at a local file:/// path in
     `path_to_url` to the corresponding cloud URL, in place. `path_to_url`
     keys are local filesystem paths (as passed to publish_client.upload_file,
     i.e. os.-native separators); Windows paths are normalized to forward
@@ -35,6 +35,9 @@ def rewrite_urls(wrapper: dict, path_to_url: dict) -> int:
                         entry["FaceURL"] = _rewrite(entry["FaceURL"])
                     if "BackURL" in entry:
                         entry["BackURL"] = _rewrite(entry["BackURL"])
+            mesh = obj.get("CustomMesh")
+            if isinstance(mesh, dict) and "DiffuseURL" in mesh:
+                mesh["DiffuseURL"] = _rewrite(mesh["DiffuseURL"])
             if "ContainedObjects" in obj:
                 _walk(obj["ContainedObjects"])
 

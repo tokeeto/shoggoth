@@ -141,6 +141,10 @@ class EncounterSetEditor(QWidget):
         self.tabs.addTab(self._build_info_tab(), tr("TAB_INFO"))
         self.tabs.addTab(self._build_cards_tab(), tr("TAB_CARDS"))
         self.tabs.addTab(self._build_meta_tab(), tr("TAB_META"))
+        if not self.encounter_set.project.is_modification:
+            from shoggoth.ui.cover_editor import CoverEditor
+            self.cover_editor = CoverEditor('pack', self.encounter_set, self.renderer)
+            self.tabs.addTab(self.cover_editor, tr("TAB_PACK_COVER"))
         self.tabs.currentChanged.connect(self._on_tab_changed)
 
         main_layout.addWidget(self.tabs)
