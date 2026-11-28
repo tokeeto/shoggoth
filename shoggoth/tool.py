@@ -36,6 +36,10 @@ def _cli_size(args):
         spec = {'width_px': int(value), 'trim': args.trim}
     else:
         raise SystemExit(f'unknown --size {args.size!r}')
+    spec = image_sizes.normalize(spec)
+    if args.bleed and not image_sizes.has_bleed(spec):
+        # -b with a size that has none: the bleed that goes with the cut
+        spec['bleed_preset'] = image_sizes.default_bleed_preset(spec['trim'])
     return image_sizes.render_size(spec)
 
 

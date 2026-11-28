@@ -31,7 +31,7 @@ from shoggoth import image_sizes
 from shoggoth.arkham_build.exporter import run_arkham_build_export
 from shoggoth.ui.export_widgets import resolve_scope_cards, run_image_export
 
-_MBPRINT_FORMAT, _MBPRINT_QUALITY = 'png', 100
+_MBPRINT_FORMAT, _MBPRINT_QUALITY = 'jpeg', 95
 
 
 def _size_spec(settings, default):
@@ -116,16 +116,21 @@ def _run_images(parent, project, renderer, cards, d):
     folder = _folder_from(project, d['folder'])
     folder.mkdir(parents=True, exist_ok=True)
     spec = _size_spec(d, image_sizes.DEFAULT_EXPORT_PRESET)
+    problem = image_sizes.problem(spec)
+    if problem:
+        raise ValueError(problem)
+    rounded = d.get('rounded', False)
     kwargs = {
         "size": image_sizes.render_size(spec),
-        "bleed": d['bleed'],
+        # rounded corners make an exact-size card: no bleed around it
+        "bleed": image_sizes.has_bleed(spec) and not rounded,
         "format": spec['format'],
         "quality": spec['quality'],
         "include_backs": d['include_backs'],
         "separate_versions": d['separate_versions'],
         "rotate": d['rotate'],
         "filename_format": d['filename_format'],
-        "rounded": d.get('rounded', False),
+        "rounded": rounded,
     }
     return _export_numbered_cards(parent, renderer, cards, folder, kwargs)
 
@@ -138,7 +143,10 @@ def _run_pdf(parent, project, renderer, cards, d):
     import shoggoth
     from shoggoth import pdf_exporter
     folder = _folder_from(project, d['folder'])
-    size = image_sizes.render_size(_size_spec(d, 'print_ffg'))
+    # the PDF layouts expect the bleed that goes with the cut
+    spec = _size_spec(dict(d, bleed=True), 'print_ffg')
+    spec['bleed_preset'] = image_sizes.default_bleed_preset(spec['trim'])
+    size = image_sizes.render_size(spec)
     output_path = str(_resolve_path(project, d['output_path']))
     back_output_path = str(_resolve_path(project, d['back_output_path'])) if d.get('back_output_path') else None
     cmyk_profile = shoggoth.app.config.get('Shoggoth', 'cmyk_profile') or None
@@ -167,7 +175,7 @@ def _run_pdf(parent, project, renderer, cards, d):
                                format=fmt, cmyk_profile=cmyk_profile)
         return f"{output_path}, {back_output_path}", [output_path, back_output_path]
     if d['flavor'] == 'mbprint':
-        pdf_exporter.create_mbprint_pdf(cards, output_path, folder, size=size, cmyk_profile=cmyk_profile)
+        pdf_exporter.create_mbprint_pdf(cards, output_path, folder, size=size, cmyk_profile=cmyk_profile, format=fmt)
     else:
         pdf_exporter.export(cards, output_path, folder, size=size,
                              format=d['format'], include_backs=d['include_backs'], cmyk_profile=cmyk_profile)

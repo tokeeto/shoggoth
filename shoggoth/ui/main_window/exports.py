@@ -24,17 +24,20 @@ def get_export_size(window):
 
 def _read_export_prefs(window, bleed=None, format=None, quality=None, separate_versions=None, rounded=None):
     """Collect image export options, falling back to preferences for any not given."""
+    from shoggoth import image_sizes
     config = window.config
-    if bleed is None:
-        bleed = config.getboolean('Shoggoth', 'export_bleed', True)
+    spec = image_sizes.export_spec(config)
     if format is None:
-        format = config.get('Shoggoth', 'export_format', 'png')
+        format = spec['format']
     if quality is None:
-        quality = config.getint('Shoggoth', 'export_quality', 95)
+        quality = spec['quality']
     if separate_versions is None:
         separate_versions = config.getboolean('Shoggoth', 'export_separate_versions', False)
     if rounded is None:
         rounded = config.getboolean('Shoggoth', 'export_rounded', False)
+    if bleed is None:
+        # rounded corners make an exact-size card: no bleed around it
+        bleed = image_sizes.has_bleed(spec) and not rounded
     return {
         'size': get_export_size(window),
         'include_backs': config.getboolean('Shoggoth', 'export_include_backs', False),

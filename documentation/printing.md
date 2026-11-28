@@ -16,7 +16,7 @@ Useful options:
 
 - **Render rounded card corners**: prints each card at its exact size with rounded corners, so you just cut along the edges. There's no bleed to trim.
 - **Export text as vector PDF text** (experimental): the card text is printed as real text instead of pixels, so it's crisp at any size, even from low-resolution card images.
-- **Size**: for home printing, **Proof read** (half resolution) looks good and keeps the PDF small. A full campaign at print resolution in PNG can take several minutes and produce a PDF of several gigabytes. At half resolution in JPEG, it takes seconds and makes a few hundred megabytes.
+- **Size**: for home printing, **Proof read** (half resolution) looks good and keeps the PDF small. A full campaign at print resolution in PNG can take several minutes and produce a PDF of several gigabytes. At half resolution in JPEG, it takes seconds and makes a few hundred megabytes. The PDF flavors use JPEG at 95% by default, which prints the same as PNG.
 
 ## Ordering from a print shop
 
@@ -25,7 +25,7 @@ Print shops want every card as a separate page, with **bleed**: an extra margin 
 - **MBPrint**: one card per page at the resolution and format MBPrint expects. Upload the PDF as-is.
 - **Azao**: two PDFs, one with all the fronts and one with all the backs, one card per page, in matching order. Set both output files.
 
-For other shops, check their requirements for card size, bleed and file type. Often an **Images** entry is all you need, with the **Print, MPC format** use (or **Print, FFG format**) and the **Order number** file name format, plus *Separate versions* so every physical copy gets its own file. The **MTG** cut matches the 63.5×88 mm cards most shops print. The **FFG** cut matches official cards exactly.
+For other shops, check their requirements for card size, bleed and file type. Often an **Images** entry is all you need, with the **Print, MPC format** use (or **Print, FFG format**) and the **Order number** file name format, plus *Separate versions* so every physical copy gets its own file. The **MTG** cut matches the 63.5×88 mm cards most shops print. The **FFG** cut matches official cards exactly. If a shop asks for a different bleed, type it into the two **Bleed** fields (left/right, top/bottom, in pixels; a card 1500 px wide has about 23.6 px per millimetre).
 
 ### Color for professional printing
 

@@ -108,16 +108,15 @@ class SettingsManager:
             'show_bleed': True,
             'show_rounded': False,
             'show_regions': False,
-            'preview_resolution': 0,
             'enable_ligatures': True,
             # Appearance
             'color_scheme': 'system',
             'ui_style': 'Fusion',
             # Export settings
-            'export_size': 1,
-            'export_format': 'png',
-            'export_quality': 95,
-            'export_bleed': True,
+            # the default export preset's (image_sizes.DEFAULT_EXPORT_PRESET)
+            'export_format': 'jpeg',
+            'export_quality': 80,
+            'export_bleed': True,   # only read for settings saved before bleed presets
             'export_rounded': False,
             'export_separate_versions': False,
             'export_include_backs': False,
@@ -330,7 +329,8 @@ class SettingsDialog(QDialog):
         # Preview resolution dropdown
         from shoggoth.ui.image_size_widget import ImageSizeSelector
         from shoggoth.image_sizes import PREVIEW_PRESETS
-        self.preview_size = ImageSizeSelector(with_format=False, with_trim=False, presets=PREVIEW_PRESETS)
+        self.preview_size = ImageSizeSelector(with_format=False, with_trim=False, with_bleed=False,
+                                              presets=PREVIEW_PRESETS)
         self.preview_size.setToolTip(tr("HELP_PREVIEW_RESOLUTION"))
         preview_layout.addRow(tr("LABEL_PREVIEW_RESOLUTION"), self.preview_size)
 
@@ -392,15 +392,6 @@ class SettingsDialog(QDialog):
         # Options group
         options_group = QGroupBox(tr("GROUP_EXPORT_OPTIONS"))
         options_layout = QFormLayout()
-
-        # Include bleed checkbox
-        self.export_bleed_checkbox = QCheckBox(tr("OPT_INCLUDE_BLEED"))
-        self.export_bleed_checkbox.setToolTip(
-            tr("HELP_INCLUDE_BLEED")
-        )
-        options_layout.addRow(tr("LABEL_INCLUDE_BLEED"), self.export_bleed_checkbox)
-        self.export_bleed_checkbox.toggled.connect(self.export_size.set_bleed)
-        self.export_size.preset_chosen.connect(self._on_export_preset)
 
         # Rounded corners checkbox
         self.export_rounded_checkbox = QCheckBox(tr("OPT_ROUNDED_CORNERS"))
@@ -600,13 +591,6 @@ class SettingsDialog(QDialog):
             if hasattr(shoggoth.app, 'update_manager'):
                 shoggoth.app.update_manager.check_for_updates_manual()
 
-    def _on_export_preset(self, key):
-        """A preset for a use also says whether it wants bleed."""
-        from shoggoth import image_sizes
-        bleed = image_sizes.PRESETS.get(key, {}).get('bleed')
-        if bleed is not None:
-            self.export_bleed_checkbox.setChecked(bleed)
-    
     def browse_prince_dir(self):
         """Browse for Prince directory"""
         directory = QFileDialog.getExistingDirectory(
@@ -665,10 +649,6 @@ class SettingsDialog(QDialog):
 
         # Export settings
         self.export_size.set_spec(image_sizes.export_spec(self.settings))
-        self.export_bleed_checkbox.setChecked(
-            self.settings.getboolean('Shoggoth', 'export_bleed', True)
-        )
-        self.export_size.set_bleed(self.export_bleed_checkbox.isChecked())
         self.export_rounded_checkbox.setChecked(
             self.settings.getboolean('Shoggoth', 'export_rounded', False)
         )
@@ -697,6 +677,11 @@ class SettingsDialog(QDialog):
 
     def save_settings(self):
         """Save settings and close dialog"""
+        problem = self.export_size.problem()
+        if problem:
+            from PySide6.QtWidgets import QMessageBox
+            QMessageBox.warning(self, tr("Export size"), problem)
+            return
         self.settings.set('Shoggoth', 'prince_cmd', self.prince_cmd_input.text())
         self.settings.set('Shoggoth', 'prince_dir', self.prince_dir_input.text())
         self.settings.set('Shoggoth', 'cmyk_profile', self.cmyk_profile_input.text())
@@ -728,7 +713,6 @@ class SettingsDialog(QDialog):
 
         # Export settings
         image_sizes.save_spec(self.settings, 'export_size', self.export_size.spec())
-        self.settings.set('Shoggoth', 'export_bleed', self.export_bleed_checkbox.isChecked())
         self.settings.set('Shoggoth', 'export_rounded', self.export_rounded_checkbox.isChecked())
         self.settings.set('Shoggoth', 'export_separate_versions', self.export_separate_versions_checkbox.isChecked())
         self.settings.set('Shoggoth', 'export_include_backs', self.export_include_backs_checkbox.isChecked())

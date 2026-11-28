@@ -673,10 +673,22 @@ class CardRenderer:
         """Render one side of a card.
 
         `trim` selects which physical trim size (see TRIM_SIZES).
+
+        `bleed` is px per side: a number renders the canvas with that much
+        bleed; an (x, y) pair -- left/right and top/bottom of a vertical
+        card -- renders the canvas with its own bleed (72 px at full size,
+        which bleed-including templates are drawn for) and cuts exactly x
+        and y around the trimmed card, as far as the canvas reaches
+        (image_sizes.max_bleed).
         """
         for path in side.fallback_files:
             self.notify_file_used(path)  # project-local defaults JSON
         s = width / 1500
+        if isinstance(bleed, (tuple, list)):
+            bleed_x, bleed_y = (int(b) for b in bleed)
+            bleed = round(72 * s)
+        else:
+            bleed_x = bleed_y = bleed
 
         size_px = CARD_SIZES.get(side.get('card_size', 'standard'), CARD_SIZES['standard'])
         width = int(size_px['width'] * s)
@@ -761,11 +773,13 @@ class CardRenderer:
 
         # trim to the true physical card size: center-crop the (possibly
         # oversized) CARD_SIZES canvas down to the requested TRIM_SIZES entry
-        if trim and side.get('card_size', 'standard') == 'standard':
-            target = TRIM_SIZES[trim]
-            target_width = int(target['width'] * s) + bleed * 2
-            target_height = int(target['height'] * s) + bleed * 2
-            if side.get('orientation', 'vertical') == 'horizontal':
+        horizontal = side.get('orientation', 'vertical') == 'horizontal'
+        trimmed = trim and side.get('card_size', 'standard') == 'standard'
+        if trimmed or (bleed_x, bleed_y) != (bleed, bleed):
+            target = TRIM_SIZES[trim] if trimmed else size_px
+            target_width = int(target['width'] * s) + bleed_x * 2
+            target_height = int(target['height'] * s) + bleed_y * 2
+            if horizontal:
                 target_width, target_height = target_height, target_width
             cur_width, cur_height = card_image.size
             target_width = min(target_width, cur_width)
@@ -777,15 +791,18 @@ class CardRenderer:
                 width, height = card_image.size
                 self.rich_text.shift_html_capture(left, top)
 
+        # the bleed left around the card, per image axis
+        edge_x, edge_y = (bleed_y, bleed_x) if horizontal else (bleed_x, bleed_y)
+
         # cut out bleed
         if not include_bleed:
             card_image = card_image.crop((
-                bleed,
-                bleed,
-                card_image.width - bleed,
-                card_image.height - bleed
+                edge_x,
+                edge_y,
+                card_image.width - edge_x,
+                card_image.height - edge_y
             ))
-            self.rich_text.shift_html_capture(bleed, bleed)
+            self.rich_text.shift_html_capture(edge_x, edge_y)
 
         # mark bleed area red
         if include_bleed == 'mark':
@@ -800,11 +817,11 @@ class CardRenderer:
                     (mark_image.width, 0),
                     (0, 0),
                     # inner line
-                    (bleed, bleed),
-                    (mark_image.width - bleed, bleed),
-                    (mark_image.width - bleed, mark_image.height - bleed),
-                    (bleed, mark_image.height - bleed),
-                    (bleed, bleed),
+                    (edge_x, edge_y),
+                    (mark_image.width - edge_x, edge_y),
+                    (mark_image.width - edge_x, mark_image.height - edge_y),
+                    (edge_x, mark_image.height - edge_y),
+                    (edge_x, edge_y),
                 ],
                 fill=(255, 0, 0, 50),
             )

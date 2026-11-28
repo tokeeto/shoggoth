@@ -37,7 +37,6 @@ DEFAULT_SETTINGS = {
         'size': None,
         'filename_format': 'id',
         'rotate': False,
-        'bleed': True,
         'rounded': False,
         'separate_versions': False,
         'include_backs': False,
@@ -46,8 +45,9 @@ DEFAULT_SETTINGS = {
         'flavor': 'pdf',
         'folder': None,
         'size': None,  # image_sizes spec of the rendered images; see default_settings_for()
-        'format': 'png',
-        'quality': 100,
+        # jpeg 95: print shops can't tell it from png, at a fraction of the size
+        'format': 'jpeg',
+        'quality': 95,
         'azao_format': 'jpeg',
         'azao_quality': 95,
         'include_backs': False,

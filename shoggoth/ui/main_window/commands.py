@@ -90,11 +90,6 @@ def _build_settings_commands(window) -> list[Command]:
     ))
 
     commands.append(Command(
-        name=tr("CMD_TOGGLE_EXPORT_BLEED"),
-        category=cat,
-        action=toggle('export_bleed'),
-    ))
-    commands.append(Command(
         name=tr("CMD_TOGGLE_EXPORT_SEPARATE"),
         category=cat,
         action=toggle('export_separate_versions'),
@@ -113,9 +108,6 @@ def _build_settings_commands(window) -> list[Command]:
     def use_preset(key):
         spec = image_sizes.preset_spec(key)
         image_sizes.save_spec(window.config, 'export_size', spec)
-        bleed = image_sizes.PRESETS[key].get('bleed')
-        if bleed is not None:
-            window.config.set('Shoggoth', 'export_bleed', bleed)
         window.config.save()
 
     for key in image_sizes.PRESETS:

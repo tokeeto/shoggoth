@@ -71,10 +71,6 @@ class ImagesEntryWidget(QWidget):
         options_form = QFormLayout(options_group)
         self._rotate = QCheckBox(tr("IMG_EXPORT_ROTATE_OPT"))
         options_form.addRow(tr("IMG_EXPORT_ROTATE_LABEL"), self._rotate)
-        self._bleed = QCheckBox(tr("OPT_INCLUDE_BLEED"))
-        options_form.addRow(tr("LABEL_INCLUDE_BLEED"), self._bleed)
-        self._bleed.toggled.connect(self._size.set_bleed)
-        self._size.preset_chosen.connect(self._on_preset)
         self._rounded = QCheckBox(tr("OPT_ROUNDED_CORNERS"))
         self._rounded.setToolTip(tr("HELP_ROUNDED_CORNERS"))
         options_form.addRow(tr("LABEL_ROUNDED_CORNERS"), self._rounded)
@@ -96,17 +92,9 @@ class ImagesEntryWidget(QWidget):
                 self._filename_combo.setCurrentIndex(i)
                 break
         self._rotate.setChecked(d.get('rotate', False))
-        self._bleed.setChecked(d.get('bleed', True))
-        self._size.set_bleed(self._bleed.isChecked())
         self._rounded.setChecked(d.get('rounded', False))
         self._separate.setChecked(d.get('separate_versions', False))
         self._backs.setChecked(d.get('include_backs', False))
-
-    def _on_preset(self, key):
-        """A preset for a use also says whether it wants bleed."""
-        bleed = image_sizes.PRESETS.get(key, {}).get('bleed')
-        if bleed is not None:
-            self._bleed.setChecked(bleed)
 
     def read(self):
         spec = self._size.spec()
@@ -115,7 +103,6 @@ class ImagesEntryWidget(QWidget):
             'size': spec,
             'filename_format': FILENAME_FORMATS[self._filename_combo.currentIndex()][0],
             'rotate': self._rotate.isChecked(),
-            'bleed': self._bleed.isChecked(),
             'rounded': self._rounded.isChecked(),
             'separate_versions': self._separate.isChecked(),
             'include_backs': self._backs.isChecked(),
@@ -155,15 +142,15 @@ class PdfEntryWidget(QWidget):
         layout.addWidget(self._folder)
         self._export_images_cb.toggled.connect(self._folder.setVisible)
 
-        self._size = ImageSizeSelector(with_format=False)
+        self._size = ImageSizeSelector(with_format=False, with_bleed=False)
         self._size.changed.connect(self._update_format_info)
         layout.addWidget(self._size)
 
         # Format/quality widgets are shared between the 'pdf' and 'azao'
-        # flavors (mbprint is always fixed png/100, no controls shown); each
+        # flavors (mbprint is always fixed jpeg/95, no controls shown); each
         # flavor keeps its own remembered format+quality in
         # `_format_by_flavor`, swapped into these widgets on flavor change.
-        self._format_by_flavor = {'pdf': ('png', 100), 'azao': ('jpeg', 95)}
+        self._format_by_flavor = {'pdf': ('jpeg', 95), 'azao': ('jpeg', 95)}
 
         self._format_frame = QFrame()
         pf_form = QFormLayout(self._format_frame)
@@ -267,7 +254,7 @@ class PdfEntryWidget(QWidget):
 
     def _update_format_info(self):
         w, h = image_sizes.output_size(self._size.spec(), bleed=False)
-        self._info_label.setText(tr("PDF_FORMAT_INFO").format(fmt='PNG', w=w, h=h))
+        self._info_label.setText(tr("PDF_FORMAT_INFO").format(fmt='JPEG', w=w, h=h))
 
     def _default_filename(self, flavor):
         if flavor == 'azao':
@@ -279,7 +266,7 @@ class PdfEntryWidget(QWidget):
         self._scope_selector.set_scope(entry.get('scope') or {})
         d = entry.get('settings', {})
         self._format_by_flavor = {
-            'pdf': (d.get('format', 'png'), d.get('quality', 100)),
+            'pdf': (d.get('format', 'jpeg'), d.get('quality', 95)),
             'azao': (d.get('azao_format', 'jpeg'), d.get('azao_quality', 95)),
         }
         self._format_flavor = None

@@ -56,7 +56,7 @@ class PreviewController(QObject):
     def _preview_size(self):
         from shoggoth import image_sizes
         # the preview dock decides the cut itself
-        return dict(image_sizes.render_size(image_sizes.preview_spec(self.window.config)), trim=self.trim)
+        return image_sizes.preview_render_size(image_sizes.preview_spec(self.window.config), self.trim)
 
     def schedule_update(self):
         """Schedule a debounced background render of the current card"""

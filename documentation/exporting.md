@@ -40,29 +40,30 @@ For a one-off export that you don't want to keep as a setup, use **Export → On
 
 ## Sizes for every use
 
-Wherever you pick an image size (quick exports, export setups, the PDF images and the preview), you can choose a preset for what the images are for, or set your own width:
+Wherever you pick an image size (quick exports, export setups, the PDF images and the preview), you can choose a preset for what the images are for, or set your own width and bleed:
 
 | Use | Size | Format |
 |---|---|---|
 | **Print, FFG format** | Full resolution, cut to official cards, with bleed (1595 × 2221 px) | JPEG 95% |
-| **Print, MPC format** | Full resolution in the slightly wider size most print shops such as MakePlayingCards use, with bleed (1642 × 2221 px) | JPEG 95% |
-| **Proof read** | Half resolution (726 px wide) | JPEG 80% |
+| **Print, MPC format** | Full resolution in the slightly wider size most print shops such as MakePlayingCards use, with bleed (1644 × 2223 px) | JPEG 95% |
+| **Proof read** | Half resolution, without bleed (726 × 1039 px) | JPEG 80% |
 | **Tabletop Simulator** | What the TTS export uses: the full card, without bleed (1500 × 2100 px) | WebP 80% |
-| **Mini** | Quarter resolution (363 px wide), for thumbnails and chat | JPEG 80% |
+| **Mini** | Quarter resolution, without bleed (363 × 519 px), for thumbnails and chat | JPEG 80% |
 | **Photoshop** | The full template canvas with bleed (1644 × 2244 px) | PNG |
 
-The size shown under the choice is what you'll get, bleed included when it's on. The Tabletop Simulator and arkham.build exports always use the sizes those platforms need, whatever you pick here.
+The print presets use JPEG at 95%: in print it looks the same as PNG, and the files are a fraction of the size, which is what print shops recommend. The size shown under the choice is what you'll get, bleed included. The Tabletop Simulator and arkham.build exports always use the sizes those platforms need, whatever you pick here.
 
 ## Image options
 
 | Option                 | What it does                                                                                                                                                                                                                                          |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Destination folder** | Where the files go. Relative paths are relative to the project folder.                                                                                                                                                                                |
-| **Use**                | A preset for a common use, which fills in the size, format and quality below (see [Sizes for every use](#sizes-for-every-use)). Change any of them and it becomes **Custom**. |
+| **Use**                | A preset for a common use, which fills in the size, bleed, format and quality below (see [Sizes for every use](#sizes-for-every-use)). Change any of them and it becomes **Custom**. |
 | **Width**              | The width of the cut card in pixels, without bleed; the height follows. Next to it, the **cut**: **FFG** (the official card size, 61.5×88 mm), **MTG** (63.5×88 mm, which most print shops use) or the **full template canvas**. |
 | **Format**             | **PNG** is lossless, with the best quality and the biggest files. **JPEG** gives small files, and 90–95% quality looks great. **WebP** is small and lossless at 100%, but not every program opens it.                                                 |
-| **Bleed**              | Adds the extra margin around the card that print shops cut off. Turn it on for printing, off for screens.                                                                                                                                             |
-| **Rounded corners**    | Cuts the corners round, like a real card. Only applies without bleed.                                                                                                                                                                                 |
+| **Bleed**              | The extra margin of art around the card that print shops cut off, in pixels: left and right, then top and bottom. Type your own numbers, or pick a **Bleed preset**. |
+| **Bleed preset**       | **FFG** (3 mm, what Fantasy Flight's printer uses), **MPC** (what MakePlayingCards and most print shops ask for), **Full** (all the bleed the card template has; the same as MPC) or **None** (for screens). The pixels follow the width. A card only has so much art around it: if you ask for more bleed than that, Shoggoth says how much fits and won't export until you lower it or pick a wider cut. |
+| **Rounded corners**    | Cuts the corners round, like a real card. The card is then exported without bleed.                                                                                                                                                                   |
 | **Include backs**      | Exports every card's back. Without it, the shared player and encounter backs are exported only once.                                                                                                                                                  |
 | **Separate versions**  | Exports one image per copy. A treachery with 3 copies becomes three files numbered `4/20`, `5/20` and `6/20`, instead of one file numbered `4-6/20`. Use it for print-and-play and anything that needs every physical card.                           |
 | **Rotate**             | Turns horizontal cards (acts, agendas, some investigators) upright, which makes print layouts simpler. Leave it off for digital use.                                                                                                                  |
@@ -83,7 +84,7 @@ The **arkham.build** entry can upload its images and data to the Library of Cela
 
 ## Default settings
 
-**File → Settings → Export** sets the size, format, quality and options for quick exports. The command palette has toggles for the most common ones ("Toggle: Export Bleed", "Set Export Size: Print, FFG format" and the other presets).
+**File → Settings → Export** sets the size, format, quality and options for quick exports. The command palette has toggles for the most common ones ("Toggle: Export Separate Versions", "Set Export Size: Print, FFG format" and the other presets).
 
 ---
 
