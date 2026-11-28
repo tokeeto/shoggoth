@@ -22,6 +22,8 @@ logger = logging.getLogger('shoggoth')
 
 card_value_pattern = re.compile(r'(<:(.*?) (.+?)>)')
 _ILLUS_LRU_MAXSIZE = 24
+# Finished (masked/shaped/rotated) illustration layers; up to card size each.
+_ILLUS_LAYER_LRU_MAXSIZE = 8
 # "Natural" pixel size of a PDF page (page points are 1/72"). Only fixes what
 # illustration_scale=1.0 means for PDFs; actual rasterization is done at the
 # requested output size, so PDFs stay vector-sharp at any scale.
@@ -208,6 +210,8 @@ class CardRenderer:
         self.card_wo_illus_cache = {}
         self._illus_dims_cache = {}      # path → _ImgDims; cheap, never evicted
         self._illus_resized_lru = OrderedDict()  # (path, size) → PIL Image; bounded LRU
+        self._illus_layer_lru = OrderedDict()    # render inputs → (layer, pos, files); see render_illustration
+        self._illus_layer_lock = threading.Lock()  # preview and thumbnail threads share it
         self._file_tracking = threading.local()  # per-thread sink, see track_files()
         self.translations = {}
         self.locale = locale
@@ -387,11 +391,15 @@ class CardRenderer:
         self.cache = {}
         self.resized_cache = {}
         self.card_wo_illus_cache = {}
+        with self._illus_layer_lock:
+            self._illus_layer_lru.clear()
 
     def clear_illustration_caches(self):
         """Drop cached illustration pixels so edited image files are re-read from disk."""
         self._illus_dims_cache.clear()
         self._illus_resized_lru.clear()
+        with self._illus_layer_lock:
+            self._illus_layer_lru.clear()
 
     def invalidate_cache(self, path=None):
         """Invalidate cached images.
@@ -425,6 +433,10 @@ class CardRenderer:
                       self._illus_dims_cache, self._illus_resized_lru):
             for cache_key in [k for k in cache if stale(k)]:
                 del cache[cache_key]
+        with self._illus_layer_lock:
+            for cache_key, (_, _, used_files) in list(self._illus_layer_lru.items()):
+                if any(path_key(f) in keys for f in used_files):
+                    del self._illus_layer_lru[cache_key]
         self.card_wo_illus_cache = {}
         self.rich_text.invalidate_files(keys)
 
@@ -1238,28 +1250,15 @@ class CardRenderer:
         if not illustration_path:
             return
 
-        illustration = self.get_illustration_cached(illustration_path)
+        dims = self.get_illustration_cached(illustration_path)
         region = Region(side.get('illustration_region'), s)
         # Calculate scaling
         illustration_scale = float(side.get('illustration_scale', 0)) * s
         if not illustration_scale:
-            illustration_scale = region.height / illustration.height
-            illustration_scale = max(illustration_scale, region.width / illustration.width)
-
-        # Resize illustration
-        new_width = int(illustration.width * illustration_scale)
-        new_height = int(illustration.height * illustration_scale)
-        illustration = self.get_illustration_resized_cached(illustration_path, (new_width, new_height))
-
-        if side.get('illustration_mirror', False):
-            illustration = ImageOps.mirror(illustration)
-
-        if side.get('illustration_greyscale', False):
-            illustration = illustration.convert('LA').convert('RGBA')
-
-        rotation = side.get('illustration_rotation', 0)
-        if rotation:
-            illustration = illustration.rotate(float(rotation), expand=True)
+            illustration_scale = region.height / dims.height
+            illustration_scale = max(illustration_scale, region.width / dims.width)
+        new_width = int(dims.width * illustration_scale)
+        new_height = int(dims.height * illustration_scale)
 
         # Apply panning
         if side.get('illustration_pan_x', None) is None:
@@ -1272,16 +1271,98 @@ class CardRenderer:
         else:
             pan_y = int(side.get('illustration_pan_y', 0) * s)
 
+        mirror = bool(side.get('illustration_mirror', False))
+        greyscale = bool(side.get('illustration_greyscale', False))
+        rotation = float(side.get('illustration_rotation', 0) or 0)
+
         # Masks (mainly intended for investigator fronts)
         mask_mode = side.get('mask_template', None)
-        if mask_mode == 'simple' or mask_mode is True:
-            temp = Image.new('RGBA', card_image.size, (0,0,0,0))
-            filter = self.get_resized_cached(overlay_dir/'investigator_filter_1.png', card_image.size)
-            temp.paste(illustration, (pan_x, pan_y))
-            temp2 = Image.new('RGBA', card_image.size, (0,0,0,0))
-            temp2.paste(temp, (0, 0), filter)
-            card_image.paste(temp2, (0, 0), temp2)
+        if mask_mode is True:
+            mask_mode = 'simple'
+        if not isinstance(mask_mode, str):
+            mask_mode = None
+
+        shape_path = None
+        shape_value = side.get('illustration_shape', None) if mask_mode not in ('simple', 'none', 'se') else None
+        if shape_value:
+            shape_path = Path(shape_value)
+            if not shape_path.is_absolute():
+                shape_path = side.card.project.find_file(shape_path)
+        allow_overflow = bool(side.get('illustration_shape_overflow', False))
+        fade_mode = side.get('illustration_fade_mode', None) or FADE_FLAT
+
+        icon_class = side.get_class() if side.get('illustration_class_icon', False) else None
+
+        plain = (not mirror and not greyscale and not rotation and mask_mode not in ('simple', 'se')
+                 and not shape_path and icon_class is None)
+        if plain:
+            # Nothing to compute: the resized illustration is already cached
+            illustration = self.get_illustration_resized_cached(illustration_path, (new_width, new_height))
+            card_image.paste(illustration, (pan_x, pan_y),
+                             illustration if illustration.has_transparency_data else None)
             return
+
+        # Masking, shapes, fades and rotation are slow, and nothing about the
+        # result depends on the rest of the card: cache the finished layer so
+        # unrelated edits (text, stats, ...) reuse it.
+        key = (path_key(illustration_path), new_width, new_height, pan_x, pan_y,
+               (region.x, region.y, region.width, region.height), card_image.size,
+               mirror, greyscale, rotation, mask_mode,
+               path_key(shape_path) if shape_path else None, allow_overflow, str(fade_mode), icon_class)
+        with self._illus_layer_lock:
+            cached = self._illus_layer_lru.get(key)
+            if cached is not None:
+                self._illus_layer_lru.move_to_end(key)
+        if cached is not None:
+            layer, pos, used_files = cached
+            for path in used_files:
+                self.notify_file_used(path)
+        else:
+            used_files = []
+
+            def note(path):
+                used_files.append(path)
+                return path
+
+            with perf.span('Build illustration layer (masks)'):
+                layer, pos = self._build_illustration_layer(
+                    card_image.size, note(illustration_path), (new_width, new_height), (pan_x, pan_y),
+                    region, mirror, greyscale, rotation, mask_mode,
+                    note(shape_path) if shape_path else None, allow_overflow, fade_mode,
+                    icon_class, note)
+            with self._illus_layer_lock:
+                self._illus_layer_lru[key] = (layer, pos, tuple(used_files))
+                while len(self._illus_layer_lru) > _ILLUS_LAYER_LRU_MAXSIZE:
+                    self._illus_layer_lru.popitem(last=False)
+
+        # Position and paste
+        card_image.paste(layer, pos, layer if layer.has_transparency_data else None)
+
+    def _build_illustration_layer(self, card_size, illustration_path, size, pan, region,
+                                  mirror, greyscale, rotation, mask_mode, shape_path,
+                                  allow_overflow, fade_mode, icon_class, note):
+        """The illustration with all its processing applied, and where to
+        paste it. Every file read must go through `note` (cache invalidation
+        and file tracking on cache hits depend on it)."""
+        pan_x, pan_y = pan
+        illustration = self.get_illustration_resized_cached(illustration_path, size)
+
+        if mirror:
+            illustration = ImageOps.mirror(illustration)
+
+        if greyscale:
+            illustration = illustration.convert('LA').convert('RGBA')
+
+        if rotation:
+            illustration = illustration.rotate(rotation, expand=True)
+
+        if mask_mode == 'simple':
+            temp = Image.new('RGBA', card_size, (0,0,0,0))
+            filter = self.get_resized_cached(note(overlay_dir/'investigator_filter_1.png'), card_size)
+            temp.paste(illustration, (pan_x, pan_y))
+            temp2 = Image.new('RGBA', card_size, (0,0,0,0))
+            temp2.paste(temp, (0, 0), filter)
+            return temp2, (0, 0)
 
         if mask_mode == 'se':
             # Strange Eons style: the art is cut to its region, with a short
@@ -1291,32 +1372,26 @@ class CardRenderer:
             pan_x, pan_y = region.x, region.y
 
         shape = None
-        shape_value = side.get('illustration_shape', None) if mask_mode not in ('none', 'se') else None
-        if shape_value:
-            shape_path = Path(shape_value)
-            if not shape_path.is_absolute():
-                shape_path = side.card.project.find_file(shape_path)
-            if shape_path:
-                shape = self.get_illustration_resized_cached(shape_path, (new_width, new_height))
-                if side.get('illustration_mirror', False):
-                    shape = ImageOps.mirror(shape)
-                if rotation:
-                    shape = shape.rotate(float(rotation))
-                illustration = apply_shape_mask(
-                    illustration, shape,
-                    region.x - pan_x, region.y - pan_y, region.width, region.height,
-                    allow_overflow=side.get('illustration_shape_overflow', False),
-                    fade_mode=side.get('illustration_fade_mode', None) or FADE_FLAT,
-                )
+        if shape_path:
+            shape = self.get_illustration_resized_cached(shape_path, size)
+            if mirror:
+                shape = ImageOps.mirror(shape)
+            if rotation:
+                shape = shape.rotate(rotation)
+            illustration = apply_shape_mask(
+                illustration, shape,
+                region.x - pan_x, region.y - pan_y, region.width, region.height,
+                allow_overflow=allow_overflow,
+                fade_mode=fade_mode,
+            )
 
         # Apply class icon
-        if side.get('illustration_class_icon', False):
-            card_class = side.get_class()
-            icon_path = asset_dir / 'set_icons' / f'{card_class}.svg'
+        if icon_class is not None:
+            icon_path = asset_dir / 'set_icons' / f'{icon_class}.svg'
             if icon_path.exists():
                 icon_width = max(1, int(region.width * 0.8))
-                icon = self.get_resized_cached(icon_path, (icon_width, icon_width * 100))
-                icon = tint_icon(icon, card_class)
+                icon = self.get_resized_cached(note(icon_path), (icon_width, icon_width * 100))
+                icon = tint_icon(icon, icon_class)
 
                 icon_layer = Image.new('RGBA', illustration.size, (0, 0, 0, 0))
                 icon_x = (region.x - pan_x) + (region.width - icon.width) // 2
@@ -1331,12 +1406,7 @@ class CardRenderer:
 
                 illustration = Image.alpha_composite(illustration.convert('RGBA'), icon_layer)
 
-        # Position and paste
-        card_image.paste(
-            illustration,
-            (pan_x, pan_y),
-            illustration if illustration.has_transparency_data else None
-        )
+        return illustration, (pan_x, pan_y)
 
     def render_level(self, card_image, side, s: float = 1.0):
         """Render the card level"""
