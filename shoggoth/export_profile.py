@@ -31,12 +31,12 @@ USES_SCOPE = {
 DEFAULT_SETTINGS = {
     'images': {
         'folder': None,
-        'size_label': None,
-        'format': 'png',
-        'quality': 95,
+        # image_sizes spec (size, format, quality); None: filled in by
+        # default_settings_for, or read from an older entry's
+        # size_label/format/quality (image_sizes.spec_from_settings)
+        'size': None,
         'filename_format': 'id',
         'rotate': False,
-        'bleed': True,
         'rounded': False,
         'separate_versions': False,
         'include_backs': False,
@@ -44,9 +44,10 @@ DEFAULT_SETTINGS = {
     'pdf': {
         'flavor': 'pdf',
         'folder': None,
-        'size_label': None,  # resolved to EXPORT_SIZES[0][0] (FFG 100%) lazily, see default_settings_for()
-        'format': 'png',
-        'quality': 100,
+        'size': None,  # image_sizes spec of the rendered images; see default_settings_for()
+        # jpeg 95: print shops can't tell it from png, at a fraction of the size
+        'format': 'jpeg',
+        'quality': 95,
         'azao_format': 'jpeg',
         'azao_quality': 95,
         'include_backs': False,
@@ -84,9 +85,9 @@ DEFAULT_SETTINGS = {
 def default_settings_for(kind):
     """A fresh, independent settings dict for one entry kind."""
     settings = dict(DEFAULT_SETTINGS[kind])
-    if kind == 'pdf' and settings['size_label'] is None:
-        from shoggoth.settings import EXPORT_SIZES
-        settings['size_label'] = EXPORT_SIZES[0][0]  # FFG 100% (1453x2079, with bleed)
+    if kind in ('images', 'pdf') and settings['size'] is None:
+        from shoggoth import image_sizes
+        settings['size'] = image_sizes.preset_spec('print_ffg' if kind == 'pdf' else image_sizes.DEFAULT_EXPORT_PRESET)
     return settings
 
 

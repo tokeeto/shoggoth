@@ -140,7 +140,7 @@ _CARD_PAGE_HEAD = f"""
     """
 
 
-def _mbprint_html(cards, folder, size):
+def _mbprint_html(cards, folder, size, format='jpeg'):
     """ Simple document template for mbprint output """
     yield _CARD_PAGE_HEAD
     yield _size_css(cards)
@@ -150,12 +150,12 @@ def _mbprint_html(cards, folder, size):
     for card in cards:
         w_mm, h_mm = _card_mm(card)
         if not card.has_versions:
-            paths = CardRenderer.expected_export_paths(card, folder, size, format='png', include_backs=False)
+            paths = CardRenderer.expected_export_paths(card, folder, size, format=format, include_backs=False)
             for _ in range(card.amount):
                 for path in paths:
                     yield _card_page(path, w_mm, h_mm)
         else:
-            for path in CardRenderer.expected_export_paths(card, folder, size, format='png', include_backs=False):
+            for path in CardRenderer.expected_export_paths(card, folder, size, format=format, include_backs=False):
                 yield _card_page(path, w_mm, h_mm)
     yield "</body>"
 
@@ -282,7 +282,7 @@ def export(cards, target_file, image_folder, size=None, format='png', include_ba
     print(f"PDF time: {time()-start_time}")
 
 
-def create_mbprint_pdf(cards, target_file, image_folder, size=None, cmyk_profile=None):
+def create_mbprint_pdf(cards, target_file, image_folder, size=None, cmyk_profile=None, format='jpeg'):
     prince_cmd, prince_cwd = _resolve_prince()
     if prince_cmd is None:
         raise Exception("can't export without prince")
@@ -298,7 +298,7 @@ def create_mbprint_pdf(cards, target_file, image_folder, size=None, cmyk_profile
 
     start_time = time()
     with open(temp_file, 'w', encoding='utf-8') as html_file:
-        for txt in _mbprint_html(cards, image_folder, size):
+        for txt in _mbprint_html(cards, image_folder, size, format):
             html_file.write(txt)
     print(f"MBPrint html time: {time()-start_time}")
 

@@ -7,7 +7,6 @@ import threading
 from PySide6.QtCore import QObject, QTimer, Signal, Slot
 
 from shoggoth.i18n import tr
-from shoggoth.settings import EXPORT_SIZES
 
 
 class PreviewController(QObject):
@@ -55,10 +54,9 @@ class PreviewController(QObject):
         return card
 
     def _preview_size(self):
-        idx = self.window.config.getint('Shoggoth', 'preview_resolution', 0)
-        if not (0 <= idx < len(EXPORT_SIZES)):
-            idx = 0
-        return dict(EXPORT_SIZES[idx][1], trim=self.trim)
+        from shoggoth import image_sizes
+        # the preview dock decides the cut itself
+        return image_sizes.preview_render_size(image_sizes.preview_spec(self.window.config), self.trim)
 
     def schedule_update(self):
         """Schedule a debounced background render of the current card"""

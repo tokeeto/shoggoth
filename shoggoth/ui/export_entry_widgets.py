@@ -18,7 +18,8 @@ from PySide6.QtWidgets import (
 import shoggoth
 from shoggoth.files import default_export_folder, safe_filename
 from shoggoth.i18n import tr
-from shoggoth.settings import EXPORT_SIZES
+from shoggoth import image_sizes
+from shoggoth.ui.image_size_widget import ImageSizeSelector
 from shoggoth.ui.export_widgets import FilePicker, FolderPicker, ProfileScopeSelector
 
 FILENAME_FORMATS = [
@@ -35,19 +36,6 @@ PDF_FLAVORS = [
 ]
 
 
-def _resolve_size(label):
-    for lbl, size in EXPORT_SIZES:
-        if lbl == label:
-            return size
-    return EXPORT_SIZES[1][1]
-
-
-def _size_combo_index(combo, label):
-    if label:
-        idx = combo.findText(label)
-        if idx >= 0:
-            return idx
-    return 1 if combo.count() > 1 else 0
 
 
 class ImagesEntryWidget(QWidget):
@@ -66,21 +54,9 @@ class ImagesEntryWidget(QWidget):
         form = QFormLayout(format_group)
         form.setRowWrapPolicy(QFormLayout.DontWrapRows)
 
-        self._size_combo = QComboBox()
-        self._size_combo.addItems([label for label, _ in EXPORT_SIZES])
-        form.addRow(tr("LABEL_EXPORT_SIZE"), self._size_combo)
-
-        self._format_combo = QComboBox()
-        self._format_combo.addItems(['png', 'jpeg', 'webp'])
-        self._format_combo.currentTextChanged.connect(
-            lambda fmt: self._quality_spin.setEnabled(fmt in ('jpeg', 'webp'))
-        )
-        form.addRow(tr("LABEL_FORMAT"), self._format_combo)
-
-        self._quality_spin = QSpinBox()
-        self._quality_spin.setRange(1, 100)
-        self._quality_spin.setSuffix("%")
-        form.addRow(tr("LABEL_QUALITY"), self._quality_spin)
+        # size, format and quality: a preset for a use, or custom values
+        self._size = ImageSizeSelector(with_format=True)
+        form.addRow(self._size)
         layout.addWidget(format_group)
 
         naming_group = QGroupBox(tr("IMG_EXPORT_NAMING_LABEL"))
@@ -95,8 +71,6 @@ class ImagesEntryWidget(QWidget):
         options_form = QFormLayout(options_group)
         self._rotate = QCheckBox(tr("IMG_EXPORT_ROTATE_OPT"))
         options_form.addRow(tr("IMG_EXPORT_ROTATE_LABEL"), self._rotate)
-        self._bleed = QCheckBox(tr("OPT_INCLUDE_BLEED"))
-        options_form.addRow(tr("LABEL_INCLUDE_BLEED"), self._bleed)
         self._rounded = QCheckBox(tr("OPT_ROUNDED_CORNERS"))
         self._rounded.setToolTip(tr("HELP_ROUNDED_CORNERS"))
         options_form.addRow(tr("LABEL_ROUNDED_CORNERS"), self._rounded)
@@ -112,28 +86,23 @@ class ImagesEntryWidget(QWidget):
         self._scope_selector.set_scope(entry.get('scope') or {})
         d = entry.get('settings', {})
         self._folder.set_folder(d.get('folder'))
-        self._size_combo.setCurrentIndex(_size_combo_index(self._size_combo, d.get('size_label')))
-        self._format_combo.setCurrentText(d.get('format', 'png'))
-        self._quality_spin.setValue(d.get('quality', 95))
+        self._size.set_spec(image_sizes.spec_from_settings(d))
         for i, (key, _) in enumerate(FILENAME_FORMATS):
             if key == d.get('filename_format', 'id'):
                 self._filename_combo.setCurrentIndex(i)
                 break
         self._rotate.setChecked(d.get('rotate', False))
-        self._bleed.setChecked(d.get('bleed', True))
         self._rounded.setChecked(d.get('rounded', False))
         self._separate.setChecked(d.get('separate_versions', False))
         self._backs.setChecked(d.get('include_backs', False))
 
     def read(self):
+        spec = self._size.spec()
         settings = {
             'folder': self._folder.folder_setting(),
-            'size_label': self._size_combo.currentText(),
-            'format': self._format_combo.currentText(),
-            'quality': self._quality_spin.value(),
+            'size': spec,
             'filename_format': FILENAME_FORMATS[self._filename_combo.currentIndex()][0],
             'rotate': self._rotate.isChecked(),
-            'bleed': self._bleed.isChecked(),
             'rounded': self._rounded.isChecked(),
             'separate_versions': self._separate.isChecked(),
             'include_backs': self._backs.isChecked(),
@@ -173,18 +142,15 @@ class PdfEntryWidget(QWidget):
         layout.addWidget(self._folder)
         self._export_images_cb.toggled.connect(self._folder.setVisible)
 
-        size_form = QFormLayout()
-        self._size_combo = QComboBox()
-        self._size_combo.addItems([label for label, _ in EXPORT_SIZES])
-        self._size_combo.currentIndexChanged.connect(self._update_format_info)
-        size_form.addRow(tr("LABEL_EXPORT_SIZE"), self._size_combo)
-        layout.addLayout(size_form)
+        self._size = ImageSizeSelector(with_format=False, with_bleed=False)
+        self._size.changed.connect(self._update_format_info)
+        layout.addWidget(self._size)
 
         # Format/quality widgets are shared between the 'pdf' and 'azao'
-        # flavors (mbprint is always fixed png/100, no controls shown); each
+        # flavors (mbprint is always fixed jpeg/95, no controls shown); each
         # flavor keeps its own remembered format+quality in
         # `_format_by_flavor`, swapped into these widgets on flavor change.
-        self._format_by_flavor = {'pdf': ('png', 100), 'azao': ('jpeg', 95)}
+        self._format_by_flavor = {'pdf': ('jpeg', 95), 'azao': ('jpeg', 95)}
 
         self._format_frame = QFrame()
         pf_form = QFormLayout(self._format_frame)
@@ -287,10 +253,8 @@ class PdfEntryWidget(QWidget):
             self._quality_spin.setValue(quality)
 
     def _update_format_info(self):
-        from shoggoth.renderer import trim_dimensions
-        size = _resolve_size(self._size_combo.currentText())
-        w, h = trim_dimensions(size)
-        self._info_label.setText(tr("PDF_FORMAT_INFO").format(fmt='PNG', w=w, h=h))
+        w, h = image_sizes.output_size(self._size.spec(), bleed=False)
+        self._info_label.setText(tr("PDF_FORMAT_INFO").format(fmt='JPEG', w=w, h=h))
 
     def _default_filename(self, flavor):
         if flavor == 'azao':
@@ -302,7 +266,7 @@ class PdfEntryWidget(QWidget):
         self._scope_selector.set_scope(entry.get('scope') or {})
         d = entry.get('settings', {})
         self._format_by_flavor = {
-            'pdf': (d.get('format', 'png'), d.get('quality', 100)),
+            'pdf': (d.get('format', 'jpeg'), d.get('quality', 95)),
             'azao': (d.get('azao_format', 'jpeg'), d.get('azao_quality', 95)),
         }
         self._format_flavor = None
@@ -312,7 +276,8 @@ class PdfEntryWidget(QWidget):
                 break
         self._export_images_cb.setChecked(d.get('export_images', True))
         self._folder.set_folder(d.get('folder'))
-        self._size_combo.setCurrentIndex(_size_combo_index(self._size_combo, d.get('size_label')))
+        self._size.set_spec(image_sizes.spec_from_settings(d, 'print_ffg'))
+        self._update_format_info()
         self._backs.setChecked(d.get('include_backs', False))
         self._rounded.setChecked(d.get('rounded', False))
         self._vector_text.setChecked(d.get('vector_text', True))
@@ -335,7 +300,7 @@ class PdfEntryWidget(QWidget):
             'flavor': flavor,
             'folder': self._folder.folder_setting(),
             'export_images': self._export_images_cb.isChecked(),
-            'size_label': self._size_combo.currentText(),
+            'size': self._size.spec(),
             'format': pdf_format,
             'quality': pdf_quality,
             'azao_format': azao_format,
