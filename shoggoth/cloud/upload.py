@@ -11,7 +11,7 @@ import shutil
 from pathlib import Path
 from uuid import uuid4
 
-from shoggoth import files
+from shoggoth import files, url_images
 from shoggoth.guide_file import SUFFIX as GUIDE_SUFFIX
 
 # Card face fields that can point at a user-supplied file
@@ -44,6 +44,8 @@ def relocate_resources(project, dest_dir: Path) -> dict:
     def relocate(value):
         if not isinstance(value, str) or not value:
             return value
+        if url_images.is_url(value):
+            return value    # an image address works from anywhere: keep it
         resolved = project.find_file(value)
         if resolved is None or not resolved.is_file() or _inside(resolved, files.asset_dir):
             return value

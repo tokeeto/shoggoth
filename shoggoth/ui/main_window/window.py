@@ -49,6 +49,8 @@ class ShoggothMainWindow(QMainWindow):
 
     # Signal for file changes (emitted from background thread, handled on main thread)
     file_changed_signal = Signal(object)  # set of changed paths
+    # An image given by URL finished downloading (from a background thread)
+    url_image_downloaded = Signal(str)
 
     def __init__(self):
         super().__init__()
@@ -93,6 +95,12 @@ class ShoggothMainWindow(QMainWindow):
 
         # Connect file change signal to handler (for thread-safe UI updates)
         self.file_changed_signal.connect(self._handle_file_changed)
+
+        # Images given by URL: never wait for a download on the UI thread
+        from shoggoth import url_images
+        url_images.defer_on_main_thread = True
+        url_images.on_downloaded = self.url_image_downloaded.emit
+        self.url_image_downloaded.connect(self._handle_url_image_downloaded)
 
         # Initialize update manager (before setup_ui so menu can reference it)
         from shoggoth.ui.updater_ui import UpdateManager
@@ -556,6 +564,28 @@ class ShoggothMainWindow(QMainWindow):
             # (the tree holds Card objects with their fallback already built)
             invalidate_defaults()
         self.preview.rerender_now()  # no-op for the dock without a card; pinned windows too
+
+    @Slot(str)
+    def _handle_url_image_downloaded(self, url):
+        """A URL image arrived: show it in the preview and the tree's icons."""
+        from shoggoth import url_images
+        path = url_images.cached_file(url)
+        if path is not None:
+            self.card_renderer.invalidate_files([path])
+            self.preview.invalidate_files([path])
+        self.preview.rerender_now()
+        if getattr(self, 'file_browser', None) is not None:
+            self.file_browser.refresh()
+
+    def refresh_url_image(self, value):
+        """The user set an image field to a URL: download it afresh (it may
+        have changed since it was cached) and drop what was drawn from it."""
+        from shoggoth import url_images
+        old = url_images.cached_file_if_present(value)
+        url_images.refresh(value)
+        if old is not None:
+            self.card_renderer.invalidate_files([old])
+            self.preview.invalidate_files([old])
 
     def _check_for_updates_startup(self):
         """Check for updates after startup (deferred to avoid blocking)"""

@@ -39,6 +39,7 @@ import os
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
+from shoggoth import url_images
 from shoggoth.card import Card
 from shoggoth.project import Project, _fingerprint
 from shoggoth.project_writer import Writer
@@ -404,6 +405,8 @@ class ModificationProject(Project):
     def find_file(self, path):
         """Files next to the modification win (e.g. replacement art), then
         the parent's own resolution."""
+        if url_images.is_url(path):
+            return url_images.cached_file(path)
         path = Path(path)
         if not path.is_absolute() and (self.folder / path).exists():
             return (self.folder / path).resolve()

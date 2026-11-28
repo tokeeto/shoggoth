@@ -12,6 +12,16 @@ Fill in **Artist** to credit the illustrator on the card.
 
 > **Paths and portability.** **Browse** stores the full path to the image, which only works on your computer. That's fine while you work. Before you move the project or send it to someone, run **File → Gather images and update**. It copies every image into a folder next to the project and switches the cards to *relative* paths, which work anywhere. You can also type a relative path yourself, like `art/lurker.png`, which Shoggoth looks up next to the project file. See [Sharing your project](sharing.md).
 
+## Art from the web
+
+Instead of a file, any image field — the illustration, a mask, an icon, an `<image src="...">` in the text — can hold a web address starting with `http://` or `https://`. Paste it into the field.
+
+Shoggoth downloads the image the first time it needs it and keeps a copy on your computer. From then on it uses that copy, also when you open the project again later, so it works offline and isn't slowed down by the internet. Whenever you change the address in the field, Shoggoth downloads the image afresh. So if the image on the website has changed, edit the address (delete its last character and type it again, say) to pick up the new version.
+
+While an image is still downloading the card is shown without it; the preview updates as soon as it arrives. If an address can't be downloaded, the card is drawn without that image, and Shoggoth tries again after a minute.
+
+Publishing to the cloud keeps the addresses as they are. The downloaded copies are kept in Shoggoth's own data folder, not next to the project.
+
 ## Framing the art
 
 By default, Shoggoth scales the image to fill the art area and centers it. To frame it yourself:
