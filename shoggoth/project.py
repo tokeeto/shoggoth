@@ -991,11 +991,11 @@ class Project:
             Also updates all used paths to point to the new images using a relative path.
         """
         import shutil
-        import os
 
         image_paths = {}  # old path string -> new relative path string
-        output_folder = self.folder / f'{self.name} images'
+        output_folder = (self.folder / f'{self.name} images').resolve()
         output_folder.mkdir(exist_ok=True)
+        project_folder = self.folder.resolve()
 
         def copy_image(path_str):
             if not path_str:
@@ -1007,55 +1007,46 @@ class Project:
             if not resolved:
                 return path_str
 
-            try:
-                resolved.relative_to(output_folder)
-                image_paths[path_str] = str(resolved.relative_to(self.folder))
+            if resolved.is_relative_to(output_folder):
+                # already gathered: just make the path relative
+                image_paths[path_str] = resolved.relative_to(project_folder).as_posix()
                 return image_paths[path_str]
-            except ValueError:
-                pass
 
             dest_path = output_folder / resolved.name
             counter = 1
-            while dest_path.exists() and dest_path.resolve() != resolved:
+            while dest_path.exists() and not dest_path.samefile(resolved):
                 dest_path = output_folder / f'{resolved.stem}_{counter}{resolved.suffix}'
                 counter += 1
 
             if not dest_path.exists():
                 shutil.copy2(resolved, dest_path)
 
-            image_paths[path_str] = str(dest_path.relative_to(self.folder))
+            image_paths[path_str] = dest_path.relative_to(project_folder).as_posix()
             return image_paths[path_str]
 
         if self.icon:
-            if update:
-                self.data['icon'] = copy_image(self.icon)
-            else:
-                copy_image(self.icon)
+            new_path = copy_image(self.icon)
+            if update and new_path != self.icon:
+                self.icon = new_path
 
         for encounter_set in self.encounter_sets:
             if encounter_set.icon:
-                if update:
-                    encounter_set.data['icon'] = copy_image(encounter_set.icon)
-                else:
-                    copy_image(encounter_set.icon)
+                new_path = copy_image(encounter_set.icon)
+                if update and new_path != encounter_set.icon:
+                    encounter_set.icon = new_path
+                    encounter_set.dirty = True
 
         for card in self.cards:
             for side in (card.front, card.back):
+                if side is None:
+                    continue
                 for key in ('illustration', 'image1', 'image2', 'image3', 'image4', 'image5'):
                     image = side.data.get(key)
-                    if image:
-                        # check for things already in the subfolder
-                        path = os.path.realpath(image)
-                        relative = os.path.relpath(path, output_folder)
-
-                        if relative.startswith(os.pardir):
-                            # already inside the folder
-                            continue
-
-                        if update:
-                            side.data[key] = copy_image(image)
-                        else:
-                            copy_image(image)
+                    if not image:
+                        continue
+                    new_path = copy_image(image)
+                    if update and new_path != image:
+                        side.set(key, new_path)  # marks the card dirty
 
     @staticmethod
     def new(name, code, icon):

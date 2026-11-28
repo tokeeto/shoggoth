@@ -8,7 +8,7 @@ There are three ways to share: **send the files**, **work on the project togethe
 
 A project is one `.json` file. Your art is **not** inside it. The project only stores the path to each image. To send someone a project that works on their computer:
 
-1. Run **File → Gather images and update**. It copies the project's images (illustrations, extra card images, encounter set icons and the project icon) into a `<project name> images` folder next to the project file, and changes the project to use those copies through relative paths.
+1. Run **File → Gather images and update**. It copies the project's images (illustrations, extra card images, encounter set icons and the project icon) into a `<project name> images` folder next to the project file, and changes the project to use those copies through relative paths. Save the project afterwards (**File → Save**) to keep the new paths.
 2. Zip the project's folder and send it.
 
 The recipient unzips it and opens the `.json` file with **File → Open Project**. Everything is found, because it's all relative to the project file.

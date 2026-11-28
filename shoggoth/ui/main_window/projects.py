@@ -455,6 +455,10 @@ def gather_images(window, update=False):
 
     try:
         window.active_project.gather_images(update=update)
+        if update:
+            # the open editor still holds the old paths
+            window.refresh_tree()
+            window.nav.refresh_current()
         action = tr("ACTION_GATHERED_UPDATED") if update else tr("ACTION_GATHERED")
         window.status_bar.showMessage(tr("STATUS_IMAGES_ACTION").format(action=action))
         QMessageBox.information(window, tr("DLG_SUCCESS"), tr("MSG_IMAGES_SUCCESS").format(action=action))
