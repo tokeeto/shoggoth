@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
 )
 
 from shoggoth import tts_sync
+from shoggoth.cloud import bulk_upload
 from shoggoth.cloud import client as publish_client
 from shoggoth.i18n import tr
 
@@ -76,6 +77,7 @@ class PublishProgressDialog(QDialog):
         self._cancel_event = threading.Event()
         self._summary = ""
         self.project_id = None  # the cloud project id resolved by _run
+        self._skipped = 0       # files that were already up to date
 
         self._progress_signal.connect(self._on_progress)
         self._log_signal.connect(self._on_log)
@@ -190,12 +192,23 @@ class PublishProgressDialog(QDialog):
             uploaded = {}  # local path -> public URL, for uploaded TTS images
             tts_image_paths = set(self.tts_result['image_paths']) if self.tts_result else set()
 
-            for kind, path, remote_name in self.files:
-                if self._cancel_event.is_set():
-                    self._complete_signal.emit(False, True, tr("MSG_PUBLISH_CANCELLED"))
-                    return
-                self._log_signal.emit(tr("MSG_PUBLISH_UPLOADING").format(name=remote_name))
-                result = self._upload(project_id, translation_id, kind, remote_name, path)
+            # several at once, skipping what hasn't changed since the last
+            # upload from here (see shoggoth/cloud/bulk_upload.py)
+            try:
+                results = bulk_upload.upload_all(
+                    self.base_url, self.token, project_id, self.files,
+                    translation_id=translation_id,
+                    progress=lambda done, total, name: self._progress_signal.emit(done, total, name),
+                    log=lambda name, skipped: self._log_signal.emit(
+                        tr("{name}: unchanged, not uploaded again").format(name=name) if skipped
+                        else tr("MSG_PUBLISH_UPLOADING").format(name=name)),
+                    cancel_event=self._cancel_event,
+                )
+            except bulk_upload.Cancelled:
+                self._complete_signal.emit(False, True, tr("MSG_PUBLISH_CANCELLED"))
+                return
+            self._skipped = sum(1 for result in results.values() if result.get('skipped'))
+            for (_kind, path), result in results.items():
                 if path in tts_image_paths:
                     uploaded[path] = result.get("url")
 
@@ -210,6 +223,8 @@ class PublishProgressDialog(QDialog):
                 self._upload_tts_json(project_id, translation_id)
 
             count = len(self.files)
+            if self._skipped:
+                self._log_signal.emit(tr("{count} unchanged files were already uploaded.").format(count=self._skipped))
             if translation_id is not None:
                 self._summary = tr("MSG_PUBLISH_TRANSLATION_SUCCESS").format(count=count)
             else:
@@ -222,19 +237,6 @@ class PublishProgressDialog(QDialog):
         except Exception as exc:  # noqa: BLE001
             logger.exception("Publish failed")
             self._complete_signal.emit(False, False, str(exc))
-
-    def _upload(self, project_id, translation_id, kind, remote_name, path):
-        def progress_cb(done, total):
-            self._progress_signal.emit(done, total, remote_name)
-
-        if translation_id is not None:
-            return publish_client.upload_translation_file(
-                self.base_url, self.token, project_id, translation_id, kind, remote_name, path,
-                progress_cb=progress_cb,
-            )
-        return publish_client.upload_file(
-            self.base_url, self.token, project_id, kind, remote_name, path, progress_cb=progress_cb,
-        )
 
     def _build_about_md(self) -> str:
         author = self.project.get_meta('author')
