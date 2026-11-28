@@ -189,9 +189,9 @@ def test_project_from_a_newer_shoggoth_opens_but_cannot_be_saved(tmp_path):
 
 
 def test_modification_changes_are_upgraded_over_an_upgraded_parent(tmp_path, card_upgrade):
-    parent = _write(tmp_path / 'parent.json', _project_data())
+    parent = _write(tmp_path / 'parent.json', _project_data(version=CURRENT))
     path = Path(_write(tmp_path / 'mod.json', {
-        'type': 'modification', 'id': 'm1', 'parent': 'parent.json', 'project': {},
+        'type': 'modification', 'version': CURRENT, 'id': 'm1', 'parent': 'parent.json', 'project': {},
         'cards': {'c1': {'name': 'Karte'}}, 'encounter_sets': {}, 'guides': {},
     }))
     project = ModificationProject.load(str(path))
@@ -202,13 +202,13 @@ def test_modification_changes_are_upgraded_over_an_upgraded_parent(tmp_path, car
     saved = json.loads(path.read_text(encoding='utf-8'))
     assert saved['version'] == card_upgrade
     assert saved['cards'] == {'c1': {'title': 'Karte'}}
-    assert json.loads(Path(parent).read_text(encoding='utf-8')) == _project_data(), 'the parent is never written'
+    assert json.loads(Path(parent).read_text(encoding='utf-8')) == _project_data(version=CURRENT), 'the parent is never written'
 
 
 def test_declined_modification_upgrade_keeps_both_formats(tmp_path, card_upgrade):
-    _write(tmp_path / 'parent.json', _project_data())
+    _write(tmp_path / 'parent.json', _project_data(version=CURRENT))
     path = Path(_write(tmp_path / 'mod.json', {
-        'type': 'modification', 'id': 'm1', 'parent': 'parent.json', 'project': {},
+        'type': 'modification', 'version': CURRENT, 'id': 'm1', 'parent': 'parent.json', 'project': {},
         'cards': {'c1': {'name': 'Karte'}}, 'encounter_sets': {}, 'guides': {},
     }))
     project = ModificationProject.load(str(path), upgrade=False)
@@ -223,15 +223,20 @@ def test_declined_modification_upgrade_keeps_both_formats(tmp_path, card_upgrade
     assert project.data['cards'][0]['title'] == 'Karte'
 
 
-def test_saving_changes_nothing_but_the_version(tmp_path):
+def test_saving_changes_nothing_but_the_upgrade(tmp_path):
+    """ Saving an old project writes exactly what the upgrades made of it. """
+    import copy
     source = json.loads((HERE.parent / 'test_case' / 'test_case.json').read_text(encoding='utf-8'))
     path = Path(_write(tmp_path / 'project.json', source))
     Project.load(str(path)).save()
     saved = json.loads(path.read_text(encoding='utf-8'))
+    expected = copy.deepcopy(source)
+    version_upgrades.upgrade(expected)
     assert saved.pop('version') == CURRENT
-    source.get('meta', {}).pop('dirty', None)
+    expected.pop('version')
+    expected.get('meta', {}).pop('dirty', None)
     saved.get('meta', {}).pop('dirty', None)
-    assert saved == source
+    assert saved == expected
 
 
 # ── the tripwire ─────────────────────────────────────────────────────────────

@@ -49,10 +49,12 @@ def card_data(card_id, name='Card', front=None, back=None, **extra):
 
 
 def project_data(cards=(), encounter_sets=(), **extra):
-    """A minimal stored project."""
+    """A minimal stored project, in the current format."""
+    from shoggoth.version_upgrades import CURRENT_VERSION
     return {
         'name': 'Test Project',
         'id': 'project-id',
+        'version': CURRENT_VERSION,
         'cards': list(cards),
         'encounter_sets': list(encounter_sets),
         **extra,

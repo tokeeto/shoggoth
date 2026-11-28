@@ -65,7 +65,15 @@ The text gets the whole text box until you fill in **Victory**. When you do, and
 
 ## Story passages
 
-On story cards and act and agenda backs, story passages go in `<blockquote>...</blockquote>`, which gives them the indented story style. The *Story* button above the text field inserts this for you.
+On story cards and act and agenda backs, story passages go in a `::: blockquote` block, which gives them the indented story style:
+
+```
+::: blockquote
+The fog rolls in from the river...
+:::
+```
+
+The *Story* button above the text field inserts this for you.
 
 ## When the text doesn't fit
 

@@ -12,6 +12,7 @@ the layout engine only sees space-occupying pieces (`TEXT`, `SPACE`, `ICON`,
 from PIL import ImageColor
 
 from shoggoth.renderer.richtext import preprocess
+from shoggoth.renderer.richtext.line_styles import expand_line_styles
 from shoggoth.renderer.richtext.model import (
     Align, Piece, PieceType, Style, Token, TokenType,
 )
@@ -32,6 +33,7 @@ def parse_pieces(text, tags, resources, *, base_font='regular',
 
 
 def _tokenize(text, tags, resources, *, project, french_punctuation):
+    text = expand_line_styles(text)   # `:::` lines -> the line-level tags
     text = preprocess.expand_bullet_shorthand(text)
     text = preprocess.apply_smart_quotes(text)
     for tag, replacement in tags.replacement_order:
