@@ -8,7 +8,7 @@ from shoggoth.renderer.richtext import RichTextRenderer
 from shoggoth.card_translations import load_card_translations
 from shoggoth.files import template_dir, overlay_dir, icon_dir, asset_dir, defaults_dir, path_key
 from shoggoth.perf import perf
-from shoggoth.util.shape_alpha import apply_shape_mask, subject_mask, FADE_FLAT
+from shoggoth.util.shape_alpha import apply_shape_mask, se_edge_fade, subject_mask, FADE_FLAT
 from shoggoth.util.class_icon import tint_icon
 from pathlib import Path
 import pyvips
@@ -1266,8 +1266,15 @@ class CardRenderer:
             card_image.paste(temp2, (0, 0), temp2)
             return
 
+        if mask_mode == 'se':
+            # Strange Eons style: the art is cut to its region, with a short
+            # fade along the region's edges
+            illustration = se_edge_fade(illustration, region.x - pan_x, region.y - pan_y,
+                                        region.width, region.height)
+            pan_x, pan_y = region.x, region.y
+
         shape = None
-        shape_value = side.get('illustration_shape', None) if mask_mode != 'none' else None
+        shape_value = side.get('illustration_shape', None) if mask_mode not in ('none', 'se') else None
         if shape_value:
             shape_path = Path(shape_value)
             if not shape_path.is_absolute():

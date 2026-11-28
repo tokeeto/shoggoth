@@ -100,6 +100,8 @@ class InvestigatorEditor(FaceEditor):
         self._mask_combo.addItem(tr("OPTION_MASK_SHAPED"), userData=None)
         self._mask_combo.addItem(tr("OPTION_MASK_SIMPLE"), userData='simple')
         self._mask_combo.addItem(tr("OPTION_MASK_NONE"), userData='none')
+        self._mask_combo.addItem(tr("OPTION_MASK_SE"), userData='se')
+        self._mask_combo.setItemData(3, tr("TOOLTIP_MASK_SE"), Qt.ToolTipRole)
         self._mask_combo.currentIndexChanged.connect(self._on_mask_changed)
         self._class_icon_checkbox = QCheckBox(tr("FIELD_CLASS_ICON"))
         self._class_icon_checkbox.toggled.connect(lambda: self.on_field_changed('illustration_class_icon'))
@@ -154,6 +156,8 @@ class InvestigatorEditor(FaceEditor):
             self._mask_combo.setCurrentIndex(1)
         elif value == 'none':
             self._mask_combo.setCurrentIndex(2)
+        elif value == 'se':
+            self._mask_combo.setCurrentIndex(3)
         else:
             self._mask_combo.setCurrentIndex(0)
         self.updating = False

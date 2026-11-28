@@ -109,3 +109,27 @@ def apply_shape_mask(art, mask, region_x, region_y, region_width, region_height,
     art_rgba[..., 3] = np.minimum(alpha_u8.astype(np.uint16), original_alpha).astype(np.uint8)
 
     return Image.fromarray(art_rgba, "RGBA")
+
+
+# SE mode: how far the fade reaches into the region, as a share of its
+# shorter side (Strange Eons' portrait clips fade over a similar few percent).
+SE_FADE_FRACTION = 0.03
+
+
+def se_edge_fade(image, x, y, width, height, fraction=SE_FADE_FRACTION):
+    """ The part of image inside the box (x, y, width, height) -- image
+        coordinates, may reach past the image (transparent there) -- with its
+        edges faded to transparent over `fraction` of the box's shorter side.
+        Distance is to the nearest edge, so the faded box is square-cornered
+        with slightly softened corners. Returns a width x height RGBA image. """
+    width, height = max(1, int(width)), max(1, int(height))
+    box = image.convert('RGBA').crop((int(x), int(y), int(x) + width, int(y) + height))
+    fade = max(1.0, min(width, height) * fraction)
+    columns = np.minimum(np.arange(width), np.arange(width)[::-1]) + 0.5
+    rows = np.minimum(np.arange(height), np.arange(height)[::-1]) + 0.5
+    distance = np.minimum(rows[:, None], columns[None, :])
+    ramp = np.clip(distance / fade, 0.0, 1.0)
+    ramp = ramp * ramp * (3 - 2 * ramp)      # smoothstep: no hard start or end
+    alpha = np.asarray(box.getchannel('A'), dtype=np.float32) * ramp
+    box.putalpha(Image.fromarray(alpha.round().astype(np.uint8), 'L'))
+    return box
