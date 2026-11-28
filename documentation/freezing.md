@@ -28,6 +28,18 @@ My Campaign/
 
 If you had changed any template files yourself, your versions are what gets copied, and the project notes which files they were.
 
+## Freezing a copy for print
+
+Often you want to keep working on the project while the version you sent to the printer stays exactly as it was. **Project → Freeze a Copy...** does that:
+
+1. Shoggoth asks you to save, if there are unsaved changes.
+2. Choose a **new, empty folder** (not inside the project's own folder).
+3. Shoggoth copies the project's whole folder there — the project file, your art, guides, everything beside it — together with the templates (and Prince, and the standalone app) in a `shoggoth` folder, exactly as freezing does.
+
+Files the project uses from *outside* its folder (an illustration picked from your Downloads folder, say) are copied into an `outside files` folder in the copy, and the copy points to them there. The project you have open isn't touched: it keeps following updates as before.
+
+When it's done you can open the copy right away; it starts in a separate Shoggoth window that uses the copy's frozen files.
+
 ## Working on a frozen project
 
 Shoggoth decides which templates to use when it starts, so a frozen project has to be *started* with its own files. There are three ways:

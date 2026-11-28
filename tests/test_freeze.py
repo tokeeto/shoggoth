@@ -155,3 +155,53 @@ def test_a_project_on_the_command_line_brings_its_frozen_folder(assets, project,
     other = tmp_path / 'other.json'
     other.write_text('{}', encoding='utf-8')
     assert _resolved_in_new_process(str(other))[:2] == plain[:2]
+
+
+# ── freezing a copy ──────────────────────────────────────────────────────────
+
+def test_freeze_copy_takes_the_folder_and_outside_files(assets, tmp_path):
+    source = tmp_path / 'source'
+    (source / 'art').mkdir(parents=True)
+    (source / 'art' / 'inside.png').write_bytes(b'inside')
+    outside = tmp_path / 'elsewhere'
+    outside.mkdir()
+    (outside / 'abs.png').write_bytes(b'absolute')
+    (outside / 'rel.png').write_bytes(b'relative')
+    data = {
+        'name': 'Copy me', 'id': 'p1', 'encounter_sets': [],
+        'cards': [{'id': 'c1', 'name': 'Card',
+                   'front': {'type': 'asset', 'illustration': 'art/inside.png',
+                             'image1': str(outside / 'abs.png'),
+                             'text': f'<image src="../elsewhere/rel.png"> and <image src="{outside / "abs.png"}">'},
+                   'back': {'type': 'player'}}],
+    }
+    (source / 'project.json').write_text(json.dumps(data), encoding='utf-8')
+    project = Project.load(str(source / 'project.json'))
+    before = (source / 'project.json').read_bytes()
+
+    copy_file = freeze.freeze_copy(project, tmp_path / 'frozen')
+
+    folder = tmp_path / 'frozen'
+    assert copy_file == folder / 'project.json'
+    assert (folder / 'art' / 'inside.png').read_bytes() == b'inside'
+    assert (folder / files.FROZEN_FOLDER / 'assets').is_dir()
+    copy = json.loads(copy_file.read_text(encoding='utf-8'))
+    front = copy['cards'][0]['front']
+    assert front['illustration'] == 'art/inside.png'
+    assert (folder / front['image1']).read_bytes() == b'absolute'
+    assert front['image1'].startswith(freeze.OUTSIDE_FILES + '/')
+    assert 'elsewhere' not in front['text'] and str(outside) not in front['text']
+    assert copy['requires']['frozen'] is True
+    # the original is left alone
+    assert (source / 'project.json').read_bytes() == before
+    assert not (source / files.FROZEN_FOLDER).exists()
+
+
+def test_freeze_copy_refuses_a_folder_in_use(project, tmp_path):
+    busy = tmp_path / 'busy'
+    busy.mkdir()
+    (busy / 'something').write_text('x')
+    with pytest.raises(freeze.FreezeError):
+        freeze.check_can_freeze_copy(project, busy)
+    with pytest.raises(freeze.FreezeError):
+        freeze.check_can_freeze_copy(project, Path(project.folder) / 'inside')

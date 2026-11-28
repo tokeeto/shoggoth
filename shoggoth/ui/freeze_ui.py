@@ -6,9 +6,10 @@ project is opened with something other than what it requires.
 import logging
 import subprocess
 import threading
+from pathlib import Path
 
 from PySide6.QtCore import QObject, Qt, Signal
-from PySide6.QtWidgets import QMessageBox, QProgressDialog
+from PySide6.QtWidgets import QFileDialog, QMessageBox, QProgressDialog
 
 from shoggoth import freeze
 from shoggoth.i18n import tr
@@ -21,20 +22,26 @@ def _size(num_bytes):
 
 
 class _FreezeJob(QObject):
-    """ Runs freeze.freeze off the UI thread. """
+    """ Runs freeze.freeze (or another function taking a progress callback
+        last) off the UI thread. """
     progress = Signal(int)          # percent
     finished = Signal(object)       # None, or the exception
+    result = None
 
-    def __init__(self, project, parent=None):
+    def __init__(self, project, parent=None, function=None, args=()):
         super().__init__(parent)
         self.project = project
+        self.function = function or freeze.freeze
+        self.args = args
 
     def start(self):
         threading.Thread(target=self._run, daemon=True).start()
 
     def _run(self):
+        def progress(done, total):
+            self.progress.emit(int(done * 100 / max(total, 1)))
         try:
-            freeze.freeze(self.project, lambda done, total: self.progress.emit(int(done * 100 / max(total, 1))))
+            self.result = self.function(self.project, *self.args, progress)
         except Exception as e:
             logger.exception('freezing the project failed')
             self.finished.emit(e)
@@ -87,6 +94,76 @@ def freeze_project(window):
             "The project is frozen. To work on it with the frozen files, start Shoggoth from\n{folder}\n"
             "or open the project and choose to restart with its frozen files."
         ).format(folder=folder))
+
+    job.progress.connect(dialog.setValue)
+    job.finished.connect(done)
+    job.start()
+
+
+def freeze_copy_project(window):
+    """ Project -> Freeze a Copy: the project (its whole folder), plus
+        Shoggoth and its assets, copied into a new folder and frozen there.
+        The open project stays as it is. """
+    project = window.active_project
+    if not project:
+        QMessageBox.warning(window, tr("DLG_ERROR"), tr("MSG_NO_PROJECT_OPEN"))
+        return
+    title = tr("Freeze a Copy")
+    if project.has_unsaved_changes():
+        if QMessageBox.question(window, title, tr("Save the project first? The copy is made from the saved file."),
+                                QMessageBox.Save | QMessageBox.Cancel, QMessageBox.Save) != QMessageBox.Save:
+            return
+        from shoggoth.ui.main_window import projects
+        projects.save_changes(window, project)
+        if project.has_unsaved_changes():
+            return  # saving failed (and said so)
+    destination = QFileDialog.getExistingDirectory(window, tr("Choose a new, empty folder for the frozen copy"),
+                                                   str(Path(project.folder).parent))
+    if not destination:
+        return
+    try:
+        freeze.check_can_freeze_copy(project, destination)
+    except freeze.FreezeError as e:
+        QMessageBox.warning(window, title, str(e))
+        return
+
+    current = freeze.environment()
+    project_size, shoggoth_size = freeze.copy_project_size(project), freeze.copy_size()
+    text = tr(
+        "This copies the project's folder ({project_size}) into\n{folder}\ntogether with Shoggoth {version} and "
+        "its asset pack ({commit}, {shoggoth_size}), and freezes the copy: it keeps rendering exactly as it does "
+        "today, whatever updates Shoggoth receives. Files the project uses from outside its folder are copied "
+        "too. The project you have open isn't changed."
+    ).format(project_size=_size(project_size), folder=destination, version=current['shoggoth'],
+             commit=(current['assets']['commit'] or '?')[:7], shoggoth_size=_size(shoggoth_size))
+    if QMessageBox.question(window, title, text, QMessageBox.Ok | QMessageBox.Cancel,
+                            QMessageBox.Ok) != QMessageBox.Ok:
+        return
+
+    dialog = QProgressDialog(tr("Copying the project, Shoggoth and its assets..."), None, 0, 100, window)
+    dialog.setWindowTitle(title)
+    dialog.setWindowModality(Qt.WindowModal)
+    dialog.setMinimumDuration(0)
+    dialog.setValue(0)
+
+    job = _FreezeJob(project, window, function=freeze.freeze_copy, args=(destination,))
+
+    def done(error):
+        dialog.close()
+        job.deleteLater()
+        if error is not None:
+            QMessageBox.critical(window, title, str(error))
+            return
+        box = QMessageBox(window)
+        box.setIcon(QMessageBox.Information)
+        box.setWindowTitle(title)
+        box.setText(tr("The frozen copy is in\n{folder}").format(folder=destination))
+        open_copy = box.addButton(tr("Open the copy"), QMessageBox.AcceptRole)
+        box.addButton(QMessageBox.Close)
+        box.exec()
+        if box.clickedButton() is open_copy:
+            # a separate Shoggoth: this one can't switch to the copy's assets
+            subprocess.Popen(freeze.launch_command_for(job.result))
 
     job.progress.connect(dialog.setValue)
     job.finished.connect(done)
