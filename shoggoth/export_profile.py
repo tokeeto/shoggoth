@@ -66,6 +66,9 @@ DEFAULT_SETTINGS = {
     'arkham_build': {
         'upload_adapter': 'manual',
         'url_prefix': None,
+        # False: reuse the images a previous run left on disk (missing ones
+        # are still rendered); the format is fixed, see arkham_build.images
+        'export_images': True,
     },
     'guides': {
         'export_pdf': True,

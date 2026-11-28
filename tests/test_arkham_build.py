@@ -777,3 +777,61 @@ def test_no_dreaming_without_the_keyword(export, card_text):
     exported = export(_project(cards=[card]))["data"]["cards"]
 
     assert "dreaming" not in exported[0]
+
+
+def _asset_card():
+    return {
+        "id": "asset-img",
+        "name": "Old Lantern",
+        "amount": 1,
+        "project_number": "99",
+        "front": {"type": "asset", "classes": ["guardian"], "level": "0"},
+        "back": {"type": "player"},
+    }
+
+
+class _CountingRenderer(_StubRenderer):
+    def __init__(self):
+        self.renders = 0
+
+    @contextmanager
+    def render_card_side(self, card, side, include_bleed=True):
+        self.renders += 1
+        with super().render_card_side(card, side, include_bleed) as image:
+            yield image
+
+
+def _export_images(tmp_path, renderer, export_images):
+    project = Project(str(tmp_path / "project.json"), _project(cards=[_asset_card()]))
+    arkham_build.export_project(
+        project,
+        {"url_prefix": "https://example.com/cards", "export_images": export_images},
+        renderer,
+        card_executor=lambda cards, export_card: [export_card(card) for card in cards],
+    )
+    folder = tmp_path / "Export of Snapshot Test" / "arkham-build" / "TST"
+    return folder / "asset-img.webp", folder / "asset-img_thumbnail.webp"
+
+
+def test_image_format(tmp_path):
+    image_path, thumbnail_path = _export_images(tmp_path, _StubRenderer(), True)
+    with Image.open(image_path) as image:
+        assert image.format == "WEBP" and image.size == (1500, 2100)
+    with Image.open(thumbnail_path) as thumbnail:
+        assert thumbnail.format == "WEBP" and thumbnail.size == (128, 128)
+
+
+def test_reuse_images(tmp_path):
+    renderer = _CountingRenderer()
+    image_path, thumbnail_path = _export_images(tmp_path, renderer, False)
+    assert renderer.renders == 1, "missing images are rendered anyway"
+
+    _export_images(tmp_path, renderer, False)
+    assert renderer.renders == 1, "existing images are reused"
+
+    thumbnail_path.unlink()
+    _export_images(tmp_path, renderer, False)
+    assert renderer.renders == 2, "a side missing its thumbnail is rendered again"
+
+    _export_images(tmp_path, renderer, True)
+    assert renderer.renders == 3

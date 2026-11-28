@@ -94,7 +94,8 @@ The export then saves the images in
 
 Either way:
 
-- Each card side is saved as a WebP image, with a small square thumbnail cut from the card.
+- Like the Tabletop Simulator export, arkham.build decides its own image format, so the entry has no size setting. Each card side is saved at full resolution (1500 × 2079 px, no bleed) as a WebP image at 85% quality, with a 128 × 128 thumbnail cut from the card at 95%. The entry shows this under **Render card images**.
+- Turn **Render card images** off to reuse the images from the previous arkham.build export, when the cards themselves haven't changed since, for example after changing only the project's details, an `arkham_build` override or the upload setting. Images that aren't there yet are still rendered. With **Celaeno cloud**, the reused images are uploaded again.
 - The project icon, encounter set icons and inline images from card text are copied into the `assets/` subfolder. They keep their original format and content. Shoggoth doesn't convert or recolor them, and an image used several times is copied only once.
 - Inline `<image src="…">`, `<exi>`, `<esi>`, `<project.icon>` and `<encounter.icon>` tags become images with online URLs. If an image file can't be found, its image is left out.
 

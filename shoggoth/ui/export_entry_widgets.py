@@ -400,7 +400,30 @@ class ArkhamBuildEntryWidget(QWidget):
         self._cloud_hint = QLabel(tr("AB_UPLOAD_CELAENO_HINT"))
         self._cloud_hint.setWordWrap(True)
         layout.addWidget(self._cloud_hint)
+
+        # Like TTS, arkham.build decides its own image format: no size
+        # choice, just whether to render the images again this run.
+        self._export_images_cb = QCheckBox(tr("AB_EXPORT_IMAGES_CHECK"))
+        self._export_images_cb.setChecked(True)
+        self._export_images_cb.setToolTip(tr("AB_EXPORT_IMAGES_TOOLTIP"))
+        layout.addWidget(self._export_images_cb)
+
+        from shoggoth.arkham_build.images import (
+            AB_IMAGE_FORMAT, AB_IMAGE_QUALITY, AB_IMAGE_SIZE,
+            AB_THUMBNAIL_QUALITY, AB_THUMBNAIL_SIZE,
+        )
+        self._image_info = QLabel(tr("AB_FORMAT_INFO").format(
+            fmt=AB_IMAGE_FORMAT.upper(), quality=AB_IMAGE_QUALITY,
+            w=AB_IMAGE_SIZE[0], h=AB_IMAGE_SIZE[1],
+            tw=AB_THUMBNAIL_SIZE[0], th=AB_THUMBNAIL_SIZE[1],
+            thumb_quality=AB_THUMBNAIL_QUALITY,
+        ))
+        self._image_info.setWordWrap(True)
+        self._image_info.setStyleSheet("color: #888; font-style: italic; font-size: 9pt;")
+        layout.addWidget(self._image_info)
+
         self._upload_combo.currentIndexChanged.connect(self._update_upload_config)
+        self._url_input.textChanged.connect(self._update_upload_config)
         self._update_upload_config()
         layout.addStretch()
 
@@ -411,6 +434,10 @@ class ArkhamBuildEntryWidget(QWidget):
             shoggoth.app.config.get('Shoggoth', 'publish_token', '')
         )
         self._cloud_hint.setVisible(not manual and not logged_in)
+        # A manual export without a URL prefix exports no images at all
+        images = not manual or bool(self._url_input.text().strip())
+        self._export_images_cb.setEnabled(images)
+        self._image_info.setEnabled(images)
 
     def apply(self, entry):
         self._scope_selector.set_scope(entry.get('scope') or {})
@@ -418,12 +445,14 @@ class ArkhamBuildEntryWidget(QWidget):
         index = self._upload_combo.findData(d.get('upload_adapter', 'manual'))
         self._upload_combo.setCurrentIndex(max(0, index))
         self._url_input.setText(d.get('url_prefix') or '')
+        self._export_images_cb.setChecked(d.get('export_images', True))
         self._update_upload_config()
 
     def read(self):
         settings = {
             'upload_adapter': self._upload_combo.currentData(),
             'url_prefix': self._url_input.text().strip() or None,
+            'export_images': self._export_images_cb.isChecked(),
         }
         return {'scope': self._scope_selector.read_scope(), 'settings': settings}
 

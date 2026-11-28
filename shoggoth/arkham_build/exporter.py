@@ -73,7 +73,7 @@ def export_project(
         "meta": _project_meta(data),
         "data": {
             "cards": _export_cards(
-                project, card_data, adapter, renderer, card_executor, assets
+                project, settings, card_data, adapter, renderer, card_executor, assets
             ),
             "packs": [_export_group(data, assets)],
             "encounter_sets": [
@@ -96,6 +96,7 @@ def _export_group(data: _GroupData, assets: ImageAssetExporter) -> ExportedGroup
 
 def _export_cards(
     project: Project,
+    settings: Mapping[str, Any],
     card_data: list[dict[str, Any]],
     adapter: UploadAdapter,
     renderer: CardRenderer,
@@ -112,7 +113,10 @@ def _export_cards(
         )
 
     def export_images(card: Card) -> None:
-        export_card_images(card, targets_by_id[card.id], adapter, renderer)
+        export_card_images(
+            card, targets_by_id[card.id], adapter, renderer,
+            render=settings.get("export_images", True),
+        )
 
     image_cards = [card for card in cards if adapter.images_enabled and targets_by_id[card.id]]
     if image_cards:

@@ -12,6 +12,8 @@ from shoggoth.renderer.card_renderer import CARD_SIZES
 
 type Box = tuple[int, int, int, int]
 
+THUMBNAIL_SIZE = (128, 128)
+
 
 _REGIONS: dict[str, tuple[int, int, int]] = {
     "investigator": (15, 235, 1100),
@@ -40,7 +42,7 @@ def extract_thumbnail(
         box = _center_box(image)
     else:
         box = _region_box(image, face, card_type)
-    return image.resize((128, 128), Image.Resampling.LANCZOS, box=box)
+    return image.resize(THUMBNAIL_SIZE, Image.Resampling.LANCZOS, box=box)
 
 
 def _center_box(image: Image.Image) -> Box:
