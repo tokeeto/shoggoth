@@ -50,9 +50,7 @@ From left to right: the illustration, its shape image, and the resulting card. T
 
 ## SE fade
 
-If you're coming from Strange Eons, you'll know its way of placing art: the picture is cut to the art area and fades out over a short distance along its edges. Shoggoth calls this **SE fade**. Pick it next to **Mirror** in the illustration section (*Template* is the normal look, where the card's frame covers the edges of the art), or under **Apply mask** on investigator fronts.
-
-The art never spills outside its area in this mode, so it also suits custom templates whose frame doesn't cover the edges of the art.
+If you're coming from Strange Eons, you'll know its way of placing art on investigators: the picture is cut to the art area and fades out over a short distance along its edges. Shoggoth calls this **SE fade**. Pick it under **Apply mask** on investigator fronts.
 
 ## Faded edges
 

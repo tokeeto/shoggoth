@@ -678,13 +678,6 @@ class IllustrationWidget(QWidget):
         self.mirror_checkbox = QCheckBox(tr("FIELD_MIRROR"))
         placement_layout.addWidget(self.mirror_checkbox)
 
-        # Edges: as the template draws them, or SE mode (cut to the art area
-        # with a short fade). Investigators have their own mask choice.
-        from shoggoth.ui.compact_widgets import SegmentedToggle
-        self.mask_toggle = SegmentedToggle([tr("OPTION_MASK_TEMPLATE"), tr("OPTION_MASK_SE")], values=[None, 'se'])
-        self.mask_toggle.setToolTip(tr("TOOLTIP_MASK_SE"))
-        self.mask_toggle.setVisible(rotation_supported)
-        placement_layout.addWidget(self.mask_toggle)
         placement_layout.addStretch(1)
 
         right_layout.addLayout(placement_layout)

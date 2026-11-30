@@ -989,9 +989,6 @@ class FaceEditor(QWidget):
         self.fields['illustration_rotation'] = illustration.rotation_input.input
         self.fields['illustrator'] = illustration.artist_input.input
         self.fields['illustration_mirror'] = illustration.mirror_checkbox
-        if illustration.mask_toggle.isVisibleTo(illustration):
-            self.fields['mask_template'] = illustration.mask_toggle
-            illustration.mask_toggle.valueChanged.connect(lambda: self.on_field_changed('mask_template'))
 
         # Connect signals
         illustration.path_input.input.textChanged.connect(lambda: self.on_field_changed('illustration'))
