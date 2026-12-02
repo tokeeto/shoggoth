@@ -1215,5 +1215,11 @@
   "MSG_GUIDE_FILE_IN_USE": "{path} 中已存储了另一份向导。",
   "DLG_GUIDE_FILE_CHANGED": "向导文件已更改",
   "MSG_GUIDE_FILE_CHANGED_UNSAVED": "向导\"{name}\"的文件已在 Shoggoth 之外被更改：\n{path}\n\n此向导有尚未保存的更改。重新加载文件将丢弃这些更改。",
-  "STATUS_GUIDE_RELOADED": "✓ 已从文件重新加载向导 {name}"
+  "STATUS_GUIDE_RELOADED": "✓ 已从文件重新加载向导 {name}",
+  "FIELD_POPULATE_MODIFICATION": "模组文件预填内容",
+  "OPT_POPULATE_NOTHING": "无（仅保存你的更改）",
+  "OPT_POPULATE_IDS": "仅 ID（列出每个元素，不含值）",
+  "OPT_POPULATE_STRINGS": "字符串（所有文本，便于直接在文件中翻译）",
+  "OPT_POPULATE_EVERYTHING": "全部（项目中存储的所有值）",
+  "HELP_POPULATE_MODIFICATION": "预先填充新文件，以便直接编辑（例如供译者使用）：填入每张卡牌、遭遇套组和指南的 ID，或同时原样填入项目自身的值。卡牌类型的默认值永远不会被复制。复制的值会保留在文件中，不再随原项目之后的更改而更新。"
 }

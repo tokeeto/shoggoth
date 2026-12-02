@@ -22,13 +22,20 @@ To change a stored shape:
      function;
   3. add tests/upgrades/v<N>_before.json and v<N>_after.json: a small project
      in the old format and what it must become (tests/test_upgrades.py fails
-     until they exist).
+     until they exist);
+  4. add an entry for N to shoggoth/format_versions.json: a one-line
+     description of what changed (shown to users when they're asked to
+     upgrade) and `"release": null`. scripts/release.py fills in the
+     Shoggoth version that ships it, so that needn't be decided up front.
 
 An upgrade must tolerate data that is already converted, or only partly
 there: a modification file holds just the changed keys of each element, and
 its changes are laid over a parent that may already be in the new format.
 """
+import json
 import logging
+from functools import cache
+from pathlib import Path
 
 from shoggoth.schema.models import SCHEMA_VERSION
 
@@ -71,6 +78,29 @@ def upgrade_cards_v1(cards):
             for key, value in face.items():
                 if has_legacy_line_tags(value):
                     face[key] = legacy_to_line_styles(value)
+
+
+# ── History ──────────────────────────────────────────────────────────────────
+
+FORMAT_VERSIONS_FILE = Path(__file__).with_name('format_versions.json')
+
+
+@cache
+def format_history():
+    """ format version -> {'version', 'release', 'description'}, from
+        format_versions.json. `release` is the Shoggoth version that
+        introduced the format, None while it's unreleased. """
+    entries = json.loads(FORMAT_VERSIONS_FILE.read_text(encoding='utf-8'))
+    return {entry['version']: entry for entry in entries}
+
+
+def format_steps(from_version, to_version=None):
+    """ The history entries from `from_version` up to `to_version` (default:
+        the current format), both included -- what the upgrade dialog lists.
+        Versions with no entry are left out. """
+    to_version = CURRENT_VERSION if to_version is None else to_version
+    history = format_history()
+    return [history[version] for version in range(from_version, to_version + 1) if version in history]
 
 
 # ── Running them ─────────────────────────────────────────────────────────────

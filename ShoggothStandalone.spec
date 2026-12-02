@@ -6,7 +6,8 @@ import shutil
 import tomllib
 
 # Files to include
-datas = [('shoggoth/translations/*', 'shoggoth/translations/')]
+datas = [('shoggoth/translations/*', 'shoggoth/translations/'),
+         ('shoggoth/format_versions.json', 'shoggoth/')]
 
 # Read version from pyproject.toml
 with open('pyproject.toml', 'rb') as f:

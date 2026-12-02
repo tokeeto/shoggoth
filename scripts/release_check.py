@@ -15,6 +15,12 @@ The build verifies the record (`--verify`, no dependencies needed): a tag
 whose code differs from what was checked doesn't get built. So does a tag
 that was never checked at all.
 
+shoggoth/format_versions.json is checked without its `release` values:
+scripts/release.py fills those in after this check, when it bumps the
+version. `--verify` (and `--verify-formats` on its own) refuses a project
+format that has no release recorded, or one later than the version being
+released.
+
 Leave a note for yourself wherever something isn't finished:
 
     # RELEASE-BLOCKER: the PDF path still uses the old field name
@@ -26,6 +32,7 @@ import os
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,6 +40,7 @@ RECORD = ROOT / 'release_check.json'
 # What the record covers: the code that ships, and the tests that vouch for it.
 CHECKED = ('shoggoth', 'tests')
 IGNORED_DIRS = {'__pycache__', 'render_output', '.pytest_cache'}
+FORMAT_VERSIONS = ROOT / 'shoggoth' / 'format_versions.json'
 BLOCKER = re.compile(r'RELEASE-BLOCKER\b:?\s*(.*)')
 
 
@@ -43,6 +51,45 @@ def checked_files():
                 yield path
 
 
+def _checked_content(path):
+    if path == FORMAT_VERSIONS:
+        # release.py stamps the releases after the check: leave them out
+        entries = json.loads(path.read_text(encoding='utf-8'))
+        return json.dumps([{key: value for key, value in entry.items() if key != 'release'}
+                           for entry in entries], sort_keys=True).encode()
+    return path.read_bytes().replace(b'\r\n', b'\n')
+
+
+def _version_tuple(version):
+    return tuple(int(part) for part in re.findall(r'\d+', version))
+
+
+def format_problems():
+    """ What's wrong with the format history for releasing the version in
+        pyproject.toml: formats with no release recorded, or one recorded as
+        later than this version. """
+    version = tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))['project']['version']
+    problems = []
+    for entry in json.loads(FORMAT_VERSIONS.read_text(encoding='utf-8')):
+        release = entry.get('release')
+        if not release:
+            problems.append(f"project format {entry['version']} has no release recorded "
+                            f"(scripts/release.py fills it in)")
+        elif _version_tuple(release) > _version_tuple(version):
+            problems.append(f"project format {entry['version']} is recorded as introduced in {release}, "
+                            f"after this version ({version})")
+    return problems
+
+
+def verify_formats():
+    problems = format_problems()
+    if problems:
+        print('shoggoth/format_versions.json:\n  ' + '\n  '.join(problems))
+        return 1
+    print('Every project format has its release recorded.')
+    return 0
+
+
 def source_fingerprint():
     """ One hash over every checked file (line endings normalised, so a
         Windows checkout gives the same answer).
@@ -51,7 +98,7 @@ def source_fingerprint():
     for path in checked_files():
         digest.update(path.relative_to(ROOT).as_posix().encode())
         digest.update(b'\0')
-        digest.update(path.read_bytes().replace(b'\r\n', b'\n'))
+        digest.update(_checked_content(path))
         digest.update(b'\0')
     return digest.hexdigest()
 
@@ -69,6 +116,8 @@ def verify():
     blockers = release_blockers()
     if blockers:
         print('Unfinished work is marked in the code:\n  ' + '\n  '.join(blockers))
+        return 1
+    if verify_formats():
         return 1
     if not RECORD.exists():
         print('release_check.json is missing: run `uv run python scripts/release_check.py` and commit the result.')
@@ -113,5 +162,9 @@ def run(pytest_args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--verify', action='store_true', help='Only check that the record matches the code (what the build does).')
+    parser.add_argument('--verify-formats', action='store_true',
+                        help='Only check that every project format has its release recorded.')
     args, pytest_args = parser.parse_known_args()
+    if args.verify_formats:
+        sys.exit(verify_formats())
     sys.exit(verify() if args.verify else run(pytest_args))

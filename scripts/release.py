@@ -16,12 +16,15 @@ In order, stopping at the first thing that isn't right:
    to edit a file), prefilled with the commits since the last release. They
    become the tag message, which CI publishes as the GitHub release text.
 5. After a last confirmation: bump the version in pyproject.toml (and uv.lock),
-   commit, make the annotated tag, push both. CI then builds and publishes.
+   record this release in shoggoth/format_versions.json for every project
+   format that doesn't have one yet (`"release": null`), commit, make the
+   annotated tag, push both. CI then builds and publishes.
 
 The tag CI receives always matches pyproject.toml (CI checks that too), so a
 release can't go out with the wrong version number.
 """
 import argparse
+import json
 import os
 import re
 import shlex
@@ -32,6 +35,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 PYPROJECT = REPO / 'pyproject.toml'
+FORMAT_VERSIONS = REPO / 'shoggoth' / 'format_versions.json'
 NOTES_FILE = REPO / '.release_notes.txt'
 RELEASE_BRANCH = 'main'
 
@@ -145,6 +149,27 @@ def bump_files(version):
         fail('pyproject.toml did not end up with the new version')
 
 
+def unreleased_formats():
+    """The project format versions no release has shipped yet."""
+    entries = json.loads(FORMAT_VERSIONS.read_text(encoding='utf-8'))
+    return [entry['version'] for entry in entries if not entry.get('release')]
+
+
+def record_format_releases(version):
+    """Stamps `version` as the release of every format that has none yet, so
+    a format is matched with the release that ships it without deciding that
+    ahead of time. Returns the format versions it stamped."""
+    entries = json.loads(FORMAT_VERSIONS.read_text(encoding='utf-8'))
+    stamped = []
+    for entry in entries:
+        if not entry.get('release'):
+            entry['release'] = version
+            stamped.append(entry['version'])
+    if stamped:
+        FORMAT_VERSIONS.write_text(json.dumps(entries, indent=4, ensure_ascii=False) + '\n', encoding='utf-8')
+    return stamped
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('version', nargs='?', default='patch', help='patch (default), minor, major or X.Y.Z')
@@ -177,12 +202,17 @@ def main():
 
     notes = write_notes(new)
     print(f'\n── About to release {tag} ──\n{notes}\n')
+    formats = unreleased_formats()
+    if formats:
+        print(f'Project format(s) {", ".join(map(str, formats))} will be recorded as introduced in {new}.\n')
     if not ask(f'Bump to {new}, commit, tag {tag} and push to origin?'):
         fail('Not confirmed.')
 
     bump_files(new)
+    stamped = record_format_releases(new)
     # uv.lock only when the repository tracks it (it's gitignored at the moment)
-    git('add', 'pyproject.toml', *(['uv.lock'] if git('ls-files', 'uv.lock') else []))
+    git('add', 'pyproject.toml', *(['uv.lock'] if git('ls-files', 'uv.lock') else []),
+        *([str(FORMAT_VERSIONS.relative_to(REPO))] if stamped else []))
     git('commit', '-m', f'Release {tag}')
     git('tag', '-a', tag, '-m', notes)
     git('push', 'origin', RELEASE_BRANCH)

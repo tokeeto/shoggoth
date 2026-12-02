@@ -135,3 +135,103 @@ def test_legacy_translation_sidecar_loads(parent, tmp_path):
     mod = Project.load(sidecar)
     assert isinstance(mod, ModificationProject)
     assert mod.get_card('a').front['text'] == 'Bonjour'
+
+
+# ── Populating a new modification ─────────────────────────────────────────
+
+@pytest.fixture
+def rich_parent(write_project):
+    data = project_data(
+        cards=[
+            card_data('a', 'Original A', front={
+                'type': 'asset', 'classes': ['guardian'], 'text': 'Hello', 'traits': 'Item.',
+                'illustration': 'art/a.png', 'illustration_pan_x': 12, 'health': 3, 'cost': 'X',
+                'checkbox_entries': ['One', 'Two'], 'text_region': {'x': 1, 'y': 2, 'width': 3, 'height': 4},
+            }),
+        ],
+        encounter_sets=[{'id': 'set', 'name': 'Set', 'icon': 'icons/set.png'}],
+    )
+    return write_project(data, 'parent.shoggoth')
+
+
+def test_populate_nothing_is_empty(rich_parent, tmp_path):
+    mod_path = tmp_path / 'mod.shoggoth'
+    ModificationProject.create(mod_path, rich_parent, populate_with='nothing')
+    stored = json.loads(mod_path.read_text(encoding='utf-8'))
+    assert stored['cards'] == {} and stored['encounter_sets'] == {}
+
+
+def test_populate_strings(rich_parent, tmp_path):
+    mod_path = tmp_path / 'mod.shoggoth'
+    ModificationProject.create(mod_path, rich_parent, language='da', populate_with='strings')
+    stored = json.loads(mod_path.read_text(encoding='utf-8'))
+    card = stored['cards']['a']
+    assert card['name'] == 'Original A'
+    front = card['front']
+    assert front['text'] == 'Hello' and front['traits'] == 'Item.'
+    assert front['checkbox_entries'] == ['One', 'Two']
+    for key in ('illustration', 'illustration_pan_x', 'health', 'cost', 'type', 'classes', 'text_region'):
+        assert key not in front
+    assert 'id' not in card
+    assert stored['encounter_sets']['set'] == {'name': 'Set'}
+    assert stored['project']['meta'] == {'language': 'da'}
+
+
+def test_populate_everything_skips_defaults(rich_parent, tmp_path):
+    mod_path = tmp_path / 'mod.shoggoth'
+    ModificationProject.create(mod_path, rich_parent, populate_with='everything')
+    stored = json.loads(mod_path.read_text(encoding='utf-8'))
+    front = stored['cards']['a']['front']
+    assert front['illustration'] == 'art/a.png'
+    assert front['illustration_pan_x'] == 12 and front['health'] == 3
+    parent_front = json.loads(rich_parent.read_text(encoding='utf-8'))['cards'][0]['front']
+    assert front == parent_front  # nothing from the asset defaults
+    assert stored['encounter_sets']['set']['icon'] == 'icons/set.png'
+
+
+def test_populated_values_survive_save(rich_parent, tmp_path):
+    mod_path = tmp_path / 'mod.shoggoth'
+    mod = ModificationProject.create(mod_path, rich_parent, populate_with='strings')
+    mod.get_card('a').front.set('text', 'Hej')
+    mod.save_all()
+    mod.get_card('a').front.set('text', 'Hello')  # back to the original: still stored
+    mod.get_card('a').save()
+    stored = json.loads(mod_path.read_text(encoding='utf-8'))
+    assert stored['cards']['a']['front']['text'] == 'Hello'
+    assert stored['cards']['a']['front']['traits'] == 'Item.'
+    assert stored['encounter_sets']['set'] == {'name': 'Set'}
+
+    reloaded = Project.load(mod_path)
+    reloaded.save_all()
+    assert json.loads(mod_path.read_text(encoding='utf-8')) == stored
+
+
+def test_hand_edited_file_is_kept(rich_parent, tmp_path):
+    """A translator edits the populated file directly; the app keeps it."""
+    mod_path = tmp_path / 'mod.shoggoth'
+    ModificationProject.create(mod_path, rich_parent, populate_with='strings')
+    stored = json.loads(mod_path.read_text(encoding='utf-8'))
+    stored['cards']['a']['front']['text'] = 'Hej'
+    mod_path.write_text(json.dumps(stored), encoding='utf-8')
+    mod = Project.load(mod_path)
+    assert mod.get_card('a').front['text'] == 'Hej'
+    mod.save_all()
+    assert json.loads(mod_path.read_text(encoding='utf-8')) == stored
+
+
+def test_populate_ids_lists_every_element(rich_parent, tmp_path):
+    mod_path = tmp_path / 'mod.shoggoth'
+    mod = ModificationProject.create(mod_path, rich_parent, populate_with='ids')
+    stored = json.loads(mod_path.read_text(encoding='utf-8'))
+    assert stored['cards'] == {'a': {}}
+    assert stored['encounter_sets'] == {'set': {}}
+    assert stored['project'] == {}
+
+    mod.get_card('a').front.set('text', 'Hej')
+    mod.save_all()
+    mod.get_card('a').front.set('text', 'Hello')
+    mod.get_card('a').save()
+    stored = json.loads(mod_path.read_text(encoding='utf-8'))
+    assert stored['cards'] == {'a': {'front': {'text': 'Hello'}}}
+    Project.load(mod_path).save_all()
+    assert json.loads(mod_path.read_text(encoding='utf-8'))['encounter_sets'] == {'set': {}}

@@ -12,6 +12,13 @@ The same mechanism works for other changes too, like replacement art, different 
 2. Choose **Project → New Modification / Translation...**.
 3. Choose **Translation** as the kind and pick (or type) the **language**. Choosing a language also sets the card language, so the text Shoggoth prints by itself, such as "ENEMY" or "Revelation –", is translated too.
 4. Choose where to save the translation's file. Keep it next to the original project if you can.
+5. Choose what to **populate the file with**:
+   - **Nothing** (the usual choice): the file starts empty and only stores what you change.
+   - **IDs only**: the file lists every card, encounter set and guide by its id, with no values yet. Handy when you want to fill it in by hand.
+   - **Strings**: the file starts with all the text of the original project: names, traits, rules and flavor text, checkbox entries, encounter set names, guides and so on. File paths, stats, skill icons, card types and classes are left out. Pick this when a translator wants to work directly in the file with a text editor instead of in Shoggoth.
+   - **Everything**: the file starts with every value stored in the original project, including illustration paths, pan and scale, stats and templates.
+
+   Only values written in the original project are copied, never the card type's built-in defaults. Copied values stay in the file, even if you change them back to the original text, and they no longer follow the original project: if its author later fixes a typo in a copied text, the translation keeps its own copy.
 
 The translation appears in the tree as *Project name [language]*. The original project must stay where it is, because the translation looks it up every time it's opened.
 

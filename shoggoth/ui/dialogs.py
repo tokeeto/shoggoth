@@ -399,6 +399,16 @@ class NewModificationDialog(QDialog):
         file_btn.clicked.connect(self.browse_file)
         file_layout.addWidget(file_btn)
         form.addRow(tr("FIELD_SAVE_LOCATION"), file_layout)
+
+        from shoggoth.modification import (
+            POPULATE_NOTHING, POPULATE_IDS, POPULATE_STRINGS, POPULATE_EVERYTHING)
+        self.populate_combo = QComboBox()
+        self.populate_combo.addItem(tr("OPT_POPULATE_NOTHING"), POPULATE_NOTHING)
+        self.populate_combo.addItem(tr("OPT_POPULATE_IDS"), POPULATE_IDS)
+        self.populate_combo.addItem(tr("OPT_POPULATE_STRINGS"), POPULATE_STRINGS)
+        self.populate_combo.addItem(tr("OPT_POPULATE_EVERYTHING"), POPULATE_EVERYTHING)
+        self.populate_combo.setToolTip(tr("HELP_POPULATE_MODIFICATION"))
+        form.addRow(tr("FIELD_POPULATE_MODIFICATION"), self.populate_combo)
         layout.addLayout(form)
 
         self.error_label = QLabel()
@@ -457,5 +467,5 @@ class NewModificationDialog(QDialog):
         self.accept()
 
     def result_values(self):
-        """(language, file_path) after the dialog is accepted."""
-        return self.language(), str(self.file_path)
+        """(language, file_path, populate mode) after the dialog is accepted."""
+        return self.language(), str(self.file_path), self.populate_combo.currentData()

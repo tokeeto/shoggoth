@@ -47,6 +47,9 @@ jobs:
                     echo "::error::Tag ${{ github.ref_name }} does not match pyproject.toml version $VERSION"
                     exit 1
                   fi
+            - name: Project formats have their release recorded
+              if: startsWith(github.ref, 'refs/tags/v')
+              run: uv run python scripts/release_check.py --verify-formats
 
     build-macos-intel:
         needs: checks

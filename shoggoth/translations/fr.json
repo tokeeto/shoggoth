@@ -1215,5 +1215,11 @@
   "MSG_GUIDE_FILE_IN_USE": "Un autre guide est déjà enregistré dans {path}.",
   "DLG_GUIDE_FILE_CHANGED": "Fichier de guide modifié",
   "MSG_GUIDE_FILE_CHANGED_UNSAVED": "Le fichier du guide « {name} » a été modifié en dehors de Shoggoth :\n{path}\n\nCe guide a des modifications non enregistrées. Recharger le fichier les supprimera.",
-  "STATUS_GUIDE_RELOADED": "✓ Guide {name} rechargé depuis son fichier"
+  "STATUS_GUIDE_RELOADED": "✓ Guide {name} rechargé depuis son fichier",
+  "FIELD_POPULATE_MODIFICATION": "Remplir le fichier du mod avec",
+  "OPT_POPULATE_NOTHING": "Rien (seulement ce que vous modifiez)",
+  "OPT_POPULATE_IDS": "Identifiants seulement (chaque élément listé, sans valeurs)",
+  "OPT_POPULATE_STRINGS": "Textes (tout le texte, pour traduire dans le fichier)",
+  "OPT_POPULATE_EVERYTHING": "Tout (toutes les valeurs enregistrées dans le projet)",
+  "HELP_POPULATE_MODIFICATION": "Remplit le nouveau fichier pour qu'il puisse être modifié directement, par exemple par un traducteur : avec l'identifiant de chaque carte, set de rencontre et guide, ou aussi avec les valeurs propres du projet, inchangées. Les valeurs par défaut du type de carte ne sont jamais copiées. Les valeurs copiées restent dans le fichier et ne suivent plus les modifications ultérieures du projet original."
 }

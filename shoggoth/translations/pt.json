@@ -1238,5 +1238,11 @@
   "MSG_GUIDE_FILE_IN_USE": "Já está guardado outro guia em {path}.",
   "DLG_GUIDE_FILE_CHANGED": "Ficheiro de Guia Alterado",
   "MSG_GUIDE_FILE_CHANGED_UNSAVED": "O ficheiro do guia '{name}' foi alterado fora do Shoggoth:\n{path}\n\nTem alterações a este guia que ainda não foram guardadas. Recarregar o ficheiro elimina-as.",
-  "STATUS_GUIDE_RELOADED": "✓ Guia {name} recarregado a partir do ficheiro"
+  "STATUS_GUIDE_RELOADED": "✓ Guia {name} recarregado a partir do ficheiro",
+  "FIELD_POPULATE_MODIFICATION": "Preencher o ficheiro do mod com",
+  "OPT_POPULATE_NOTHING": "Nada (apenas o que alterar)",
+  "OPT_POPULATE_IDS": "Apenas IDs (todos os elementos listados, sem valores)",
+  "OPT_POPULATE_STRINGS": "Textos (todo o texto, para traduzir no ficheiro)",
+  "OPT_POPULATE_EVERYTHING": "Tudo (todos os valores guardados no projeto)",
+  "HELP_POPULATE_MODIFICATION": "Preenche o novo ficheiro para que possa ser editado diretamente, por exemplo por um tradutor: com o ID de cada carta, conjunto de encontro e guia, ou também com os valores próprios do projeto, inalterados. Os valores predefinidos do tipo de carta nunca são copiados. Os valores copiados ficam no ficheiro e deixam de acompanhar alterações posteriores ao projeto original."
 }

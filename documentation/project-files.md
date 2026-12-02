@@ -50,11 +50,13 @@ The quickest way to learn the format is to make a card in Shoggoth and look at i
 
 ## Older and newer project files
 
-When you open a project saved in an older format, Shoggoth asks what to do:
+When you open a project saved in an older format, Shoggoth lists the formats between the project's and the current one, with the Shoggoth version that introduced each and what changed, and asks what to do:
 
-- **Upgrade** converts it to the current format. Nothing is written until you save; the first time you save a converted project, the file as it was is kept next to it as `my_project.json.v0.bak` (with the old version number), so you can still open it in the Shoggoth that wrote it.
+- **Upgrade** converts it to the current format and saves it straight away, so you're only asked once. The file as it was is kept next to it as `my_project.json.v0.bak` (with the old version number), so you can still open it in the Shoggoth that wrote it.
 - **Ignore** opens it exactly as it is. Parts of it may not look or work right, and saving keeps the old format number, so you'll be asked again next time.
 - **Cancel** closes it again.
+
+For a modification or translation, only its own file is asked about and saved. The original project it builds on is never written from there: if that one is in an older format, it's converted in memory each time, without asking. Open the original project itself to upgrade its file.
 
 Rendering from the command line (`shoggoth -r`) and the terminal preview (`-d`) always convert, in memory only: they never save.
 

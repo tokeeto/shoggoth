@@ -98,6 +98,80 @@ def test_each_upgrade_has_a_worked_example(version):
     assert data == expected, f'the format {version} upgrades change data that is already upgraded'
 
 
+# ── the history (format_versions.json) ───────────────────────────────────────
+
+def test_every_format_has_a_history_entry():
+    """ Bumping SCHEMA_VERSION needs an entry in shoggoth/format_versions.json
+        (with "release": null -- scripts/release.py fills it in). """
+    entries = json.loads(version_upgrades.FORMAT_VERSIONS_FILE.read_text(encoding='utf-8'))
+    versions = [entry['version'] for entry in entries]
+    assert versions == list(range(CURRENT + 1)), 'one entry per format, 0 to the current one, in order'
+    for entry in entries:
+        assert set(entry) == {'version', 'release', 'description'}, entry
+        assert isinstance(entry['description'], str) and entry['description'].strip(), entry
+        assert entry['release'] is None or re.fullmatch(r'\d+\.\d+\.\d+', entry['release']), entry
+    released = [tuple(map(int, entry['release'].split('.'))) for entry in entries if entry['release']]
+    assert released == sorted(released), 'later formats come with later releases'
+    unreleased = [entry['version'] for entry in entries if not entry['release']]
+    assert unreleased == versions[len(versions) - len(unreleased):], 'only the newest formats can be unreleased'
+
+
+def test_format_steps_run_from_the_files_format_to_the_current_one():
+    steps = version_upgrades.format_steps(0)
+    assert [step['version'] for step in steps] == list(range(CURRENT + 1))
+    assert version_upgrades.format_steps(CURRENT) == [version_upgrades.format_history()[CURRENT]]
+
+
+def _load_script(name):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, HERE.parent / 'scripts' / f'{name}.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_release_stamps_unreleased_formats(tmp_path, monkeypatch):
+    release = _load_script('release')
+    path = tmp_path / 'format_versions.json'
+    path.write_text(json.dumps([
+        {'version': 0, 'release': '0.1.0', 'description': 'a'},
+        {'version': 1, 'release': None, 'description': 'b'},
+    ]), encoding='utf-8')
+    monkeypatch.setattr(release, 'FORMAT_VERSIONS', path)
+    assert release.unreleased_formats() == [1]
+    assert release.record_format_releases('0.13.0') == [1]
+    assert [entry['release'] for entry in json.loads(path.read_text(encoding='utf-8'))] == ['0.1.0', '0.13.0']
+    assert release.record_format_releases('0.13.1') == []
+
+
+def test_release_check_ignores_the_stamped_releases(tmp_path, monkeypatch):
+    """ release_check.py runs before release.py stamps the releases: the
+        stamp mustn't invalidate the check. Descriptions still count. """
+    check = _load_script('release_check')
+    path = tmp_path / 'format_versions.json'
+    monkeypatch.setattr(check, 'FORMAT_VERSIONS', path)
+
+    def content(release, description='b'):
+        path.write_text(json.dumps([{'version': 1, 'release': release, 'description': description}]),
+                        encoding='utf-8')
+        return check._checked_content(path)
+
+    assert content(None) == content('0.13.0')
+    assert content(None) != content(None, 'changed')
+
+
+def test_release_check_refuses_unreleased_or_future_formats(tmp_path, monkeypatch):
+    check = _load_script('release_check')
+    (tmp_path / 'shoggoth').mkdir()
+    (tmp_path / 'pyproject.toml').write_text('[project]\nversion = "0.12.1"\n', encoding='utf-8')
+    path = tmp_path / 'shoggoth' / 'format_versions.json'
+    monkeypatch.setattr(check, 'ROOT', tmp_path)
+    monkeypatch.setattr(check, 'FORMAT_VERSIONS', path)
+    for release, problems in ((None, 1), ('0.13.0', 1), ('0.12.1', 0), ('0.9.0', 0)):
+        path.write_text(json.dumps([{'version': 1, 'release': release, 'description': 'b'}]), encoding='utf-8')
+        assert len(check.format_problems()) == problems, release
+
+
 # ── projects ─────────────────────────────────────────────────────────────────
 
 def test_unversioned_project_loads_as_current_without_touching_the_file(tmp_path):
@@ -221,6 +295,46 @@ def test_declined_modification_upgrade_keeps_both_formats(tmp_path, card_upgrade
     project.apply_upgrades()
     assert not project.needs_upgrade
     assert project.data['cards'][0]['title'] == 'Karte'
+
+
+def test_modification_is_not_asked_about_its_parents_format(tmp_path, card_upgrade):
+    """ Only the modification's own file can be saved after "Upgrade", so an
+        older parent alone is converted in memory without asking -- asking
+        would come back on every open. """
+    parent = _write(tmp_path / 'parent.json', _project_data(version=CURRENT))
+    _write(tmp_path / 'mod.json', {
+        'type': 'modification', 'version': card_upgrade, 'id': 'm1', 'parent': 'parent.json', 'project': {},
+        'cards': {'c1': {'title': 'Karte'}}, 'encounter_sets': {}, 'guides': {},
+    })
+    project = ModificationProject.load(str(tmp_path / 'mod.json'), upgrade=False)
+    assert not project.needs_upgrade
+    assert project.data['cards'][0]['title'] == 'Karte'
+    assert json.loads(Path(parent).read_text(encoding='utf-8'))['version'] == CURRENT
+
+
+def test_upgraded_modification_saved_once_is_not_asked_again(tmp_path, card_upgrade):
+    """ "Upgrade" saves right away (see ui.main_window.projects.ask_to_upgrade):
+        afterwards the modification opens without the question, even though
+        its parent is still in the older format on disk. """
+    _write(tmp_path / 'parent.json', _project_data(version=CURRENT))
+    path = Path(_write(tmp_path / 'mod.json', {
+        'type': 'modification', 'version': CURRENT, 'id': 'm1', 'parent': 'parent.json', 'project': {},
+        'cards': {'c1': {'name': 'Karte'}}, 'encounter_sets': {}, 'guides': {},
+    }))
+    project = ModificationProject.load(str(path), upgrade=False)
+    assert project.needs_upgrade
+    project.apply_upgrades()
+    project.save_all()
+    assert (tmp_path / f'mod.json.v{CURRENT}.bak').exists()
+    assert not ModificationProject.load(str(path), upgrade=False).needs_upgrade
+
+
+def test_upgraded_project_saved_once_is_not_asked_again(tmp_path, card_upgrade):
+    path = Path(_write(tmp_path / 'old.json', _project_data(version=CURRENT)))
+    project = Project.load(str(path), upgrade=False)
+    project.apply_upgrades()
+    project.save_all()
+    assert not Project.load(str(path), upgrade=False).needs_upgrade
 
 
 def test_saving_changes_nothing_but_the_upgrade(tmp_path):

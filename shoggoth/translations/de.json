@@ -1221,5 +1221,11 @@
   "MSG_GUIDE_FILE_IN_USE": "In {path} ist bereits ein anderer Leitfaden gespeichert.",
   "DLG_GUIDE_FILE_CHANGED": "Leitfaden-Datei geändert",
   "MSG_GUIDE_FILE_CHANGED_UNSAVED": "Die Datei des Leitfadens \"{name}\" wurde außerhalb von Shoggoth geändert:\n{path}\n\nDu hast ungespeicherte Änderungen an diesem Leitfaden. Beim Neuladen der Datei gehen sie verloren.",
-  "STATUS_GUIDE_RELOADED": "✓ Leitfaden {name} aus seiner Datei neu geladen"
+  "STATUS_GUIDE_RELOADED": "✓ Leitfaden {name} aus seiner Datei neu geladen",
+  "FIELD_POPULATE_MODIFICATION": "Mod-Datei füllen mit",
+  "OPT_POPULATE_NOTHING": "Nichts (nur was du änderst)",
+  "OPT_POPULATE_IDS": "Nur IDs (jedes Element aufgeführt, ohne Werte)",
+  "OPT_POPULATE_STRINGS": "Texte (alle Texte, zum Übersetzen in der Datei)",
+  "OPT_POPULATE_EVERYTHING": "Alles (alle im Projekt gespeicherten Werte)",
+  "HELP_POPULATE_MODIFICATION": "Füllt die neue Datei, damit sie direkt bearbeitet werden kann, z. B. von einem Übersetzer: mit der ID jeder Karte, jedes Begegnungssets und jedes Kampagnenleitfadens oder zusätzlich mit den eigenen Werten des Projekts, unverändert. Werte aus den Vorgaben des Kartentyps werden nie kopiert. Kopierte Werte bleiben in der Datei und folgen späteren Änderungen am Originalprojekt nicht mehr."
 }

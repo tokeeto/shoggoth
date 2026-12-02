@@ -2,6 +2,7 @@
 Project lifecycle actions: open/close/save, modification projects, and the
 Project-menu template generators.
 """
+import html
 import logging
 from pathlib import Path
 
@@ -94,9 +95,10 @@ def open_project(window, file_path):
 
 def ask_to_upgrade(window, project):
     """Asks what to do with a project saved in an older format: Upgrade
-    (convert it now, in memory -- the file changes on save, keeping a backup
-    of the old one), Ignore (open it as it is, and save it in its old format)
-    or Cancel (don't open it). Returns False for Cancel."""
+    (convert it and save it right away, keeping a backup of the old file, so
+    the question never comes up again for this file), Ignore (open it as it
+    is, and save it in its old format) or Cancel (don't open it). Returns
+    False for Cancel."""
     from shoggoth import version_upgrades
     box = QMessageBox(window)
     box.setIcon(QMessageBox.Question)
@@ -104,10 +106,11 @@ def ask_to_upgrade(window, project):
     box.setText(tr("“{name}” was saved in an older project format (version {old}). "
                    "This version of Shoggoth uses version {new}.").format(
         name=project.name, old=project.version, new=version_upgrades.CURRENT_VERSION))
-    box.setInformativeText(tr(
-        "Upgrade converts it now; the old file is kept as a backup when you save. "
-        "Ignore opens it unchanged, which may not look or work right. "
-        "Cancel closes it again."))
+    box.setInformativeText(
+        format_steps_html(project.version) + '<p>' + html.escape(tr(
+            "Upgrade converts and saves it now, keeping the old file as a backup. "
+            "Ignore opens it unchanged, which may not look or work right. "
+            "Cancel closes it again.")) + '</p>')  # starts with a tag: Qt shows it as rich text
     upgrade = box.addButton(tr("Upgrade"), QMessageBox.AcceptRole)
     ignore = box.addButton(tr("Ignore"), QMessageBox.DestructiveRole)
     box.addButton(QMessageBox.Cancel)
@@ -116,11 +119,38 @@ def ask_to_upgrade(window, project):
     clicked = box.clickedButton()
     if clicked is upgrade:
         project.apply_upgrades()
+        # Saved right away: an upgrade that only lived in memory would be
+        # asked about again every time the project is opened (e.g. on every
+        # start, from the session) until the user happened to save.
+        try:
+            project.save_all()
+        except Exception as e:
+            logger.exception('%s: saving the upgraded project failed', project.name)
+            QMessageBox.warning(window, tr("Older project format"), tr(
+                "The project was upgraded, but saving it failed: {error}\n\n"
+                "It's open in the new format; save it to keep the upgrade.").format(error=e))
         return True
     if clicked is ignore:
         logger.warning('%s: opened in format %s without upgrading', project.name, project.version)
         return True
     return False
+
+
+def format_steps_html(from_version):
+    """ The project formats from `from_version` to the current one, each with
+        the Shoggoth version that introduced it and what changed, as an HTML
+        list for the upgrade dialog. """
+    from shoggoth import version_upgrades
+    items = []
+    for step in version_upgrades.format_steps(from_version):
+        release = step.get('release')
+        introduced = (tr("Shoggoth {release}").format(release=release) if release
+                      else tr("this version of Shoggoth"))
+        items.append('<li><b>{label}</b> ({introduced}): {description}</li>'.format(
+            label=html.escape(tr("Version {version}").format(version=step['version'])),
+            introduced=html.escape(introduced),
+            description=html.escape(tr(step.get('description') or ''))))
+    return f'<ul>{"".join(items)}</ul>' if items else ''
 
 
 def close_project(window, project=None):
@@ -615,7 +645,7 @@ def new_modification_dialog(window):
     dialog = NewModificationDialog(window, parent)
     if not dialog.exec():
         return
-    language, file_path = dialog.result_values()
+    language, file_path, populate_with = dialog.result_values()
 
     for project in window.open_projects:
         if path_key(project.file_path) == path_key(file_path):
@@ -624,7 +654,8 @@ def new_modification_dialog(window):
 
     from shoggoth.modification import ModificationProject
     try:
-        ModificationProject.create(file_path, parent.file_path, language=language or None)
+        ModificationProject.create(file_path, parent.file_path, language=language or None,
+                                   populate_with=populate_with)
     except Exception as e:
         QMessageBox.critical(window, tr("DLG_ERROR"), tr("ERR_OPEN_PROJECT").format(error=e))
         return
