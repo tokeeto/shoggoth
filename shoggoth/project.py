@@ -1101,10 +1101,14 @@ class Project:
 
     def create_scenario(self, name, order=None):
         """ Creates an encounter set
-            including acts, agendas, and other
-            placeholder cards.
+            including acts, agendas, and other placeholder cards.
         """
         cards = []
+
+        chaos = TEMPLATES.SCENARIO()
+        chaos['name'] = name
+        cards.append(chaos)
+
         for x in range(1, 4):
             act = TEMPLATES.ACT()
             act['front']['index'] = f'{x}a'
