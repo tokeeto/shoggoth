@@ -5,6 +5,7 @@ import time
 import tempfile
 import hashlib
 import logging
+import re
 import requests
 import zipfile
 from pathlib import Path
@@ -48,27 +49,54 @@ def _git_blob_sha(data: bytes) -> str:
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
+UNKNOWN_SHA = "unknown"  # a pack whose commit couldn't be determined; the next check compares every file
+
+
+class AssetFilesFailed(RuntimeError):
+    """Some asset files could not be written. The rest of the pack is in place
+    and recorded, and the failed files are retried on the next update check."""
+
+    def __init__(self, failed: list[str]):
+        self.failed = failed
+        super().__init__("Could not write asset file(s): " + ", ".join(failed))
+
+
+def _read_state() -> dict:
+    state_file = asset_dir / ASSETS_STATE_FILE
+    if state_file.exists():
+        try:
+            data = json.loads(state_file.read_text())
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            pass
+    return {}
+
+
+def _get_repair_list() -> list[str]:
+    """Files a previous update installed no new contents for (they failed to
+    write): they're fetched again regardless of what is on disk."""
+    return list(_read_state().get("repair", []))
+
+
 def _get_local_asset_state() -> tuple[Optional[str], Optional[str], dict]:
     """Return (branch, sha, file_hashes) from the local state file.
 
     file_hashes maps each asset path to the SHA-256 of what Shoggoth last
     installed there; a file whose contents differ has been changed by the user.
     """
-    state_file = asset_dir / ASSETS_STATE_FILE
-    if state_file.exists():
-        try:
-            data = json.loads(state_file.read_text())
-            return data.get("branch"), data.get("sha"), data.get("files", {})
-        except Exception:
-            pass
-    return None, None, {}
+    data = _read_state()
+    return data.get("branch"), data.get("sha"), data.get("files", {})
 
 
-def _save_local_asset_state(branch: str, sha: Optional[str], file_hashes: Optional[dict] = None) -> None:
+def _save_local_asset_state(branch: str, sha: Optional[str], file_hashes: Optional[dict] = None,
+                            repair: Optional[list] = None) -> None:
     asset_dir.mkdir(parents=True, exist_ok=True)
     data: dict = {"branch": branch, "sha": sha}
     if file_hashes is not None:
         data["files"] = file_hashes
+    if repair:
+        data["repair"] = sorted(set(repair))
     # write-then-rename: a crash mid-write must not corrupt the state
     state_file = asset_dir / ASSETS_STATE_FILE
     tmp = state_file.with_name(state_file.name + ".part")
@@ -141,14 +169,27 @@ def _retrying(items, action, label: str) -> list:
     return pending
 
 
-def download_full_assets(branch: Optional[str] = None, progress_callback=None) -> dict:
+def _zip_commit(zf: zipfile.ZipFile) -> Optional[str]:
+    """The commit a GitHub archive was made from: `git archive` stores it as the zip comment."""
+    comment = zf.comment.decode("ascii", "replace").strip()
+    return comment if re.fullmatch(r"[0-9a-f]{40}", comment) else None
+
+
+def download_full_assets(branch: Optional[str] = None, progress_callback=None, sha: Optional[str] = None) -> dict:
     """Download and extract the complete asset pack from GitHub, overwriting
-    every file in it. Raises if any file could not be written.
+    every file in it, and record it in the state file.
+
+    The state is saved whenever the download itself succeeded, even if some
+    files couldn't be written (those are listed for repair and retried by the
+    next update check, then AssetFilesFailed is raised). A pack that is on disk
+    must never go unrecorded: assets_available() would stay False and every
+    launch would download the whole pack again.
 
     Args:
         branch: Asset branch to download. Defaults to ASSET_BRANCH.
         progress_callback: Optional callable(downloaded_bytes: int, total_bytes: int)
             called periodically during the HTTP download phase.
+        sha: The commit expected, used only if the archive doesn't name its own.
 
     Returns:
         Dict mapping posix-path strings to SHA-256 hex digests for all extracted files.
@@ -172,6 +213,9 @@ def download_full_assets(branch: Optional[str] = None, progress_callback=None) -
                     progress_callback(downloaded, total_size)
         archive.seek(0)
         with zipfile.ZipFile(archive) as zf:
+            # The archive names its own commit, so no API call (rate limited
+            # to 60 an hour per IP) is needed to record what was installed.
+            sha = _zip_commit(zf) or sha or _get_remote_asset_sha(branch) or UNKNOWN_SHA
             members = []
             for member in zf.infolist():
                 parts = Path(member.filename).parts
@@ -184,10 +228,12 @@ def download_full_assets(branch: Optional[str] = None, progress_callback=None) -
                 file_hashes[rel_path.as_posix()] = _write_verified(asset_dir / rel_path, zf.read(member))
 
             failed = _retrying(members, extract, label=lambda item: item[1].as_posix())
-    if failed:
-        raise RuntimeError(
-            "Could not write asset file(s): " + ", ".join(rel.as_posix() for _, rel in failed))
-    logger.info("Full asset pack downloaded successfully.")
+    failed_paths = [rel.as_posix() for _, rel in failed]
+    _save_local_asset_state(branch, sha, file_hashes, repair=failed_paths)
+    if failed_paths:
+        logger.error(f"{len(failed_paths)} asset file(s) could not be written: {', '.join(failed_paths)}")
+        raise AssetFilesFailed(failed_paths)
+    logger.info(f"Full asset pack downloaded successfully ({sha[:8]}).")
     return file_hashes
 
 
@@ -297,35 +343,39 @@ def check_asset_update() -> Optional[AssetUpdatePlan]:
 
     branch = ASSET_BRANCH
     local_branch, local_sha, local_hashes = _get_local_asset_state()
-    remote_sha = _get_remote_asset_sha(branch)
 
     if not assets_available():
-        # First run, lost state, or a branch change (app upgrade)
-        if remote_sha is None:
-            raise RuntimeError("Cannot download assets: network unavailable and no local assets found.")
+        # First run, lost state, or a branch change (app upgrade). The archive
+        # names its own commit, so the API isn't needed for this.
         if local_branch and local_branch != branch:
             logger.info(f"Asset branch changed ({local_branch} -> {branch}); re-downloading.")
-        return AssetUpdatePlan(branch, local_sha, remote_sha, {}, full=True)
+        return AssetUpdatePlan(branch, local_sha, _get_remote_asset_sha(branch) or UNKNOWN_SHA, {}, full=True)
+
+    remote_sha = _get_remote_asset_sha(branch)
+    repair = _get_repair_list()
 
     if remote_sha is None or remote_sha == local_sha:
         if remote_sha is None:
             logger.warning("Could not check for asset updates; using existing files.")
         else:
             logger.info("Assets are up to date.")
-        # still restore files that went missing (contents unknown, so no blob check)
-        changes = [_Change(p) for p in local_hashes if not (asset_dir / p).exists()]
-        if not changes:
+        # still restore files that went missing or failed to write last time
+        # (contents unknown, so no blob check)
+        changes = [_Change(p) for p in local_hashes if not (asset_dir / p).exists() and p not in repair]
+        changes += [_Change(p) for p in repair]
+        if not changes or local_sha == UNKNOWN_SHA:
             return None
-        logger.info(f"{len(changes)} asset file(s) are missing; restoring them.")
+        logger.info(f"{len(changes)} asset file(s) are missing or incomplete; restoring them.")
         return AssetUpdatePlan(branch, local_sha, local_sha, local_hashes, changes)
 
     logger.info(f"Checking for asset updates ({local_sha[:8]}...{remote_sha[:8]})...")
-    try:
-        changes = _compare_changes(local_sha, remote_sha)
-    except Exception as e:
-        # e.g. 404: a force-push dropped our old commit
-        logger.warning(f"Asset compare failed ({e}); checking every file.")
-        changes = None
+    changes = None
+    if not repair and local_sha != UNKNOWN_SHA:
+        try:
+            changes = _compare_changes(local_sha, remote_sha)
+        except Exception as e:
+            # e.g. 404: a force-push dropped our old commit
+            logger.warning(f"Asset compare failed ({e}); checking every file.")
     if changes is None:
         changes = _tree_changes(remote_sha, local_hashes)
 
@@ -337,6 +387,8 @@ def check_asset_update() -> Optional[AssetUpdatePlan]:
     by_lower = {p.lower(): h for p, h in local_hashes.items()}
     for change in changes:
         _classify(change, local_hashes.get(change.path, by_lower.get(change.path.lower())))
+        if change.state == "modified" and change.path in repair:
+            change.state = "update"  # never got our contents: not the user's change
     return AssetUpdatePlan(branch, local_sha, remote_sha, local_hashes, changes)
 
 
@@ -352,12 +404,15 @@ def apply_asset_update(plan: AssetUpdatePlan, overwrite_modified: bool = False) 
     """
     result = AssetUpdateResult()
     if plan.full:
-        file_hashes = download_full_assets(plan.branch)
-        _save_local_asset_state(plan.branch, plan.new_sha, file_hashes)
+        try:
+            download_full_assets(plan.branch, sha=plan.new_sha)
+        except AssetFilesFailed as e:
+            result.failed = e.failed
         result.changed = True
         return result
 
     hashes = dict(plan.local_hashes)
+    prior_repair = _get_repair_list()
     pending = []
     for change in plan.changes:
         if change.state == "modified" and not overwrite_modified:
@@ -397,13 +452,16 @@ def apply_asset_update(plan: AssetUpdatePlan, overwrite_modified: bool = False) 
         result.changed = True
         done += 1
         if done % 20 == 0:
-            _save_local_asset_state(plan.branch, plan.old_sha, hashes)
+            _save_local_asset_state(plan.branch, plan.old_sha, hashes, repair=prior_repair)
 
     failed = _retrying(pending, apply, label=lambda c: c.path)
     result.failed = [c.path for c in failed]
 
     complete = not (result.failed or result.skipped)
-    _save_local_asset_state(plan.branch, plan.new_sha if complete else plan.old_sha, hashes)
+    # repair-listed files that failed again stay listed (they're fetched by path,
+    # not found by comparing commits, so the old sha alone wouldn't bring them back)
+    repair = [p for p in prior_repair if p in result.failed]
+    _save_local_asset_state(plan.branch, plan.new_sha if complete else plan.old_sha, hashes, repair=repair)
     if result.failed:
         logger.error(f"{len(result.failed)} asset file(s) could not be updated: {', '.join(result.failed)}")
     return result
@@ -413,13 +471,7 @@ def reset_assets(branch: Optional[str] = None, progress_callback=None) -> None:
     """Force a full re-download of the asset pack, overwriting all local files."""
     if files.assets_unmanaged:
         raise RuntimeError("These assets are not managed by Shoggoth (a frozen project's, or a custom folder) and can't be reset.")
-    if branch is None:
-        branch = ASSET_BRANCH
-    remote_sha = _get_remote_asset_sha(branch)
-    if remote_sha is None:
-        raise RuntimeError("Cannot reset assets: network unavailable.")
-    file_hashes = download_full_assets(branch, progress_callback=progress_callback)
-    _save_local_asset_state(branch, remote_sha, file_hashes)
+    download_full_assets(branch, progress_callback=progress_callback)
 
 
 def ensure_assets_current(overwrite_modified: bool = False) -> bool:

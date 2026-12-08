@@ -18,7 +18,9 @@ or, if you use uv, `uvx shoggoth`. Then start it with `shoggoth`.
 
 ## First launch
 
-The first time you start Shoggoth, it downloads its **asset pack**: the card templates, icons, fonts and layout definitions it uses to draw cards. The download is around 750 MB, so give it a few minutes.
+The first time you start Shoggoth, it downloads its **asset pack**: the card templates, icons, fonts and layout definitions it uses to draw cards. The download is around 750 MB, so give it a few minutes. Some Shoggoth updates need a new version of the asset pack, and then the full download happens once more.
+
+If a few files can't be saved (usually because another program, such as a virus scanner, has them open), Shoggoth lists them and starts anyway. The next time it starts, it fetches only those files again.
 
 After that, Shoggoth checks for asset updates every time it starts and downloads only what changed. If you've edited any of those files yourself, Shoggoth asks before overwriting them. (To edit the asset pack on purpose, see [Making your own card types](custom-card-types.md#editing-the-asset-pack).)
 

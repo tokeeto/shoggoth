@@ -31,7 +31,7 @@ from shoggoth.updater import (
     InstallationType, VersionInfo,
     get_current_version, detect_installation_type, compare_versions,
     GITHUB_RELEASES_LIST_URL, PYPI_API_URL,
-    download_full_assets, reset_assets, _get_remote_asset_sha, _save_local_asset_state, ASSET_BRANCH,
+    download_full_assets, reset_assets, AssetFilesFailed, ASSET_BRANCH,
     check_asset_update, apply_asset_update,
 )
 from shoggoth.files import asset_dir
@@ -127,6 +127,7 @@ class FirstRunDownloadDialog(QDialog):
 
     _progress_signal = Signal(int, int)   # downloaded_bytes, total_bytes
     _complete_signal = Signal()
+    _partial_signal = Signal(list)        # paths that could not be written
     _error_signal = Signal(str)
 
     def __init__(self, parent=None):
@@ -137,10 +138,10 @@ class FirstRunDownloadDialog(QDialog):
         # Prevent accidental close via the window X button while downloading
         self.setWindowFlags(self.windowFlags() & ~Qt.WindowCloseButtonHint)
 
-        self._remote_sha = None
         self._setup_ui()
         self._progress_signal.connect(self._on_progress)
         self._complete_signal.connect(self._on_complete)
+        self._partial_signal.connect(self._on_partial)
         self._error_signal.connect(self._on_error)
 
     def _setup_ui(self):
@@ -189,18 +190,17 @@ class FirstRunDownloadDialog(QDialog):
 
     def _download(self):
         try:
-            # Fetch the remote SHA first so we can persist state after download
-            self._remote_sha = _get_remote_asset_sha(ASSET_BRANCH)
-
-            file_hashes = download_full_assets(
+            # records the pack in the state file itself (commit read from the archive)
+            download_full_assets(
                 branch=ASSET_BRANCH,
                 progress_callback=lambda dl, total: self._progress_signal.emit(dl, total),
             )
-
-            if self._remote_sha:
-                _save_local_asset_state(ASSET_BRANCH, self._remote_sha, file_hashes)
-
             self._complete_signal.emit()
+        except AssetFilesFailed as exc:
+            # The pack is installed and recorded; the few failed files are
+            # retried by the background update. Don't lock the user out.
+            logger.error(f"First-run asset download: {exc}")
+            self._partial_signal.emit(exc.failed)
         except Exception as exc:
             logger.exception("First-run asset download failed")
             self._error_signal.emit(str(exc))
@@ -232,6 +232,11 @@ class FirstRunDownloadDialog(QDialog):
         # Re-enable the close button now that we're done
         self.setWindowFlags(self.windowFlags() | Qt.WindowCloseButtonHint)
         self.show()
+
+    def _on_partial(self, failed: list):
+        self._on_complete()
+        self.status_label.setWordWrap(True)
+        self.status_label.setText(tr("MSG_ASSET_UPDATE_FAILED").format(files=_file_list(failed)))
 
     def _on_error(self, error: str):
         self.progress_bar.setRange(0, 100)
