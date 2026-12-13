@@ -1233,6 +1233,7 @@
   "TAG_BTN_PUT_INTO_PLAY": "Ввести в игру…",
   "TAG_BTN_BOLD": "Жирный",
   "TAG_BTN_ITALIC": "Курсив",
+  "TAG_BTN_TRAIT": "Черта",
   "TAG_BTN_VALIGN": "Выр. верт.",
   "TAG_BTN_IMAGE": "Изображение",
   "CARD_LABEL_DECK_SIZE": "Размер колоды",

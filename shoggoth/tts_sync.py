@@ -26,7 +26,7 @@ def rewrite_urls(wrapper: dict, path_to_url: dict) -> int:
         changed += 1
         return new_url
 
-    def _walk(objects: list):
+    def _walk(objects):
         for obj in objects:
             deck = obj.get("CustomDeck")
             if isinstance(deck, dict):
@@ -40,6 +40,9 @@ def rewrite_urls(wrapper: dict, path_to_url: dict) -> int:
                 mesh["DiffuseURL"] = _rewrite(mesh["DiffuseURL"])
             if "ContainedObjects" in obj:
                 _walk(obj["ContainedObjects"])
+            # alternate states of an object, keyed by state number
+            if isinstance(obj.get("States"), dict):
+                _walk(obj["States"].values())
 
     _walk(wrapper.get("ObjectStates", []))
     return changed

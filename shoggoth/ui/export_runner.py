@@ -183,9 +183,10 @@ def _run_pdf(parent, project, renderer, cards, d):
 
 
 def _run_tts(parent, project, renderer, cards, scope_type, d):
-    """Returns (message, card_image_paths, wrapper_output_path). The image
-    paths and wrapper path are needed separately by the Publish section:
-    the images get uploaded, then the *already-written* wrapper JSON gets
+    """Returns (message, card_image_paths, wrapper_output_path, unused_path).
+    `unused_path` is the file tts_lib.update_file put the cards missing from
+    the updated file in, or None. The image paths and wrapper paths are needed
+    separately by the Publish section: the images get uploaded, then the *already-written* wrapper JSON gets
     read back, rewritten to point at the uploaded URLs, and re-saved -- see
     export_runner's caller / publish_dialog.py."""
     from shoggoth import tts_lib
@@ -228,8 +229,9 @@ def _run_tts(parent, project, renderer, cards, scope_type, d):
     # encounter set); every other scope (player cards, or the new specific
     # encounter-sets/cards scopes) exports the resolved card list as one
     # flat TTS bag via export_player_cards, which accepts any card list.
+    unused_path = None
     if update_file and Path(update_file).exists():
-        status = tts_lib.update_file(cards, folder, update_file, d['export_images'])
+        status, unused_path = tts_lib.update_file(cards, folder, update_file, d['export_images'])
         path = update_file
     elif scope_type == 'campaign':
         status, path = tts_lib.export_campaign(project, folder, sync=sync, covers=covers)
@@ -245,7 +247,7 @@ def _run_tts(parent, project, renderer, cards, scope_type, d):
         key = "TTS_RESULT_UPDATED_FILE"
     elif status != 1:
         key = "TTS_RESULT_PROJECT_DIR"
-    return tr(key).format(path=path), image_paths, str(path)
+    return tr(key).format(path=path), image_paths, str(path), str(unused_path) if unused_path else None
 
 
 def _run_arkham_build(project, settings, renderer, cards, scope_type, parent=None):
@@ -287,7 +289,7 @@ def run_profile(parent, project, renderer, profile_data):
     produced = {'images': [], 'pdf': [], 'data': [], 'guides': []}
     manifest_cards = []  # cards contributed by Images entries in the current window
     card_faces = {}  # {card.id: {'front', 'back'}}, for the card manifest
-    tts_result = None  # {'image_paths', 'wrapper_path', 'sync'} from the most recent TTS entry this window
+    tts_result = None  # {'image_paths', 'wrapper_path', 'unused_path', 'sync', ...} from the most recent TTS entry this window
     attempted_kinds = set()  # actual export kinds run this call, for telemetry ('publish' excluded)
 
     for raw_entry in profile_data.get('entries', []):
@@ -311,12 +313,13 @@ def run_profile(parent, project, renderer, profile_data):
 
         elif kind == 'tts':
             try:
-                msg, image_paths, wrapper_path = _run_tts(
+                msg, image_paths, wrapper_path, unused_path = _run_tts(
                     parent, project, renderer, cards, entry.scope.get('type', 'all'), settings
                 )
                 tts_result = {
                     'image_paths': image_paths,
                     'wrapper_path': wrapper_path,
+                    'unused_path': unused_path,
                     'sync': settings['sync'],
                     'update_file': settings['update_file']
                 }

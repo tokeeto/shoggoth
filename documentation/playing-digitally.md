@@ -40,6 +40,8 @@ If TTS isn't running, the export still works and the live update is skipped.
 
 If you've already set up a TTS object you're happy with, choose it under **Update an existing TTS export**. Shoggoth updates the card images and data in that file instead of creating a new one.
 
+Cards that aren't in that file yet are saved in a bag of their own, in a separate object called `<project name> unused cards`, so you can add them to your setup in TTS. If the export setup also publishes to the Library of Celaeno, both objects are changed to use the uploaded images.
+
 ### Sharing a TTS object with other players
 
 The exported object points to the card images _on your computer_, so other players won't see them. To share it, the images must be online. [Submitting your project to the Library of Celaeno](sharing.md#publishing-to-the-library-of-celaeno) uploads the images and rewrites the TTS object to use the online copies.

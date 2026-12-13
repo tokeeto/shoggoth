@@ -24,12 +24,13 @@ TAG_BUTTON_SPECS = {
     'elder_sign': {'kind': 'single', 'icon_glyph': 'E', 'tag': '<elder_sign>'},
     'bold': {'kind': 'pair', 'label': "TAG_BTN_BOLD", 'start': '<b>', 'end': '</b>', 'style': 'bold'},
     'italic': {'kind': 'pair', 'label': "TAG_BTN_ITALIC", 'start': '<i>', 'end': '</i>', 'style': 'italic'},
+    'trait': {'kind': 'pair', 'label': "TAG_BTN_TRAIT", 'start': '<t>', 'end': '</t>', 'style': 'bold italic'},
     'valign': {'kind': 'single', 'label': "TAG_BTN_VALIGN", 'tag': '::: valign center'},
     'image': {'kind': 'single', 'label': "TAG_BTN_IMAGE", 'tag': '<image src="path" color="red">',
               'select': 'path'},
 }
 
-DEFAULT_TAG_BUTTONS = ('forced', 'elder_sign', 'bold', 'italic', 'valign', 'image')
+DEFAULT_TAG_BUTTONS = ('forced', 'elder_sign', 'bold', 'italic', 'trait', 'valign', 'image')
 # Campaign text (act/agenda backs, story) is mostly blockquote prose
 STORY_TAG_BUTTONS = ('story',) + DEFAULT_TAG_BUTTONS
 # Treacheries: Revelation, and the common "put into your threat area" opener
@@ -90,9 +91,10 @@ class TagButtonRow(QWidget):
 
         button.setText(tr(spec['label']))
         font = button.font()
-        if spec.get('style') == 'bold':
+        style = spec.get('style', '').split()
+        if 'bold' in style:
             font.setBold(True)
-        elif spec.get('style') == 'italic':
+        if 'italic' in style:
             font.setItalic(True)
         button.setFont(font)
         button.setToolTip(spec['tag'] if spec['kind'] == 'single' else f"{spec['start']}…{spec['end']}")

@@ -400,7 +400,11 @@ def export_player_cards(cards, image_folder, sync=True, project=None, covers=Non
 
 
 def update_file(cards, image_folder, file_path_str, export_images):
+    """Update the cards found in an existing TTS file. Cards it doesn't contain are
+    written to a separate "unused cards" file. Returns (status, path of that file,
+    or None when every card was found)."""
     return_status = 0
+    unused_path = None
 
     # ------------------------------------------------------------
     # Generate lookup map of cards
@@ -451,7 +455,7 @@ def update_file(cards, image_folder, file_path_str, export_images):
 
     # Keep existing image info if images weren't part of this export
     if not export_images:
-        fields_to_preserve.append("CardId")
+        fields_to_preserve.append("CardID")
         fields_to_preserve.append("CustomDeck")
 
     def update_object(obj):
@@ -582,11 +586,11 @@ def update_file(cards, image_folder, file_path_str, export_images):
                 wrapper['ObjectStates'][0]['ContainedObjects'].append(card)
 
         if files.tts_dir:
-            output_path = files.tts_dir / f"{shoggoth.app.current_project.name} unused cards.json"
+            unused_path = files.tts_dir / f"{shoggoth.app.current_project.name} unused cards.json"
         else:
-            output_path = Path(shoggoth.app.current_project.file_path).parent / f"{shoggoth.app.current_project.name} unused cards.json"
+            unused_path = Path(shoggoth.app.current_project.file_path).parent / f"{shoggoth.app.current_project.name} unused cards.json"
 
-        with open(output_path, 'w', encoding='utf-8') as file:
+        with open(unused_path, 'w', encoding='utf-8') as file:
             json.dump(wrapper, file, indent=2)
 
     # ------------------------------------------------------------
@@ -598,9 +602,9 @@ def update_file(cards, image_folder, file_path_str, export_images):
     print(f"IDs not found:    {stats['not_found']}")
     print(f"Invalid GMNotes:  {stats['invalid_gmnotes']}")
     print(f"Unused cards:     {len(unused_ids)}")
-    print(f"Unused file:      {output_path if unused_ids else 'none'}")
+    print(f"Unused file:      {unused_path or 'none'}")
 
-    return return_status
+    return return_status, unused_path
 
 
 def rebuild_deck_data(deck):

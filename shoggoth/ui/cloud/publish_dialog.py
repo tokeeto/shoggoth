@@ -33,10 +33,12 @@ class PublishProgressDialog(QDialog):
     ('images'|'pdf'|'data'|'tts'). `remote_name` is the filename (or, for
     'images', "<encounter-set>/<filename>") the server sees -- see
     export_runner._image_remote_name. `tts_result`, if given, is
-    {'image_paths', 'wrapper_path', 'sync'} from export_runner._run_tts --
+    {'image_paths', 'wrapper_path', 'unused_path', 'sync'} from export_runner._run_tts --
     after uploading, the wrapper JSON at wrapper_path is read back, rewritten
     to the uploaded TTS image URLs, re-saved (and re-pushed live if `sync`
     was on), then uploaded itself to the project root as a fixed "tts.json".
+    The "unused cards" file at unused_path (cards missing from an updated
+    existing file; None if there are none) is rewritten too, but stays local.
     An ABOUT.md (author + description) is always uploaded to the root too,
     regardless of which content types were selected.
 
@@ -287,16 +289,24 @@ class PublishProgressDialog(QDialog):
         for every uploaded TTS image this run."""
         path_to_url = {path: url for path, url in uploaded.items() if url}
 
-        wrapper_path = self.tts_result["wrapper_path"]
-        with open(wrapper_path, encoding="utf-8") as fh:
-            wrapper = json.load(fh)
-        changed = tts_sync.rewrite_urls(wrapper, path_to_url)
-        if not changed:
-            return
-        with open(wrapper_path, "w", encoding="utf-8") as fh:
-            json.dump(wrapper, fh, indent=2)
-        if self.tts_result.get("sync"):
+        unused_path = self.tts_result.get("unused_path")
+        if unused_path:
+            self._rewrite_tts_file(unused_path, path_to_url)
+        wrapper = self._rewrite_tts_file(self.tts_result["wrapper_path"], path_to_url)
+        if wrapper is not None and self.tts_result.get("sync"):
             tts_sync.push_to_tts(wrapper)
+
+    @staticmethod
+    def _rewrite_tts_file(path, path_to_url):
+        """Rewrite one TTS JSON file in place. Returns its new content, or None
+        if nothing in it needed changing."""
+        with open(path, encoding="utf-8") as fh:
+            wrapper = json.load(fh)
+        if not tts_sync.rewrite_urls(wrapper, path_to_url):
+            return None
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(wrapper, fh, indent=2)
+        return wrapper
 
     # ------------------------------------------------------------------
     # Slot handlers (main thread)
