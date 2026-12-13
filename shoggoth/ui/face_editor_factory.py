@@ -15,7 +15,8 @@ from shoggoth.ui.encounter_editors import (
     ConcealedEditor, ConcealedBackEditor,
 )
 from shoggoth.ui.campaign_editors import (
-    ActEditor, ActBackEditor, AgendaEditor, AgendaBackEditor, ChaosEditor, StoryEditor
+    ActEditor, ActBackEditor, AgendaEditor, AgendaBackEditor, ChaosEditor, StoryEditor,
+    UltimatumEditor, UltimatumBackEditor,
 )
 from shoggoth.ui.investigator_editors import InvestigatorEditor, InvestigatorBackEditor, MiniInvestigatorEditor
 from shoggoth.i18n import tr
@@ -186,6 +187,8 @@ EDITOR_MAPPING = {
     'concealed': ConcealedEditor,
     'concealed_decoy': ConcealedEditor,
     'concealed_back': ConcealedBackEditor,
+    'ultimatum': UltimatumEditor,
+    'ultimatum_back': UltimatumBackEditor,
 }
 
 

@@ -1786,14 +1786,12 @@
     ]
   },
   "type ultimatum": {
-    "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+    "BackURL": "file",
     "Description": "",
     "FaceURL": "file",
-    "HideWhenFaceDown": true,
+    "HideWhenFaceDown": null,
     "Nickname": "type ultimatum",
-    "Tags": [
-      "PlayerCard"
-    ],
+    "Tags": [],
     "scale": [
       1,
       1

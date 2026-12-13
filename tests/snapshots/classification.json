@@ -1789,7 +1789,7 @@
   "type ultimatum": {
     "arkham_build": [
       "UNSUPPORTED",
-      "CARD_BACK"
+      "UNSUPPORTED"
     ],
     "card_types": [
       "ultimatum"

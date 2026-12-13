@@ -26,6 +26,7 @@ A few things are worth knowing:
 - **Text fields** support formatting and icons, like `<b>Fight.</b>` or `<action>`. See [Writing card text](writing-text.md).
 - **Additional text fields**, a folded section at the bottom of some sides, holds the copyright line and any extra text fields the card type has.
 - **Concealed cards** (the mini cards for the concealed keyword) only have a name and an illustration on the front; the *concealed_decoy* type uses the same editor. The back is a generic card back whose title and reminder text come from the project's language, so its editor only shows the additional text fields, unfolded, for when you want to change that text.
+- **Ultimatums** (types *ultimatum* and *ultimatum_back*) have a title, subtitle, traits, text and an illustration. Their class picks the frame: no class is an Ultimatum, *Boon* is a Boon, and *Refraction* is a Refraction. Shift-click both Boon and Refraction for a Boon Refraction. Refractions in an encounter set get the frame with room for the set icon. The back's editor only has the class, which chooses between the Ultimatum and the Boon back.
 
 ### Classes
 

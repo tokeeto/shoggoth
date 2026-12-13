@@ -23,6 +23,7 @@ ALL_CARD_TYPES = [
     'act_agenda_full', 'act_agenda_full_back',
     'mini_investigator', 'mini_investigator_back',
     'concealed', 'concealed_decoy', 'concealed_back',
+    'ultimatum', 'ultimatum_back',
 ]
 FULLART_CARD_TYPES = [
     'fullart_asset',

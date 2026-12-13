@@ -1450,8 +1450,12 @@ class CardRenderer:
 
         # Render each class symbol
         for index, cls in enumerate(classes[::-1]):
-            symbol_path = self.overlays_path / f"class_symbol_{cls}.png"
             region = Region(side.get(f"class_symbol_{index+1}_region"), s)
+            if not region:
+                # The template has no slot for it (e.g. ultimatums, where boon +
+                # refraction picks the frame instead)
+                continue
+            symbol_path = self.overlays_path / f"class_symbol_{cls}.png"
 
             symbol = self.get_resized_cached(symbol_path, region.size)
             card_image.paste(symbol, (region.x, region.y), symbol)

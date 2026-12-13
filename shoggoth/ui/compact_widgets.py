@@ -40,11 +40,16 @@ CLASS_CHIP_COLORS = {
     'parallel_survivor': ('#a5322f', '#fbeaea'),
     'parallel_mystic': ('#5c3f8f', '#f1eafb'),
     'parallel_neutral': ('#6b6f76', '#f2f2f3'),
+    'boon': ('#0d2a4a', '#e6eef8'),
+    'refraction': ('#c9a227', '#111111'),
 }
 # Per-container default toggle rows (see ClassChipsField) — each face editor passes the
 # preset that matches what its card type actually needs, rather than one shared list.
 PLAYER_CLASSES = ['guardian', 'survivor', 'seeker', 'mystic', 'rogue', 'neutral']
 ENCOUNTER_CLASSES = ['weakness', 'basic weakness', 'neutral']
+# Ultimatum cards: no class = Ultimatum (black frame), boon = Boon (blue frame),
+# refraction = the Refraction frame (combine with boon for a Boon Refraction).
+ULTIMATUM_CLASSES = ['boon', 'refraction']
 # Universal pool offered by the "Special" popover, minus whatever's already in the
 # field's own default row (e.g. an encounter field only sees "specialist" there).
 # "reward" is never a default toggle on either row — unlike weakness, it's always

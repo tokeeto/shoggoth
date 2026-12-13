@@ -1,5 +1,5 @@
 """
-Campaign card editors for Shoggoth (act, agenda, chaos, story)
+Campaign card editors for Shoggoth (act, agenda, chaos, story, ultimatum)
 """
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLineEdit,
@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Qt
 
 from shoggoth.ui.face_editor import FaceEditor
-from shoggoth.ui.compact_widgets import PLAYER_CLASSES
+from shoggoth.ui.compact_widgets import PLAYER_CLASSES, ULTIMATUM_CLASSES
 from shoggoth.ui.tag_buttons import STORY_TAG_BUTTONS
 from shoggoth.ui.text_editor import ArkhamTextEdit
 from shoggoth.i18n import tr
@@ -294,3 +294,30 @@ class StoryEditor(FaceEditor):
                 parent.data_changed.emit()
                 break
             parent = parent.parent()
+
+
+class UltimatumEditor(FaceEditor):
+    """Editor for ultimatum cards. The class picks the frame: none = Ultimatum,
+    boon = Boon, refraction = Refraction (boon + refraction = Boon Refraction)."""
+
+    def setup_ui(self):
+        self.start_band(tr("BAND_IDENTITY"))
+        self.add_identity_row()
+        self.add_class_field(default_classes=ULTIMATUM_CLASSES)
+
+        self.start_band(tr("BAND_RULES_TEXT"))
+        self.add_rules_text_row(include_victory=False)
+
+        self.start_band(tr("BAND_PRINT_CREDITS"))
+        self.add_illustration_widget()
+        self.add_footer_row()
+        self.main_layout.addStretch()
+
+
+class UltimatumBackEditor(FaceEditor):
+    """Editor for ultimatum backs: only the class, which picks the Ultimatum/Boon back."""
+
+    def setup_ui(self):
+        self.start_band(tr("BAND_IDENTITY"))
+        self.add_class_field(default_classes=ULTIMATUM_CLASSES)
+        self.main_layout.addStretch()
