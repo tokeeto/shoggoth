@@ -6,6 +6,8 @@
 
 **Windows and macOS:** download the latest release for your system from the [releases page](https://github.com/tokeeto/shoggoth/releases/latest), extract it, and run it. You don't need to install anything else.
 
+The macOS download is for Macs with Apple silicon (M1 and newer). On an Intel Mac, install Shoggoth as a Python tool, as described for Linux below.
+
 **Linux (or any system with Python):** install Shoggoth as a Python tool:
 
 ```
