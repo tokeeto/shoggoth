@@ -15,6 +15,7 @@ import math
 from typing import NamedTuple
 
 from shoggoth.renderer.richtext.constants import (
+    BULLET_GLYPH,
     DBL_UNDERLINE_Y_FACTOR, LINE_HEIGHT_FACTOR, QUOTE_BAR_SPACING, QUOTE_INDENT,
     STRIKETHROUGH_Y_FACTOR, UNDERLINE_Y_FACTOR,
 )
@@ -296,14 +297,14 @@ class _Line:
 
     __slots__ = ('is_rule', 'items', 'y', 'block_indent', 'text_indent', 'align',
                  'size_px', 'line_height', 'quote', 'quote_first', 'has_dbl',
-                 'line_width')
+                 'line_width', 'hang')
 
     def __init__(self):
         self.is_rule = False
         self.items = []
         self.y = 0.0
         self.block_indent = 0        # <indent N>, raw px, feeds the polygon carry
-        self.text_indent = 0         # resolved quote indent
+        self.text_indent = 0         # resolved quote indent + bullet hang
         self.align = Align.LEFT
         self.size_px = 0
         self.line_height = 0
@@ -311,6 +312,7 @@ class _Line:
         self.quote_first = False     # first line of a run of quote lines
         self.has_dbl = False
         self.line_width = 0.0        # scratch, used only while building
+        self.hang = 0.0              # bullet hanging indent, px (later lines of an item)
 
     def pop_unspaced_tail(self):
         """If this line has any items after its last plain space, remove that
@@ -566,6 +568,14 @@ class _LayoutPass:
 
         self._line = None
 
+        # Bullet items hang like an HTML list: a line that starts with the
+        # bullet glyph opens an item, and every later line of it (wrapped, or
+        # after a <br>) starts where the item's text did. `_hang` is that
+        # offset, None while it is still to be measured; a new bullet line,
+        # a paragraph break or an <hr> ends the item.
+        self._bullet_item = False
+        self._hang = None
+
         # <align center>: `center_line` is the index of the line the first
         # marker landed on and `center_top` that line's top, before any offset.
         # <align bottom>: the same in `bottom_line`/`bottom_y` (that line's
@@ -612,11 +622,31 @@ class _LayoutPass:
         return poly_right - max(self.left + block_indent, poly_left) - text_indent
 
     def _text_indent(self, style):
-        return int(QUOTE_INDENT * self.scale) if style.quote else 0
+        quote = int(QUOTE_INDENT * self.scale) if style.quote else 0
+        return quote + self._line.hang
+
+    # ── bullet items ───────────────────────────────────────────────────
+    def _start_bullet_item(self):
+        """The bullet glyph is about to be the first item on the line."""
+        self._bullet_item = True
+        self._hang = None
+        self._line.hang = 0.0
+
+    def _end_bullet_item(self):
+        self._bullet_item = False
+        self._hang = None
+
+    def _note_content(self):
+        """A non-space item is about to go on the line: the first one after a
+        bullet fixes the item's hanging indent at where it starts."""
+        if self._bullet_item and self._hang is None:
+            self._hang = self._line.line_width
 
     # ── line lifecycle ─────────────────────────────────────────────────
     def _open_line(self):
         self._line = _Line()
+        if self._bullet_item and self._hang is not None:
+            self._line.hang = self._hang
 
     def _close_line(self, closing_style):
         line = self._line
@@ -631,9 +661,9 @@ class _LayoutPass:
         line.quote = style.quote or any(item.style.quote for item in items)
         line.has_dbl = any(item.style.dbl_underline for item in items)
         if line.quote:
-            line.text_indent = int(QUOTE_INDENT * self.scale)
+            line.text_indent = int(QUOTE_INDENT * self.scale) + line.hang
         else:
-            line.text_indent = 0
+            line.text_indent = line.hang
         self.lines.append(line)
 
     def _wrap_line(self, style):
@@ -685,6 +715,8 @@ class _LayoutPass:
                     advance = size_px
                 self._close_line(style)
                 self.y += advance
+                if kind is PieceType.PAR:
+                    self._end_bullet_item()
                 self._open_line()
                 check_overflow = True
                 continue
@@ -698,6 +730,7 @@ class _LayoutPass:
                     if self.y > self.y_limit and self._overflowed(piece_index):
                         return None, False, self._fraction
                 self._close_line(style)
+                self._end_bullet_item()
                 self.y += line_height / 2
                 rule = _Line()
                 rule.is_rule = True
@@ -724,10 +757,14 @@ class _LayoutPass:
                     return None, False, self._fraction
                 continue
 
+            starts_item = False
             if kind is PieceType.ICON:
                 font = self._font('icon', size_px)
                 item = _Item(PieceType.TEXT, self._width(piece.glyph, font), style,
                              text=piece.glyph, font=font, face='icon')
+                starts_item = piece.glyph == BULLET_GLYPH and not self._line.items
+                if starts_item:
+                    self._start_bullet_item()
             elif kind is PieceType.IMAGE:
                 regular = self._font('regular', size_px)
                 icon = self.resources.get_icon(piece.src, int(regular.size), color=piece.color)
@@ -745,6 +782,8 @@ class _LayoutPass:
                 if self.y > self.y_limit and self._overflowed(piece_index):
                     return None, False, self._fraction
 
+            if not starts_item:
+                self._note_content()
             self._line.items.append(item)
             self._line.line_width += item.width
 
@@ -807,6 +846,8 @@ class _LayoutPass:
             if self.y > self.y_limit and self._overflowed(piece_index):
                 return True
 
+        if text != ' ':
+            self._note_content()
         self._line.items.extend(self._text_items(text, font, style))
         self._line.line_width += width
         return False

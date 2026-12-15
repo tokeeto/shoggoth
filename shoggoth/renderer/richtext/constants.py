@@ -7,6 +7,7 @@ UNDERLINE_Y_FACTOR = 0.12        # same depth as the first line of a double unde
 DBL_UNDERLINE_Y_FACTOR = 0.12
 QUOTE_INDENT = 50                # text indent inside <blockquote>
 QUOTE_BAR_SPACING = 10           # gap between the two blockquote bars
+BULLET_GLYPH = 'b'               # icon-font glyph of <bullet>; a line starting with it hangs
 
 # Punctuation French typography prefixes with a space; that space must not be a
 # line-break point, so "word :" stays together.

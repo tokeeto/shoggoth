@@ -36,7 +36,7 @@ With **Settings → Display → Tag brackets** set to square brackets, every tag
 | `<spacing X>` | Letter spacing (1 is normal) |
 | `<br>` | Line break |
 | `<image src="path" color="…">` | An inline image. `color` is optional: `inverted` or a color. |
-| `- ` at the start of a line | Bulleted list item |
+| `- ` at the start of a line | Bulleted list item (wrapped lines are indented to the text) |
 
 ## Keywords
 

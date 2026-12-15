@@ -48,7 +48,7 @@ These tags expand to the bold keyword with its dash. They're also translated aut
 - **Enter** starts a new paragraph, with a little space above it, the way separate abilities are laid out on official cards.
 - **Shift+Enter** breaks the line without starting a new paragraph (the same as `<br>`).
 - **Shift+Space** inserts a non-breaking space, which keeps two words on the same line, such as a number and its unit: `2 damage`.
-- Start lines with `- ` (dash and space) to make a **bulleted list**. Shoggoth adds bullet icons, keeps the items close together, and doesn't indent them.
+- Start lines with `- ` (dash and space) to make a **bulleted list**. Shoggoth adds bullet icons and keeps the items close together. When an item runs onto more lines, they're indented to line up with the text after the bullet, as on most official cards. The same happens for any line that starts with `<bullet>`.
 
 ## Punctuation
 

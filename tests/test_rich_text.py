@@ -223,12 +223,54 @@ def test_paragraph_gap_around_a_dash_list(rich_text):
     assert line_gaps(rich_text, 'one\n- are\n- ten\nnow') == line_gaps(rich_text, 'one\nare<br>ten\nnow')
 
 
-def test_lines_of_a_dash_item_are_not_indented(rich_text):
-    """The wrapped line of an item starts where the same text would without a bullet."""
-    def wrapped_line_left(text):
-        image = render(rich_text, text, height=TALL)
-        top, bottom = bands(image)[1]
-        return min(x for x, y in ink(image) if top <= y <= bottom)
+def line_lefts(rich_text, text):
+    """Leftmost ink x of every line."""
+    image = render(rich_text, text, height=TALL)
+    pixels = ink(image)
+    return [min(x for x, y in pixels if top <= y <= bottom) for top, bottom in bands(image)]
 
-    words = 'word ' * 30
-    assert wrapped_line_left(f'- {words}') == wrapped_line_left(words)
+
+WORDS = 'word ' * 30
+
+
+def test_wrapped_lines_of_a_bullet_item_hang(rich_text):
+    """Like an HTML list: the bullet sits left, and the wrapped lines start
+    where the item's text starts on its first line."""
+    lefts = line_lefts(rich_text, f'- {WORDS}')
+    plain = line_lefts(rich_text, WORDS)
+    assert len(lefts) > 2
+    assert lefts[0] < lefts[1]                        # bullet left of the text
+    assert all(left > plain[1] for left in lefts[1:])
+    assert len(set(lefts[1:])) == 1                   # all continuation lines align
+    assert lefts[1] == line_lefts(rich_text, f'<bullet> {WORDS}')[1]
+
+
+def test_bullet_hang_lines_up_with_the_first_word(rich_text):
+    """The continuation line starts where the first line's text does: the
+    first word after the bullet is the leftmost ink right of the bullet."""
+    image = render(rich_text, f'- {WORDS}', height=TALL)
+    top, bottom = bands(image)[0]
+    row = sorted({x for x, y in ink(image) if top <= y <= bottom})
+    first_word_left = next(b for a, b in zip(row, row[1:]) if b - a > 3)
+    assert line_lefts(rich_text, f'- {WORDS}')[1] == first_word_left
+
+
+def test_each_dash_item_starts_at_the_margin(rich_text):
+    lefts = line_lefts(rich_text, f'- {WORDS}\n- one')
+    assert lefts[-1] == lefts[0]
+
+
+def test_line_break_inside_an_item_keeps_the_hang(rich_text):
+    lefts = line_lefts(rich_text, '<bullet> one<br>are')
+    assert lefts[1] > lefts[0]
+
+
+def test_paragraph_after_a_list_is_not_indented(rich_text):
+    lefts = line_lefts(rich_text, f'- {WORDS}\nare')
+    plain = line_lefts(rich_text, 'are')
+    assert lefts[-1] == plain[0]
+
+
+def test_bullet_mid_line_does_not_hang(rich_text):
+    lefts = line_lefts(rich_text, f'one <bullet> {WORDS}')
+    assert lefts[1] == line_lefts(rich_text, WORDS)[1]
