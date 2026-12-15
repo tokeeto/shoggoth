@@ -45,9 +45,9 @@ Assets, events and skills have a **Level** row beside the classes: *–* for no 
 
 ### Changing a side's type
 
-Each side has a **type** selector at the top. Change it to turn a side into something else: make an enemy's back a location, or put a story text on the back of an agenda. Any front works with any back.
+Each side has a **type** button at the top. Click it to open the type picker and choose another type to turn the side into something else: make an enemy's back a location, or put a story text on the back of an agenda. Any front works with any back.
 
-Some types come in several versions, such as full-art variants of most cards. They're listed in the same selector.
+The picker groups the types into **Player**, **Encounter**, **Full Art** (full-art versions of most cards) and **Chapter 2**. The Chapter 2 templates are still being made, so only some card types have one so far. Type in the field at the top to filter the list. Press Enter to pick the only match left, or to use exactly what you typed, such as a type from your project's own defaults files.
 
 ### Location backs: `<copy>`
 

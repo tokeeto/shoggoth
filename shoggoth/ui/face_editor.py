@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (
 from PySide6.QtCore import Signal, Qt
 from PySide6.QtGui import QPixmap, QFont, QFontDatabase
 
-from shoggoth.ui.editor_widgets import NoScrollComboBox, ALL_CARD_TYPES, FULLART_CARD_TYPES, CHAPTER2_CARD_TYPES
+from shoggoth.ui.editor_widgets import NoScrollComboBox, TypeSelector
 from shoggoth.ui.field_widgets import (
     LabeledLineEdit, LabeledTraitEdit, LabeledTextEdit, ClassSelectorWidget, CompactLabeledField,
     UniqueNameField, UniqueToggle
@@ -87,29 +87,9 @@ class FaceEditor(QWidget):
         type_label = QLabel(tr("FIELD_TYPE").upper())
         type_label.setProperty("role", "field-label")
 
-        self.type_combo = NoScrollComboBox()
+        self.type_combo = TypeSelector()
         self.type_combo.setFixedWidth(200)
-        self.type_combo.setEditable(True)
-        self.type_combo.setInsertPolicy(QComboBox.NoInsert)
-        self.type_combo.addItems(ALL_CARD_TYPES)
-        self.type_combo.addItem("")
-        self.type_combo.addItem('-- ' + tr("FULLART_VARIANTS") + ' --')
-        self.type_combo.addItems(FULLART_CARD_TYPES)
-        self.type_combo.addItem("")
-        self.type_combo.addItem('-- ' + tr("CH2_PREVIEW_VARIANTS") + ' --')
-        self.type_combo.addItems(CHAPTER2_CARD_TYPES)
-
-        # Add autocomplete
-        completer = QCompleter(ALL_CARD_TYPES + FULLART_CARD_TYPES + CHAPTER2_CARD_TYPES)
-        completer.setCaseSensitivity(Qt.CaseInsensitive)
-        completer.setCompletionMode(QCompleter.PopupCompletion)
-        self.type_combo.setCompleter(completer)
-
-        # Connect to handle changes - use signals that fire on "commit" not every keystroke
-        # activated: fires when user selects from dropdown
-        # lineEdit().editingFinished: fires on Enter or focus loss
-        self.type_combo.activated.connect(self._on_type_committed)
-        self.type_combo.lineEdit().editingFinished.connect(self._on_type_committed)
+        self.type_combo.type_chosen.connect(self._on_type_committed)
 
         self.fields['type'] = self.type_combo
 
@@ -119,12 +99,11 @@ class FaceEditor(QWidget):
         type_widget.setLayout(type_layout)
         self.top_row.addWidget(type_widget, 0, Qt.AlignTop)
 
-    def _on_type_committed(self, _=None):
-        """Handle type field commit (Enter, focus loss, or dropdown selection)"""
+    def _on_type_committed(self, value):
+        """Handle a type picked in the type selector"""
         if self.updating:
             return
 
-        value = self.type_combo.currentText()
         old_type = self.face.get('type')
         if value and value != old_type:
             self.face.set('type', value)
@@ -435,7 +414,9 @@ class FaceEditor(QWidget):
 
     def set_widget_value(self, widget, value):
         """Set widget value based on type"""
-        if isinstance(widget, ClassSelectorWidget):
+        if isinstance(widget, TypeSelector):
+            widget.setText('' if value in (None, '') else str(value))
+        elif isinstance(widget, ClassSelectorWidget):
             widget.set_classes(value)
         elif isinstance(widget, UniqueToggle):
             widget.setValue(value)
@@ -457,7 +438,9 @@ class FaceEditor(QWidget):
 
     def get_widget_value(self, widget):
         """Get widget value based on type"""
-        if isinstance(widget, ClassSelectorWidget):
+        if isinstance(widget, TypeSelector):
+            return widget.text()
+        elif isinstance(widget, ClassSelectorWidget):
             return widget.get_classes()
         elif isinstance(widget, UniqueToggle):
             return widget.value()

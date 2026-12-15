@@ -2,7 +2,8 @@
 Editor widgets (comboboxes, slots) for Shoggoth face editors
 """
 from PySide6.QtWidgets import (
-    QWidget, QHBoxLayout, QGridLayout, QComboBox, QPushButton
+    QWidget, QHBoxLayout, QVBoxLayout, QGridLayout, QComboBox, QPushButton,
+    QLabel, QLineEdit
 )
 from PySide6.QtCore import Qt, Signal, QSize
 from PySide6.QtGui import QIcon
@@ -11,20 +12,25 @@ from shoggoth.files import overlay_dir
 from shoggoth.i18n import tr
 
 
-# All available card types
-ALL_CARD_TYPES = [
+# Card types offered by the type picker, by group. Any other type name (a
+# project's own defaults file, say) can still be typed into the picker.
+PLAYER_CARD_TYPES = [
     'asset', 'event', 'skill',
     'investigator', 'investigator_back',
-    'enemy', 'enemy_location', 'treachery', 'location', 'location_back',
-    'act', 'act_back', 'agenda', 'agenda_back',
-    'scenario', 'chaos',
-    'customizable', 'story',
-    'player', 'encounter', 'enemy_deck',
-    'act_agenda_full', 'act_agenda_full_back',
     'mini_investigator', 'mini_investigator_back',
+    'customizable', 'player',
+]
+ENCOUNTER_CARD_TYPES = [
+    'enemy', 'treachery', 'enemy_location',
+    'location', 'location_back',
+    'act', 'act_back', 'agenda', 'agenda_back',
+    'act_agenda_full', 'act_agenda_full_back',
+    'scenario', 'chaos', 'story',
     'concealed', 'concealed_decoy', 'concealed_back',
     'ultimatum', 'ultimatum_back',
+    'encounter', 'enemy_deck',
 ]
+ALL_CARD_TYPES = PLAYER_CARD_TYPES + ENCOUNTER_CARD_TYPES
 FULLART_CARD_TYPES = [
     'fullart_asset',
     'fullart_event',
@@ -38,8 +44,20 @@ FULLART_CARD_TYPES = [
     'fullart_scanning_back',
     'fullart_encounter_with_connections',
 ]
+# Chapter 2 templates are still in development: they come last in the picker
+# until they're all ready to become the default.
 CHAPTER2_CARD_TYPES = [
+    'chapter_2/asset',
+    'chapter_2/event',
+    'chapter_2/skill',
     'chapter_2/enemy',
+]
+# (group title, prefix dropped from the button labels, types)
+CARD_TYPE_GROUPS = [
+    ('Player', '', PLAYER_CARD_TYPES),
+    ('Encounter', '', ENCOUNTER_CARD_TYPES),
+    ('Full Art', 'fullart_', FULLART_CARD_TYPES),
+    ('Chapter 2', 'chapter_2/', CHAPTER2_CARD_TYPES),
 ]
 
 
@@ -239,3 +257,130 @@ def connection_symbol_label(symbol):
     base = symbol[:-4] if symbol.endswith('_alt') else symbol
     label = base.replace('_', ' ').title()
     return f"{label} (Alt)" if symbol.endswith('_alt') else label
+
+
+class _TypePickerPopup(QWidget):
+    """The window opened by TypeSelector: one column of type buttons per group in
+    CARD_TYPE_GROUPS, and a field on top that filters them as you type. Enter picks
+    the only match left, or else takes the typed text as it is (a custom type)."""
+
+    ROWS = 11  # buttons per sub-column
+
+    def __init__(self, selector):
+        super().__init__(selector, Qt.Popup)
+        self.selector = selector
+        self.buttons = []  # (type name, button)
+        self.headers = []  # (header label, [buttons of its group])
+
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(10, 10, 10, 10)
+        outer.setSpacing(8)
+
+        self.filter = QLineEdit()
+        self.filter.setPlaceholderText(tr("Filter, or type a custom type"))
+        self.filter.setClearButtonEnabled(True)
+        self.filter.textChanged.connect(self._apply_filter)
+        self.filter.returnPressed.connect(self._commit_typed)
+        outer.addWidget(self.filter)
+
+        columns = QHBoxLayout()
+        columns.setSpacing(14)
+        outer.addLayout(columns)
+
+        current = selector.text()
+        for title, prefix, types in CARD_TYPE_GROUPS:
+            col = QVBoxLayout()
+            col.setSpacing(2)
+            header = QLabel(tr(title).upper())
+            header.setProperty("role", "field-label")
+            col.addWidget(header)
+            # long groups wrap into several sub-columns under one header
+            grid = QGridLayout()
+            grid.setHorizontalSpacing(4)
+            grid.setVerticalSpacing(2)
+            group_buttons = []
+            for i, name in enumerate(types):
+                label = name[len(prefix):] if prefix and name.startswith(prefix) else name
+                btn = QPushButton(label.replace('_', ' '))
+                btn.setToolTip(name)
+                btn.setFlat(True)
+                style = "text-align: left; padding: 3px 8px;"
+                if name == current:
+                    style += " font-weight: bold; text-decoration: underline;"
+                btn.setStyleSheet(style)
+                btn.clicked.connect(lambda _=False, v=name: self._pick(v))
+                grid.addWidget(btn, i % self.ROWS, i // self.ROWS)
+                self.buttons.append((name, btn))
+                group_buttons.append(btn)
+            col.addLayout(grid)
+            col.addStretch(1)
+            columns.addLayout(col)
+            self.headers.append((header, group_buttons))
+
+        self.filter.setFocus()
+
+    def _visible(self):
+        return [name for name, btn in self.buttons if not btn.isHidden()]
+
+    def _apply_filter(self, text):
+        needle = text.strip().lower()
+        for name, btn in self.buttons:
+            btn.setHidden(bool(needle) and needle not in name.lower()
+                          and needle not in btn.text().lower())
+        for header, group_buttons in self.headers:
+            header.setHidden(all(b.isHidden() for b in group_buttons))
+
+    def _commit_typed(self):
+        text = self.filter.text().strip()
+        if not text:
+            return
+        exact = [name for name, _ in self.buttons if name == text]
+        visible = self._visible()
+        if exact:
+            self._pick(exact[0])
+        elif len(visible) == 1:
+            self._pick(visible[0])
+        else:
+            self._pick(text)
+
+    def _pick(self, value):
+        self.close()
+        self.selector.choose(value)
+
+
+class TypeSelector(QPushButton):
+    """Shows a face's type; clicking it opens _TypePickerPopup.
+    Emits type_chosen(str) when the user picks (or types) a type."""
+
+    type_chosen = Signal(str)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._value = ''
+        self.setStyleSheet("text-align: left; padding: 4px 8px;")
+        self.clicked.connect(self.open_picker)
+
+    def text(self):
+        return self._value
+
+    def setText(self, value):
+        self._value = value or ''
+        super().setText((self._value or '—') + '  ▾')
+        self.setToolTip(self._value)
+
+    def open_picker(self):
+        popup = _TypePickerPopup(self)
+        popup.adjustSize()
+        pos = self.mapToGlobal(self.rect().bottomLeft())
+        screen = self.screen().availableGeometry() if self.screen() else None
+        if screen is not None:
+            pos.setX(max(screen.left(), min(pos.x(), screen.right() - popup.width())))
+            if pos.y() + popup.height() > screen.bottom():
+                pos.setY(max(screen.top(), self.mapToGlobal(self.rect().topLeft()).y() - popup.height()))
+        popup.move(pos)
+        popup.show()
+        popup.filter.setFocus()
+
+    def choose(self, value):
+        self.setText(value)
+        self.type_chosen.emit(value)
