@@ -4,12 +4,12 @@ FaceEditor base class for Shoggoth face editors
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout,
     QLineEdit, QTextEdit, QComboBox,
-    QLabel, QCompleter, QCheckBox, QToolButton, QSpinBox, QPushButton, QDialog
+    QLabel, QCheckBox, QToolButton, QSpinBox, QPushButton, QDialog
 )
 from PySide6.QtCore import Signal, Qt
 from PySide6.QtGui import QPixmap, QFont, QFontDatabase
 
-from shoggoth.ui.editor_widgets import NoScrollComboBox, TypeSelector
+from shoggoth.ui.editor_widgets import TypeSelector
 from shoggoth.ui.field_widgets import (
     LabeledLineEdit, LabeledTraitEdit, LabeledTextEdit, ClassSelectorWidget, CompactLabeledField,
     UniqueNameField, UniqueToggle
