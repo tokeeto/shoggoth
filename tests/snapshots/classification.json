@@ -1358,6 +1358,20 @@
     "folder": "{player_cards}/{class}",
     "tree_name": "type chaos"
   },
+  "type chapter_2/asset": {
+    "arkham_build": [
+      [
+        "asset",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "asset"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type chapter_2/asset"
+  },
   "type chapter_2/enemy": {
     "arkham_build": [
       [
@@ -1399,6 +1413,20 @@
     ],
     "folder": "{player_cards}/{class}",
     "tree_name": "type chapter_2/event"
+  },
+  "type chapter_2/skill": {
+    "arkham_build": [
+      [
+        "skill",
+        false
+      ],
+      "CARD_BACK"
+    ],
+    "card_types": [
+      "skill"
+    ],
+    "folder": "{player_cards}/{class}",
+    "tree_name": "type chapter_2/skill"
   },
   "type concealed": {
     "arkham_build": [
