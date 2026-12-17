@@ -130,6 +130,11 @@ def _class_folder(cls):
                    gathers={'player': True, 'class': cls}, **{'class': cls})
 
 
+def _investigators_folder():
+    return _Folder('{investigators}', tr('TREE_INVESTIGATORS'), (_INVESTIGATORS, 0),
+                   type='category', gathers={'player': True}, **{'class': 'investigators'})
+
+
 def _campaign_cards_folder():
     return _Folder('{campaign_cards}', tr('TREE_CAMPAIGN_CARDS'), (_TOP, 0),
                    type='campaign_cards', gathers={'campaign': True})
@@ -163,8 +168,7 @@ def _resolve(segment, card, project, set_positions):
         return _set_group_folder(token, card.encounter)
 
     if token == 'investigators':
-        return _Folder(segment, tr('TREE_INVESTIGATORS'), (_INVESTIGATORS, 0),
-                       type='category', gathers={'player': True}, **{'class': 'investigators'})
+        return _investigators_folder()
     if token == 'investigator':
         group = card.data.get('investigator')
         if not group:
@@ -203,8 +207,19 @@ def _find_all(folder, type):
         yield from _find_all(child, type)
 
 
-def build_folder_tree_spec(project):
-    """Build a specification of the desired folder tree for one project"""
+def _all_folders(folder):
+    yield folder
+    for child in folder.folders.values():
+        yield from _all_folders(child)
+
+
+def build_folder_tree_spec(project, hide_empty=True):
+    """Build a specification of the desired folder tree for one project.
+
+    hide_empty (the `hide_empty_categories` setting) leaves out an encounter
+    set's empty Story / Locations / Encounter groups. Without it a set always
+    shows all three, and wherever class groups are, all of them are (and the
+    Investigators group), as in the classic tree."""
     if not project:
         return None
 
@@ -232,14 +247,22 @@ def build_folder_tree_spec(project):
 
     for set_folder in list(_find_all(root, 'encounter')):
         groups = list(set_folder.folders)
-        if groups == ['{encounter}'] and not set_folder.cards:
-            # only encounter cards: show them directly in the set
-            set_folder.adopt(set_folder.folders.pop('{encounter}'))
-        elif groups or set_folder.cards:
+        if not hide_empty:
             # the groups are also where new cards are added, and Locations
             # is the way into the set's location map: show all three
             for token in SET_GROUPS:
                 set_folder.child(_set_group_folder(token, set_folder.data))
+        elif groups == ['{encounter}'] and not set_folder.cards:
+            # only encounter cards: show them directly in the set
+            set_folder.adopt(set_folder.folders.pop('{encounter}'))
+
+    if not hide_empty:
+        # every class next to the ones that have cards
+        for folder in list(_all_folders(root)):
+            if any(key == '{investigators}' or key.startswith('{class}:') for key in folder.folders):
+                folder.child(_investigators_folder())
+                for cls in CLASS_ORDER:
+                    folder.child(_class_folder(cls))
 
     # Only campaign cards, or only player cards: no need for the split
     if list(root.folders) in (['{campaign_cards}'], ['{player_cards}']) and not root.cards:

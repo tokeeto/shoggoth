@@ -18,6 +18,8 @@ The sidebar has three modes, which you can switch under **View → Sidebar View*
 - **Folder View** starts out looking exactly like the tree, but lets you put cards in folders of your own. See [Your own folders](#your-own-folders) below.
 - **Card List** is a flat list of every card. You can **sort** it by collection number or name, **filter** it by card type, and **search** by name. It's useful for questions like "show me all the treacheries" or "which card is number 147?"
 
+Groups without cards are hidden: an encounter set with no locations has no *Locations* group, and only the classes you have cards for are shown (a set with nothing but enemies and treacheries shows them directly, without groups). To always see every group, for instance to drag cards into an empty class, turn off **Hide empty categories** under **File → Settings → Display**, or run *Toggle: Hide Empty Categories* from the command palette. You can still add any kind of card to an encounter set by right-clicking the set itself.
+
 In the tree and folders, acts and agendas are labelled with their index, like *Act 1a: Trapped* and *Agenda 2a: Rise of the Ghouls*. That keeps acts and agendas sorted in order and easy to match up.
 
 ### Reading through a scenario: the story view

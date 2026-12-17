@@ -129,6 +129,7 @@ class SettingsManager:
             'card_language': 'en',
             # Sidebar view
             'sidebar_view': 'tree',
+            'hide_empty_categories': True,
             'card_sort_order': 'project_number',
             # Publishing (Library of Celaeno / Shoggoth Cloud)
             'publish_base_url': 'https://celaeno.cards',
@@ -322,6 +323,15 @@ class SettingsDialog(QDialog):
 
         theme_group.setLayout(theme_layout)
         layout.addWidget(theme_group)
+
+        # Sidebar group
+        sidebar_group = QGroupBox(tr("GROUP_SIDEBAR"))
+        sidebar_layout = QFormLayout()
+        self.hide_empty_categories_checkbox = QCheckBox(tr("OPT_HIDE_EMPTY_CATEGORIES"))
+        self.hide_empty_categories_checkbox.setToolTip(tr("HELP_HIDE_EMPTY_CATEGORIES"))
+        sidebar_layout.addRow(tr("LABEL_HIDE_EMPTY_CATEGORIES"), self.hide_empty_categories_checkbox)
+        sidebar_group.setLayout(sidebar_layout)
+        layout.addWidget(sidebar_group)
 
         # Preview group
         preview_group = QGroupBox(tr("GROUP_PREVIEW_SETTINGS"))
@@ -645,6 +655,9 @@ class SettingsDialog(QDialog):
         self.show_regions_checkbox.setChecked(
             self.settings.getboolean('Shoggoth', 'show_regions', False)
         )
+        self.hide_empty_categories_checkbox.setChecked(
+            self.settings.getboolean('Shoggoth', 'hide_empty_categories', True)
+        )
         self.enable_ligatures_checkbox.setChecked(
             self.settings.getboolean('Shoggoth', 'enable_ligatures', True)
         )
@@ -704,6 +717,7 @@ class SettingsDialog(QDialog):
         self.settings.set('Shoggoth', 'show_rounded', self.show_rounded_checkbox.isChecked())
         self.settings.set('Shoggoth', 'show_regions', self.show_regions_checkbox.isChecked())
         self.settings.set('Shoggoth', 'enable_ligatures', self.enable_ligatures_checkbox.isChecked())
+        self.settings.set('Shoggoth', 'hide_empty_categories', self.hide_empty_categories_checkbox.isChecked())
         self.settings.set('Shoggoth', 'tag_brackets', self.tag_brackets_combo.currentData())
 
         from shoggoth.ui.text_editor import refresh_ligature_setting
@@ -718,6 +732,8 @@ class SettingsDialog(QDialog):
 
         # Refresh tree icons so encounter icons pick up the new light/dark setting
         main_window = self.parent()
+        if main_window and hasattr(main_window, 'apply_hide_empty_categories'):
+            main_window.apply_hide_empty_categories()
         if main_window and hasattr(main_window, 'refresh_tree'):
             main_window.refresh_tree()
 

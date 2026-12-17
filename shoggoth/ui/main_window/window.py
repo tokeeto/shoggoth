@@ -147,6 +147,8 @@ class ShoggothMainWindow(QMainWindow):
         # Restore sidebar view mode from settings
         sidebar_mode = self.config.get('Shoggoth', 'sidebar_view', 'tree')
         card_sort = self.config.get('Shoggoth', 'card_sort_order', 'project_number')
+        self.file_browser.hide_empty_categories = self.config.getboolean(
+            'Shoggoth', 'hide_empty_categories', True)
         self.file_browser.switch_view(sidebar_mode, sort_order=card_sort)
         if sidebar_mode == 'list':
             self.sidebar_list_action.setChecked(True)
@@ -276,6 +278,11 @@ class ShoggothMainWindow(QMainWindow):
 
     def refresh_tree(self):
         self.file_browser.refresh()
+
+    def apply_hide_empty_categories(self):
+        """Re-read the hide_empty_categories setting into the sidebar"""
+        self.file_browser.set_hide_empty_categories(
+            self.config.getboolean('Shoggoth', 'hide_empty_categories', True))
 
     def update_card_in_tree(self, card_id, project=None):
         """Update a single card's display in the tree (for name/dirty changes)"""

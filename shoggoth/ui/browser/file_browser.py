@@ -93,6 +93,7 @@ class FileBrowser(QWidget):
         self._active_project = None  # The active project for operations
         self.sync = TreeSync()  # node_id -> item map and incremental updates
         self._view_mode = 'tree'  # 'tree', 'folders' or 'list'
+        self.hide_empty_categories = True  # the setting of that name; see set_hide_empty_categories
         self._programmatic_select = False  # suppresses currentItemChanged during setCurrentItem
         self._selected_node_ids = set()  # tree selection as of the last selection change
         self._propagating_selection = False
@@ -285,8 +286,15 @@ class FileBrowser(QWidget):
     def _build_spec(self, project):
         """The desired tree state for a project in the current view mode"""
         if self._view_mode == 'folders':
-            return build_folder_tree_spec(project)
-        return build_tree_spec(project)
+            return build_folder_tree_spec(project, hide_empty=self.hide_empty_categories)
+        return build_tree_spec(project, hide_empty=self.hide_empty_categories)
+
+    def set_hide_empty_categories(self, hide):
+        """Show or hide groups without cards (encounter set groups, classes)"""
+        hide = bool(hide)
+        if hide != self.hide_empty_categories:
+            self.hide_empty_categories = hide
+            self.refresh()
 
     def rebuild(self):
         """Rebuild the whole tree from scratch, for when a project's identity in

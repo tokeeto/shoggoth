@@ -69,9 +69,9 @@ def _build_settings_commands(window) -> list[Command]:
     cat = tr("CMD_CATEGORY_SETTINGS")
     commands: list[Command] = []
 
-    def toggle(key: str, after=None):
+    def toggle(key: str, after=None, default=False):
         def _run():
-            current = window.config.getboolean('Shoggoth', key, False)
+            current = window.config.getboolean('Shoggoth', key, default)
             window.config.set('Shoggoth', key, not current)
             window.config.save()
             if after:
@@ -87,6 +87,12 @@ def _build_settings_commands(window) -> list[Command]:
         name=tr("CMD_TOGGLE_SHOW_REGIONS"),
         category=cat,
         action=toggle('show_regions', window.schedule_preview_update),
+    ))
+
+    commands.append(Command(
+        name=tr("CMD_TOGGLE_HIDE_EMPTY_CATEGORIES"),
+        category=cat,
+        action=toggle('hide_empty_categories', window.apply_hide_empty_categories, default=True),
     ))
 
     commands.append(Command(

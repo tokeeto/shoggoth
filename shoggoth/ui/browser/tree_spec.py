@@ -160,8 +160,14 @@ def build_guides_spec(project):
     return guide_parent
 
 
-def build_tree_spec(project):
-    """Build a specification of the desired tree state for one project"""
+def build_tree_spec(project, hide_empty=True):
+    """Build a specification of the desired tree state for one project.
+
+    hide_empty (the `hide_empty_categories` setting) leaves out groups with
+    no cards: an encounter set's Story / Locations / Encounter groups and the
+    player card classes. Without it every one of them is shown (empty ones
+    are still useful to add cards to and drop cards on); class groups only
+    once the project has player cards at all."""
     if not project:
         return None
 
@@ -267,11 +273,14 @@ def build_tree_spec(project):
         location_spec['children'].sort(key=lambda s: s['text'].lower())
         encounter_cat_spec['children'].sort(key=lambda s: s['text'].lower())
 
-        # If only encounter cards exist (no story or location), show cards directly
-        if not story_spec['children'] and not location_spec['children']:
+        groups = [story_spec, location_spec, encounter_cat_spec]
+        if not hide_empty:
+            e_spec['children'] = groups
+        elif not story_spec['children'] and not location_spec['children']:
+            # Only encounter cards exist (no story or location): show them directly
             e_spec['children'] = encounter_cat_spec['children']
         else:
-            e_spec['children'] = [story_spec, location_spec, encounter_cat_spec]
+            e_spec['children'] = [group for group in groups if group['children']]
 
         campaign_spec['children'].append(e_spec)
 
@@ -350,9 +359,9 @@ def build_tree_spec(project):
     for spec in list(investigator_specs.values()) + list(class_specs.values()):
         spec['children'].sort(key=lambda s: s['text'].lower())
 
-    # Only add class nodes that have cards
+    # Only add class nodes that have cards, unless empty ones are shown
     for cls in ['investigators', 'seeker', 'rogue', 'guardian', 'mystic', 'survivor', 'neutral', 'other']:
-        if class_specs[cls]['children']:
+        if class_specs[cls]['children'] or (not hide_empty and has_player_cards):
             player_spec['children'].append(class_specs[cls])
 
     # Add guides
