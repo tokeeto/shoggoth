@@ -80,7 +80,7 @@ class ImageSizeSelector(QWidget):
         self.bleed_preset_combo.addItem(tr("Custom"), image_sizes.CUSTOM)
         self.bleed_preset_combo.setToolTip(tr(
             "FFG: 3 mm, what Fantasy Flight's printer asks for. MPC: what MakePlayingCards and "
-            "most print shops ask for. Full: all the bleed the card template has. "
+            "most print shops ask for. Shuffled Ink: 1/16 inch. Full: all the bleed the card template has. "
             "The pixels follow the width."))
         self.bleed_preset_combo.currentIndexChanged.connect(self._on_bleed_preset)
         if with_bleed:

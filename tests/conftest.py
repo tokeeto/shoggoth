@@ -13,6 +13,7 @@ the real asset pack is the visual check's job (scripts/visual_check.py).
 SHOGGOTH_REQUIRE_ASSETS set (a missing pack fails instead of skipping) and
 records that it passed for this exact code; the build checks that record.
 """
+import copy
 import difflib
 import json
 import os
@@ -46,6 +47,18 @@ def card_data(card_id, name='Card', front=None, back=None, **extra):
         'back': back if back is not None else {'type': 'player'},
         **extra,
     }
+
+
+def without_numbers(data):
+    """A copy of a stored project without the card numbers, which every save
+    brings up to date (see test_numbering.py)."""
+    data = copy.deepcopy(data)
+    for card in data['cards']:
+        card.pop('project_number', None)
+        card.pop('encounter_number', None)
+    for encounter_set in data['encounter_sets']:
+        encounter_set.pop('card_amount', None)
+    return data
 
 
 def project_data(cards=(), encounter_sets=(), **extra):

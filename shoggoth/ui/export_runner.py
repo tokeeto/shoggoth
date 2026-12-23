@@ -132,6 +132,10 @@ def _run_images(parent, project, renderer, cards, d):
         "filename_format": d['filename_format'],
         "rounded": rounded,
     }
+    if d['filename_format'] == 'mpc':
+        # names depend on the other cards exported (conflicts, rules pages)
+        from shoggoth.export_naming import mpc_stems
+        kwargs["file_stems"] = mpc_stems(cards, d['separate_versions'])
     return _export_numbered_cards(parent, renderer, cards, folder, kwargs)
 
 

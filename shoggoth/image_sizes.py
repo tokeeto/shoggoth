@@ -35,11 +35,14 @@ FORMATS = ('png', 'jpeg', 'webp')
 
 # Bleed presets: px per side (left/right, top/bottom) at full resolution
 # (render width 1500). FFG asks for 3 mm; print shops like MakePlayingCards
-# for the canvas' own 72 px, the same as the full template canvas.
+# for the canvas' own 72 px (their 1/8 inch, as near as the canvas allows),
+# the same as the full template canvas; Shuffled Ink for 1/16 inch.
 BLEED_PRESETS = {
     'ffg': {'label': 'FFG', 'px': (71, 71)},
     'mpc': {'label': 'MPC', 'px': (72, 72)},
     'full': {'label': 'Full', 'px': (72, 72)},
+    # 1/16 inch: 63.5 mm across 1500 px is 600 dpi
+    'shuffled_ink': {'label': 'Shuffled Ink', 'px': (38, 38)},
     'none': {'label': 'None', 'px': (0, 0)},
 }
 # The bleed the template canvas has around the 1500 x 2100 card, at full
@@ -56,6 +59,10 @@ PRESETS = {
                   'use': 'Full resolution with bleed, in the slightly wider size most print shops '
                          'such as MakePlayingCards use (63.5 × 88 mm).',
                   'bleed': 'mpc'},
+    'mpc_extension': {'label': 'MPC Chrome extension', 'scale': 1, 'trim': 'mtg', 'format': 'png', 'quality': 100,
+                      'use': 'Lossless PNG for the MPC Chrome extension, which fills a MakePlayingCards '
+                             'order from a folder of images: MPC size (1500 × 2079 px cut) with bleed.',
+                      'bleed': 'mpc'},
     'proof': {'label': 'Proof read', 'scale': 0.5, 'trim': 'ffg', 'format': 'jpeg', 'quality': 80,
               'use': 'Half resolution without bleed: sharp enough to read and check, small enough to send around.',
               'bleed': 'none'},

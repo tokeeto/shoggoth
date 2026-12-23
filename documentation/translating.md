@@ -36,6 +36,12 @@ For changes beyond text, like art, stats or templates, switch to **View → Modi
 
 Encounter set names, the project name and campaign guides can be translated the same way. Select them in the tree as usual.
 
+## Card numbers
+
+Cards keep the collection and encounter set numbers they have in the original project, even when the translated names would sort them differently. To use another number, type it in the card's number fields in the **Modification View**. See [Controlling card numbering](numbering.md#numbers-in-translations-and-modifications).
+
+If you numbered the cards of a translation with an older version of Shoggoth, those numbers are stored in the translation's file and still win over the original's. Remove the `project_number` and `encounter_number` lines under `cards` (and `card_amount` under `encounter_sets`) from the file to go back to the original's numbers.
+
 ## What you can't do in a modification
 
 A modification changes what's *in* the original. It can't add or remove cards, encounter sets or guides. If your translation needs an extra card, ask the original author, or make a copy of the project instead.

@@ -7,7 +7,7 @@ from shoggoth.card import Card
 from shoggoth.project import Project
 from shoggoth.project_writer import order_dict
 
-from conftest import card_data, project_data
+from conftest import card_data, project_data, without_numbers
 
 
 def read_json(path):
@@ -30,7 +30,7 @@ def test_save_and_reload_keeps_everything(load_project):
     reloaded = Project.load(project.file_path)
     saved = reloaded.data
     saved['meta'].pop('dirty', None)
-    assert saved == data
+    assert without_numbers(saved) == without_numbers(data)
 
 
 def test_save_writes_unicode_unescaped(load_project):

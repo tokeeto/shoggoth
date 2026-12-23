@@ -25,7 +25,7 @@ Print shops want every card as a separate page, with **bleed**: an extra margin 
 - **MBPrint**: one card per page at the resolution and format MBPrint expects. Upload the PDF as-is.
 - **Azao**: two PDFs, one with all the fronts and one with all the backs, one card per page, in matching order. Set both output files.
 
-For other shops, check their requirements for card size, bleed and file type. Often an **Images** entry is all you need, with the **Print, MPC format** use (or **Print, FFG format**) and the **Order number** file name format, plus *Separate versions* so every physical copy gets its own file. The **MTG** cut matches the 63.5×88 mm cards most shops print. The **FFG** cut matches official cards exactly. If a shop asks for a different bleed, type it into the two **Bleed** fields (left/right, top/bottom, in pixels; a card 1500 px wide has about 23.6 px per millimetre).
+For other shops, check their requirements for card size, bleed and file type. Often an **Images** entry is all you need, with the **Print, MPC format** use (or **Print, FFG format**) and the **Order number** file name format, plus *Separate versions* so every physical copy gets its own file. The **MTG** cut matches the 63.5×88 mm cards most shops print. The **FFG** cut matches official cards exactly. To order through the MPC Chrome extension, use **Add Entry → Images for the MPC Chrome extension** (see [File names](exporting.md#file-names)). If a shop asks for a different bleed, pick its **Bleed preset** (MPC 1/8 inch, Shuffled Ink 1/16 inch) or type it into the two **Bleed** fields (left/right, top/bottom, in pixels; a card 1500 px wide has about 23.6 px per millimetre).
 
 ### Color for professional printing
 

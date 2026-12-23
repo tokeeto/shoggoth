@@ -343,6 +343,9 @@ class ShoggothMainWindow(QMainWindow):
                 self.update_card_in_tree(card_id, project)
         if changed and self.current_card and self.current_card.id == element_id \
                 and self.current_card.project is project:
+            from shoggoth.ui.card_editor import CardEditor
+            if isinstance(self.current_editor, CardEditor):
+                self.current_editor.refresh_numbers()
             self.preview.schedule_update()
 
     def on_assets_updated(self):

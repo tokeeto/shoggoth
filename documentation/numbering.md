@@ -11,7 +11,7 @@ Shoggoth works both out for you. This chapter explains how, and how to change th
 
 ## Numbering the project
 
-Choose **Project → Enumerate all cards** (**Ctrl+M**). Shoggoth numbers every card in the project. Numbers aren't updated on every edit, so run it again whenever you add, remove or reorder cards. The *Collection #* and *Encounter Set #* fields in a card's *Basic info* show the result.
+Shoggoth numbers every card in the project each time you **save** (**Ctrl+S**), so the numbers follow along when you add, remove, rename or otherwise change cards. To update them without saving, choose **Project → Enumerate all cards** (**Ctrl+M**). The *Collection #* and *Encounter Set #* fields in a card's *Basic info* show the result.
 
 The order Shoggoth numbers in is:
 
@@ -32,7 +32,11 @@ Each card has a **Numbering** setting in *Basic info*:
 | **Manual** | You type the card's numbers yourself, and Shoggoth leaves them alone. Automatic numbering **skips** the numbers you've taken, so they aren't used twice. |
 | **Ignored** | The card isn't numbered, and takes up no number. Use it for cards that aren't part of the product, like promo cards or proxies for cards from another product. |
 
-Manual is how you handle "this card has to be number 1" or "these numbers are reserved for an expansion". Manual numbers can be ranges too, like `12-14`. If you switch a card from *Manual* back to *Automatic*, Shoggoth warns you that its numbers will be recalculated the next time you enumerate.
+Manual is how you handle "this card has to be number 1" or "these numbers are reserved for an expansion". Manual numbers can be ranges too, like `12-14`. If you switch a card from *Manual* back to *Automatic*, Shoggoth warns you that its numbers will be recalculated the next time you save.
+
+## Numbers in translations and modifications
+
+A [translation or other modification](translating.md) is never renumbered, not even when you save it or when translated names would sort the cards differently. Its cards keep the numbers they have in the original project, and follow along when those change. To give a card another number in the modification, type it in the card's number fields.
 
 ## Changing what's printed
 

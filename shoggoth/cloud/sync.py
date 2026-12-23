@@ -845,7 +845,10 @@ class CloudSyncController(QObject):
         if project.has_external_changes():
             return  # edited outside Shoggoth, not yet resolved: never overwrite that
         try:
-            project.save_all()
+            # Past Project.save_all, which renumbers the cards: cards that sort
+            # alike could be numbered differently on each collaborator's
+            # computer, and each would keep sending its own numbers.
+            project.writer.save_all()
         except OSError as exc:
             self.status.emit(str(exc))
 

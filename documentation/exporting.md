@@ -46,6 +46,7 @@ Wherever you pick an image size (quick exports, export setups, the PDF images an
 |---|---|---|
 | **Print, FFG format** | Full resolution, cut to official cards, with bleed (1595 × 2221 px) | JPEG 95% |
 | **Print, MPC format** | Full resolution in the slightly wider size most print shops such as MakePlayingCards use, with bleed (1644 × 2223 px) | JPEG 95% |
+| **MPC Chrome extension** | The same size as Print, MPC format (1500 × 2079 px cut, 1644 × 2223 px with bleed), lossless, for the MPC Chrome extension | PNG |
 | **Proof read** | Half resolution, without bleed (726 × 1039 px) | JPEG 80% |
 | **Tabletop Simulator** | What the TTS export uses: the full card, without bleed (1500 × 2100 px) | WebP 80% |
 | **Mini** | Quarter resolution, without bleed (363 × 519 px), for thumbnails and chat | JPEG 80% |
@@ -62,7 +63,7 @@ The print presets use JPEG at 95%: in print it looks the same as PNG, and the fi
 | **Width**              | The width of the cut card in pixels, without bleed; the height follows. Next to it, the **cut**: **FFG** (the official card size, 61.5×88 mm), **MTG** (63.5×88 mm, which most print shops use) or the **full template canvas**. |
 | **Format**             | **PNG** is lossless, with the best quality and the biggest files. **JPEG** gives small files, and 90–95% quality looks great. **WebP** is small and lossless at 100%, but not every program opens it.                                                 |
 | **Bleed**              | The extra margin of art around the card that print shops cut off, in pixels: left and right, then top and bottom. Type your own numbers, or pick a **Bleed preset**. |
-| **Bleed preset**       | **FFG** (3 mm, what Fantasy Flight's printer uses), **MPC** (what MakePlayingCards and most print shops ask for), **Full** (all the bleed the card template has; the same as MPC) or **None** (for screens). The pixels follow the width. A card only has so much art around it: if you ask for more bleed than that, Shoggoth says how much fits and won't export until you lower it or pick a wider cut. |
+| **Bleed preset**       | **FFG** (3 mm, what Fantasy Flight's printer uses), **MPC** (what MakePlayingCards and most print shops ask for: 1/8 inch, as near as the card template allows), **Shuffled Ink** (1/16 inch), **Full** (all the bleed the card template has; the same as MPC) or **None** (for screens). The pixels follow the width. A card only has so much art around it: if you ask for more bleed than that, Shoggoth says how much fits and won't export until you lower it or pick a wider cut. |
 | **Rounded corners**    | Cuts the corners round, like a real card. The card is then exported without bleed.                                                                                                                                                                   |
 | **Include backs**      | Exports every card's back. Without it, the shared player and encounter backs are exported only once.                                                                                                                                                  |
 | **Separate versions**  | Exports one image per copy. A treachery with 3 copies becomes three files numbered `4/20`, `5/20` and `6/20`, instead of one file numbered `4-6/20`. Use it for print-and-play and anything that needs every physical card.                           |
@@ -77,6 +78,13 @@ The print presets use JPEG at 95%: in print it looks the same as PNG, and the fi
 | Code + name  | `tdl_mm_12_front.png`            | Readable names built from the project and encounter set codes.                 |
 | Order number | `012-card-a.png`                 | Print services that want files numbered in order, with `a`/`b` for front/back. |
 | Name only    | `12_ghoul_priest_front.png`      | Browsing the folder by hand.                                                   |
+| MPC Chrome extension | `012 Ghoul Priest-x2-a.png` | The MPC Chrome extension, which fills a MakePlayingCards order from a folder of images. |
+
+The **MPC Chrome extension** names are `<number> <name>-<copies>-<side>`: the card's number in three digits (`000` without one), its name, `x2`, `x3`… when there's more than one copy (left out for one copy, and with *Separate versions*, where every file is one copy), and `a` for the front, `b` for the back. Acts and agendas are named by their number instead, like `003 Agenda 1-a.png`, with the letter only when it isn't `a` (`007 Act 2c-a.png`). Old-style rules cards, cards simply named *Rules*, become `000 Rules p 1-2-a.png`, `000 Rules p 3-4-a.png` and so on, in export order. When two cards in the export would get the same name, each gets a number after it (`000 Ghoul-1-a.png`, `000 Ghoul-2-a.png`).
+
+### Ready-made image entries
+
+**Add Entry → Images for the MPC Chrome extension** adds an Images entry with everything that extension needs already set: the **MPC Chrome extension** size (PNG, MPC cut, with MPC bleed), the matching file names, **Rotate** on and **Separate versions** off. Shops that want less bleed, such as Shuffled Ink, just need the bleed preset changed.
 
 ## arkham.build uploads
 

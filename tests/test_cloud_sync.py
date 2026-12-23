@@ -139,3 +139,15 @@ def test_hand_edited_guide_file_is_pushed(controller, tmp_path):
     patch = controller._build_patch(session, session.pending)
     assert patch['guides']['g']['sections'][0]['markdown'] == 'edited by hand'
     assert patch['guides']['g']['file'] == 'g.guide.md'
+
+
+def test_background_save_does_not_renumber(controller, tmp_path):
+    data = project_data('text')
+    data['cards'] = [{'id': 'c', 'name': 'C', 'project_number': 7,
+                      'front': {'type': 'asset'}, 'back': {'type': 'player'}}]
+    session = attach(controller, tmp_path, data)
+    session.project.writer.save_all()
+    controller._save_if_clean(session)
+    assert session.project.get_card('c').project_number == 7
+    session.project.save_all()  # the user's own save does
+    assert session.project.get_card('c').project_number == 1

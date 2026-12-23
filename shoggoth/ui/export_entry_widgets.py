@@ -27,6 +27,7 @@ FILENAME_FORMATS = [
     ('code_name', 'Code + name ({code}_{name})'),
     ('order',     'Order number ({order})'),
     ('name',      'Name only ({name})'),
+    ('mpc',       'MPC Chrome extension ({order} {name}-x{copies}-{side})'),
 ]
 
 PDF_FLAVORS = [

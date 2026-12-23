@@ -1,5 +1,6 @@
 import hashlib
 import json
+import logging
 import os
 import re
 import time
@@ -15,6 +16,8 @@ from shoggoth.export_profile import ExportProfile
 from shoggoth.guide import Guide
 from shoggoth.project_writer import CloudWriter, Writer, atomic_write
 from shoggoth import version_upgrades
+
+logger = logging.getLogger(__name__)
 
 
 type_order = {
@@ -486,11 +489,23 @@ class Project:
         return result
 
     def save_all(self):
+        """ Saves the project, with its cards' numbers brought up to date
+            first. A modification isn't renumbered: its cards sort differently
+            (translated names), but must keep the numbers of the project it
+            modifies, unless the user set others by hand.
+
+            `writer.save_all()` writes without renumbering.
+        """
+        if not self.is_modification:
+            try:
+                self.update_numbers()
+            except Exception:
+                # odd card data must never keep the user from saving
+                logger.exception('%s: numbering the cards failed', self.file_path)
         self.writer.save_all()
 
     def save(self):
-        # self.writer.save_project(self)
-        self.writer.save_all()
+        self.save_all()
 
     def _card_data(self, card_id):
         """ The stored dict of a card, by id, or None.
@@ -618,7 +633,12 @@ class Project:
             return self
         return self.get_guide(id) or self.get_encounter_set(id) or self.get_card(id)
 
-    def assign_card_numbers(self):
+    def update_numbers(self):
+        """ Assigns every card its project number, and encounter cards their
+            number in their set, following the card order. Cards numbered
+            manually or ignored are left alone. Almost any edit can change the
+            order, so this runs on every save (see save_all).
+        """
         encounter_sets = list(self.encounter_sets)
         player_cards = list(self.player_cards)
 

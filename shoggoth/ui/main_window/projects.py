@@ -523,16 +523,15 @@ def _get_text_input(window, title, label, default=""):
 
 
 def auto_enumerate(window):
-    """Assign card numbers across the project"""
+    """Assign card numbers across the project (also done on every save)"""
     project = _require_project(window)
     if not project:
         return
-    project.assign_card_numbers()
-    # The preview re-renders via the change listener; the open card editor's
-    # number fields need reloading by hand.
-    from shoggoth.ui.card_editor import CardEditor
-    if isinstance(window.current_editor, CardEditor):
-        window.current_editor.load_card()
+    if project.is_modification:
+        QMessageBox.information(window, tr("DLG_MODIFICATION"), tr("MSG_MODIFICATION_NO_ENUMERATE"))
+        return
+    # The preview and the open card editor follow via the change listener
+    project.update_numbers()
     window.status_bar.showMessage(tr("STATUS_PROJECT_ENUMERATED"))
 
 

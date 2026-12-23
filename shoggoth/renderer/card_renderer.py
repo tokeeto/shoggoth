@@ -490,8 +490,10 @@ class CardRenderer:
         return front, back
 
     @staticmethod
-    def _filename_base(variant, filename_format):
-        """Return the base filename stem for a card variant."""
+    def _filename_base(variant, filename_format, file_stems=None, index=0):
+        """Return the base filename stem for a card variant. `file_stems` is
+        export_naming.mpc_stems for the whole export (filename_format 'mpc');
+        without it, or for a card it doesn't name, the card is named alone."""
         import re
         def safe(s):
             return re.sub(r'[^\w\-.]', '_', str(s)).lower()
@@ -499,6 +501,15 @@ class CardRenderer:
         if filename_format == 'name':
             # 1_cardname_back.png
             return f'{variant.project_number}_{safe(variant.name)}_{{face}}.{{format}}'
+        if filename_format == 'mpc':
+            # 012 Flashlight-x2-a.png -- see shoggoth.export_naming
+            key = (variant.id, index)
+            if not file_stems or key not in file_stems:
+                from shoggoth.export_naming import mpc_stems
+                file_stems = mpc_stems([variant])
+                key = (variant.id, 0)
+            stem = file_stems[key].replace('{', '{{').replace('}', '}}')
+            return f'{stem}-{{face_letter}}.{{format}}'
         if filename_format == 'order':
             # 001-card-a.png
             return '{order:03d}-card-{face_letter}.{format}'
@@ -513,7 +524,7 @@ class CardRenderer:
         # abcd-012345-abcde-02442_cardname_back_0.png
         return f'{variant.id}_{safe(variant.name)}_{{face}}_{{index}}.{{format}}'
 
-    def export_card_images(self, card, folder, size, include_backs=False, bleed=True, format='png', quality=100, separate_versions=True, rotate=False, filename_format='id', number=0, text_as_html=False, rounded=False):
+    def export_card_images(self, card, folder, size, include_backs=False, bleed=True, format='png', quality=100, separate_versions=True, rotate=False, filename_format='id', number=0, text_as_html=False, rounded=False, file_stems=None):
         try:
             lossless = quality == 100
             outputs = []
@@ -527,7 +538,7 @@ class CardRenderer:
                 faces = [card]
 
             for index, variant in enumerate(faces):
-                base = self._filename_base(variant, filename_format)
+                base = self._filename_base(variant, filename_format, file_stems, index)
                 for face, name in ((variant.front, 'front'), (variant.back, 'back')):
                     # if this is a repeated card, only export it once
                     if face['type'] in ('player', 'encounter') and not include_backs:
@@ -579,7 +590,7 @@ class CardRenderer:
             sidecar.unlink()
 
     @staticmethod
-    def expected_export_paths(card, folder, size="", include_backs=False, format='png', separate_versions=True, filename_format='id', number=0):
+    def expected_export_paths(card, folder, size="", include_backs=False, format='png', separate_versions=True, filename_format='id', number=0, file_stems=None):
         """ Get the expected output paths from export_card_images without actually generating images """
         outputs = []
         faces = card.versions
@@ -587,7 +598,7 @@ class CardRenderer:
             faces = [card]
 
         for index, variant in enumerate(faces):
-            base = CardRenderer._filename_base(variant, filename_format)
+            base = CardRenderer._filename_base(variant, filename_format, file_stems, index)
             for face, name in ((variant.front, 'front'), (variant.back, 'back')):
                 # if this is a repeated card, only export it once
                 if face['type'] in ('player', 'encounter') and not include_backs:

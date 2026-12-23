@@ -338,8 +338,10 @@ def test_upgraded_project_saved_once_is_not_asked_again(tmp_path, card_upgrade):
 
 
 def test_saving_changes_nothing_but_the_upgrade(tmp_path):
-    """ Saving an old project writes exactly what the upgrades made of it. """
+    """ Saving an old project writes exactly what the upgrades made of it
+        (and current card numbers). """
     import copy
+    from conftest import without_numbers
     source = json.loads((HERE.parent / 'test_case' / 'test_case.json').read_text(encoding='utf-8'))
     path = Path(_write(tmp_path / 'project.json', source))
     Project.load(str(path)).save()
@@ -350,7 +352,7 @@ def test_saving_changes_nothing_but_the_upgrade(tmp_path):
     expected.pop('version')
     expected.get('meta', {}).pop('dirty', None)
     saved.get('meta', {}).pop('dirty', None)
-    assert saved == expected
+    assert without_numbers(saved) == without_numbers(expected)
 
 
 # ── the tripwire ─────────────────────────────────────────────────────────────

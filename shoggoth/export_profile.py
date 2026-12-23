@@ -97,6 +97,33 @@ def default_settings_for(kind):
     return settings
 
 
+# Ready-made Images entries for a particular use, offered next to the plain
+# Images entry when adding one: key -> (label, settings over the defaults).
+# Size presets are image_sizes.PRESETS keys.
+IMAGE_ENTRY_PRESETS = {
+    'mpc_extension': {
+        'label': 'Images for the MPC Chrome extension',
+        'size_preset': 'mpc_extension',
+        'settings': {
+            'filename_format': 'mpc',
+            'rotate': True,
+            'rounded': False,
+            'separate_versions': False,
+        },
+    },
+}
+
+
+def image_entry_preset_settings(key):
+    """ A fresh Images settings dict for one of IMAGE_ENTRY_PRESETS. """
+    from shoggoth import image_sizes
+    preset = IMAGE_ENTRY_PRESETS[key]
+    settings = default_settings_for('images')
+    settings.update(preset['settings'])
+    settings['size'] = image_sizes.preset_spec(preset['size_preset'])
+    return settings
+
+
 DEFAULT_SCOPE = {
     'type': 'all',  # 'all' | 'player' | 'campaign' | 'encounter_sets' | 'cards'
     'encounter_set_ids': [],  # used when type == 'encounter_sets'

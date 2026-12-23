@@ -649,6 +649,16 @@ class CardEditor(QWidget):
         self.language_combo.setCurrentIndex(index if index >= 0 else 0)
         self._loading_language = False
 
+    def refresh_numbers(self):
+        """Show the card's current numbers, after they were assigned
+        automatically (e.g. by saving)."""
+        for field in self.fields:
+            if field.card_key not in ('project_number', 'encounter_number'):
+                continue
+            # setText moves the cursor: leave a field being typed in alone
+            if field.widget.text() != str(self.card.data.get(field.card_key) or ''):
+                field.update_from_card(self.card)
+
     def on_field_changed(self, field, value):
         """Handle field value changes"""
         if field.update_card(self.card, value):

@@ -58,7 +58,7 @@ The unrevealed side of a location starts with most fields set to `<copy>`, which
 At the top of the card editor, under *Basic info*:
 
 - **Amount in set**: how many copies of this card are in the encounter set. A treachery with 3 copies takes up three numbers in the set, so its encounter number reads `4-6`. See [Controlling card numbering](numbering.md).
-- **Collection #** and **Encounter Set #** are filled in automatically by **Project → Enumerate all cards** (**Ctrl+M**). Run it whenever you've added, removed or reordered cards.
+- **Collection #** and **Encounter Set #** are filled in automatically every time you save. Type in them to choose the numbers yourself.
 - **Investigator Link**: for signature cards and weaknesses, the name of the investigator they belong to. Linked cards are grouped with their investigator in exports and deck builders.
 
 ## Duplicating, copying and deleting

@@ -30,7 +30,9 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt
 
-from shoggoth.export_profile import default_scope, default_settings_for
+from shoggoth.export_profile import (
+    IMAGE_ENTRY_PRESETS, default_scope, default_settings_for, image_entry_preset_settings,
+)
 from shoggoth.i18n import tr
 from shoggoth.ui.export_entry_widgets import build_entry_widget
 
@@ -170,6 +172,11 @@ class ProjectExportDialog(QDialog):
             if kind == 'pdf' and not prince_ok:
                 action.setEnabled(False)
                 action.setToolTip(tr("PE_PRINCE_NOT_INSTALLED"))
+            if kind == 'images':
+                for key, preset in IMAGE_ENTRY_PRESETS.items():
+                    action = menu.addAction(tr(preset['label']))
+                    action.triggered.connect(lambda checked=False, k=key: self._add_entry(
+                        'images', settings=image_entry_preset_settings(k)))
 
         import shoggoth
         from shoggoth.cloud import registry
@@ -222,8 +229,10 @@ class ProjectExportDialog(QDialog):
             self._stack.addWidget(widget)
         self._stack.setCurrentWidget(widget)
 
-    def _add_entry(self, kind):
+    def _add_entry(self, kind, settings=None):
         entry = self._new_entry_dict(kind)
+        if settings is not None:
+            entry['settings'] = settings
         self._current_profile_entries().append(entry)
         self._rebuild_entry_list(select_id=entry['id'])
 
